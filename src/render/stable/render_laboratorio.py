@@ -15,7 +15,9 @@ from core.nucleo_visual import (
 )
 from core.nucleo_espectral import NucleoEspectral
 
-def simular_laboratorio_puro(nombre_salida="sim_laboratorio.mp4", fps=30, duracion=5, seed=42, engine_code='GS', progress_callback=None):
+def simular_laboratorio_puro(nombre_salida="sim_laboratorio.mp4", fps=30, duracion=5, seed=42, engine_code='GS', progress_callback=None, params=None):
+    if params is None:
+        params = {}
     """
     Entorno de simulación Aislado y Estricto.
     Sin audio. Sin reactividad. Pura evolución determinista sobre un colormap científico.
@@ -146,7 +148,10 @@ def simular_laboratorio_puro(nombre_salida="sim_laboratorio.mp4", fps=30, duraci
             cmap_name = 'inferno'
             
         elif engine_code == 'CLIFFORD':
-            a, b, c, d = -1.4, 1.6, 1.0, 0.7 
+            a = params.get('a', -1.4)
+            b = params.get('b', 1.6)
+            c = params.get('c', 1.0)
+            d = params.get('d', 0.7)
             x_old = (p_pos[:, 0] / gs_w) * 4.0 - 2.0
             y_old = (p_pos[:, 1] / gs_h) * 4.0 - 2.0
             
@@ -170,6 +175,12 @@ def simular_laboratorio_puro(nombre_salida="sim_laboratorio.mp4", fps=30, duraci
             
         elif engine_code == 'lorenz':
             frame_final = np.zeros((HEIGHT, WIDTH, 3), dtype=np.uint8)
+            for attr in lorenz_swarm.attractors:
+                attr['params'] = (
+                    params.get('sigma', attr['params'][0]),
+                    params.get('rho', attr['params'][1]),
+                    params.get('beta', attr['params'][2])
+                )
             kick_sim = np.sin(i * 0.1) * 0.5 + 0.5
             cym_sim = np.sin(i * 0.3) * 0.5 + 0.5
             lorenz_swarm.update(frame_final, 0.005, kick_sim, cym_sim, visible=True, color_bgr_override=(255, 100, 0)) # Cian
