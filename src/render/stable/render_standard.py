@@ -383,6 +383,8 @@ def generar_animacion_god_mode(
             if not local_actos:
                 print("⚠️ Advertencia: Ningún motor seleccionado coincide con ACTOS. Usando todos.")
                 local_actos = ACTOS
+        else:
+            local_actos.append({'engine': 'PROJECTM', 'cmap': 'viridis', 'kaleido': False, 'p1': 0.1, 'p2': 0.1})
 
         # Hacer que el Modo Mix sea verdaderamente caótico/aleatorio en su orden
         if allowed_engines is None or len(allowed_engines) > 1:
@@ -392,6 +394,32 @@ def generar_animacion_god_mode(
         # Optimizaciones de Memoria: Pre-alojar matrices para evitar fugas (Garbage Collector Overhead)
         bg_layer = np.zeros((HEIGHT, WIDTH, 3), dtype=np.uint8)
         overlay_layer = np.zeros((HEIGHT, WIDTH, 3), dtype=np.uint8)
+
+        # --- PRE-RENDERIZADO DE PROJECTM (AISLADO EN SUBPROCESO) ---
+        projectm_cap = None
+        has_projectm = ('PROJECTM' in allowed_engines) if allowed_engines else True
+        if has_projectm:
+            print("--- Pre-renderizando ProjectM en subproceso para aislar OpenGL ---")
+            temp_pm_out = "temp_projectm_render.mp4"
+            import subprocess
+            cmd = [
+                sys.executable,
+                os.path.join(os.path.dirname(__file__), "render_projectm.py"),
+                "--audio", ruta_audio,
+                "--output", temp_pm_out,
+                "--fps", str(fps),
+                "--width", str(WIDTH),
+                "--height", str(HEIGHT)
+            ]
+            if duracion is not None:
+                cmd.extend(["--duracion", str(duracion)])
+            try:
+                if ruta_audio is not None:
+                    subprocess.run(cmd, check=True)
+                    projectm_cap = cv2.VideoCapture(temp_pm_out)
+            except Exception as e:
+                print(f"Error pre-renderizando ProjectM: {e}")
+                projectm_cap = None
 
         for i in tqdm(range(total_frames), desc="Renderizando Física + Geometría"):
             if progress_callback:
@@ -420,6 +448,13 @@ def generar_animacion_god_mode(
             # Sanitización extra para la nota (asegurar rango 0-11)
             nota = int(nota) % 12
            
+            # --- LEER FRAME DE PROJECTM ---
+            pm_frame = None
+            if projectm_cap is not None:
+                ret, p_f = projectm_cap.read()
+                if ret:
+                    pm_frame = cv2.resize(p_f, (WIDTH, HEIGHT))
+                    
             # ============================
             progreso = i / total_frames
             
@@ -706,6 +741,9 @@ def generar_animacion_god_mode(
                     p_pos = np.nan_to_num(p_pos, nan=gs_w/2)
                     p_vel = np.nan_to_num(p_vel, nan=0.0)
 
+            elif escena['engine'] == 'PROJECTM':
+                pass
+
             elif escena['engine'] == 'CLIFFORD':
                 # Simulación 2D Pura: Atractor Caótico de Clifford
                 # Es un mapeo discreto 2D que genera patrones fractales espectaculares.
@@ -770,7 +808,7 @@ def generar_animacion_god_mode(
                 img_norm = cv2.GaussianBlur(img_norm, (3, 3), 0)
 
             # --- COLOREADO Y EFECTOS ---
-            if use_superposition and 'stems' in audio_data:
+            if use_superposition and 'stems' in audio_data and escena['engine'] != 'PROJECTM':
                 cmap_gs = plt.get_cmap('magma')
                 cmap_wave = plt.get_cmap('GnBu') # cyan water
                 cmap_ks = plt.get_cmap('plasma')
@@ -791,8 +829,17 @@ def generar_animacion_god_mode(
                 bg_layer = cv2.addWeighted(layer_gs, 0.6, layer_wave, 0.6, 0)
                 bg_layer = cv2.addWeighted(bg_layer, 1.0, layer_ks, 0.5, 0)
                 bg_layer = cv2.add(bg_layer, layer_part)
+            elif use_superposition and 'stems' in audio_data and escena['engine'] == 'PROJECTM' and pm_frame is not None:
+                layer_part = np.zeros((gs_h, gs_w, 3), dtype=np.uint8)
+                layer_part[img_part > 0] = 255
+                layer_part = cv2.resize(layer_part, (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
+                bg_layer = pm_frame.copy()
+                bg_layer = cv2.add(bg_layer, layer_part)
             else:
-                cmap_name = global_cmap if global_cmap else escena['cmap']
+                if escena['engine'] == 'PROJECTM' and pm_frame is not None:
+                    bg_layer = pm_frame.copy()
+                else:
+                    cmap_name = global_cmap if global_cmap else escena['cmap']
                 cmap = plt.get_cmap(cmap_name)
                 
                 # CORRECCIÓN GAMMA (CONTRASTE):
@@ -811,6 +858,9 @@ def generar_animacion_god_mode(
             
             # Forzar fondo negro si el motor principal es exclusivamente Caos 3D o Partículas
             if escena['engine'] in ['lorenz', 'PARTICLES']:
+                bg_layer = np.zeros_like(bg_layer)
+            
+            if escena['engine'] == 'PROJECTM' and pm_frame is None:
                 bg_layer = np.zeros_like(bg_layer)
             
             # --- EFECTO CALEIDOSCOPIO (MANDALA) ---
@@ -918,6 +968,8 @@ def generar_animacion_god_mode(
             pass
         consumer.join()
         out.release()
+        if projectm_cap is not None:
+            projectm_cap.release()
         
         # === CONSTRUCCIÓN DEL VIDEO FINAL ===
         if ruta_audio is None:
