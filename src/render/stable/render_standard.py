@@ -13,7 +13,7 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))) # Añadir src al path
 
 # Importar nuestros módulos
-from core.efectos_visuales import CamaraVirtual, MotorFX
+from core.efectos_visuales import CamaraVirtual, MotorFX, DirectorIA
 from core.config import WIDTH, HEIGHT, FPS, ACTOS, ACTOS_LOW_ENERGY, ACTOS_MID_ENERGY, ACTOS_HIGH_ENERGY, NOTE_PALETTE
 from audio.audio_analyzer import analizar_audio
 from core.video_utils import unir_video_con_musica
@@ -285,7 +285,7 @@ def generar_animacion_god_mode(
                 if item is None:
                     break
                     
-                (i, frame_final, kick, harm, cymbals_val, textura, use_flash_local, use_lyrics_local) = item
+                (i, frame_final, kick, harm, cymbals_val, textura, use_flash_local, use_lyrics_local, ai_cmd) = item
                 
                 # --- UPSCALING INICIAL PARA POST-PROCESAMIENTO HQ ---
                 # Hacemos el upscale ANTES de la cámara para que el zoom no estire los píxeles de baja resolución
@@ -301,7 +301,11 @@ def generar_animacion_god_mode(
                     # Fallback basado en el progreso lineal
                     idx_acto_consumer = int((i / total_frames) * len(local_actos)) if 'local_actos' in locals() else 0
                     
-                if i == 0 or idx_acto_consumer != prev_idx_acto_consumer:
+                if ai_cmd and ai_cmd.get("cut"):
+                    camara.mode = ai_cmd["mode"]
+                    camara.angle += __import__("random").uniform(-10.0, 10.0)
+                    prev_idx_acto_consumer = idx_acto_consumer # sync
+                elif i == 0 or idx_acto_consumer != prev_idx_acto_consumer:
                     prev_idx_acto_consumer = idx_acto_consumer
                     is_chorus = (textura > 0.7 or kick > 0.8)
                     camara.randomize_mode(is_chorus=is_chorus)
@@ -364,6 +368,7 @@ def generar_animacion_god_mode(
     consumer.start()
    
     # Estado para aleatoriedad de escenas
+    director_ia = DirectorIA(fps) if use_stems else None
     prev_idx_acto = -1
     scene_flags = {'lorenz': False, 'leaves': False, 'superforma': False}
 
@@ -404,6 +409,7 @@ def generar_animacion_god_mode(
             textura = audio_data['contrast_mean'][i] if i < len(audio_data['contrast_mean']) else 0
             cymbals_val = audio_data['cymbals'][i] if i < len(audio_data['cymbals']) else 0
             
+            ai_cmd = None
             # --- SINESTESIA MULTI-STEM (NUEVO FASE 14) ---
             if 'stems' in audio_data:
                 drums_onsets = audio_data['stems']['drums_onsets'][i] if i < len(audio_data['stems']['drums_onsets']) else 0
@@ -411,6 +417,12 @@ def generar_animacion_god_mode(
                 vocals_rms = audio_data['stems']['vocals_rms'][i] if i < len(audio_data['stems']['vocals_rms']) else 0
                 other_cent = audio_data['stems']['other_cent'][i] if i < len(audio_data['stems']['other_cent']) else 0
                 
+                # Director IA: Análisis en tiempo real
+                if director_ia:
+                    sentiment = director_ia.analyze_frame(drums_onsets, bass_rms, vocals_rms, other_cent)
+                    force_cut, new_mode = director_ia.decide_camera_cut(None, drums_onsets, harm)
+                    ai_cmd = {"cut": force_cut, "mode": new_mode, "cmap": director_ia.target_cmap}
+
                 # Ruteo específico de instrumentos a fuerzas físicas:
                 kick = drums_onsets      # Batería controla flash, aberración cromática y partículas caóticas
                 harm = vocals_rms        # Voces controlan intensidad luminosa base y aparición de letras
@@ -793,6 +805,8 @@ def generar_animacion_god_mode(
                 bg_layer = cv2.add(bg_layer, layer_part)
             else:
                 cmap_name = global_cmap if global_cmap else escena['cmap']
+                if ai_cmd and ai_cmd.get("cmap"):
+                    cmap_name = ai_cmd["cmap"]
                 cmap = plt.get_cmap(cmap_name)
                 
                 # CORRECCIÓN GAMMA (CONTRASTE):
@@ -907,7 +921,7 @@ def generar_animacion_god_mode(
             frame_final = cv2.filter2D(frame_final, -1, kernel_sharpen)
             
             try:
-                render_queue.put((i, frame_final, kick, harm, cymbals_val, textura, use_flash, use_lyrics), timeout=5.0)
+                render_queue.put((i, frame_final, kick, harm, cymbals_val, textura, use_flash, use_lyrics, ai_cmd), timeout=5.0)
             except:
                 print("Error: Cola llena y consumidor bloqueado.")
                 break
