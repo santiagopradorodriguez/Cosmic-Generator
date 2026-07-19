@@ -73,10 +73,42 @@ class StreamlitLogRedirector:
 # Configuración de la página (DEBE ser la primera llamada a st)
 st.set_page_config(
     page_title="Cosmic Generator V2.0",
-    page_icon="🌌",
+    page_icon="logo.jpg",
     layout="wide",
     initial_sidebar_state="expanded"
 )
+st.markdown('''
+<style>
+    /* Corporate Formal Dark Theme */
+    .stApp {
+        background-color: #0E1117;
+        color: #FAFAFA;
+        font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #FFFFFF !important;
+        font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-weight: 500;
+        letter-spacing: -0.5px;
+    }
+    .stButton>button {
+        background-color: #1F2937;
+        color: #FFFFFF;
+        border: 1px solid #374151;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+    .stButton>button:hover {
+        background-color: #374151;
+        border-color: #4B5563;
+    }
+    div[data-testid="stSidebar"] {
+        background-color: #111827;
+        border-right: 1px solid #374151;
+    }
+</style>
+''', unsafe_allow_html=True)
+
 
 # Cargar estilos personalizados
 def local_css(file_name):
@@ -96,7 +128,7 @@ with st.sidebar:
     
     menu = st.radio(
         "Navegación",
-        ["🏠 Inicio", "🎛️ Generador", "🎬 Director IA", "🧪 Motores", "🎧 Separador de Stems", "⚙️ Configuración", "📚 Academia Matemática", "🧪 Laboratorio de Física", "🎵 Nihil Morari (Álbum)"]
+        ["Inicio", "Generador", "Director IA", "Motores", "Separador de Stems", "Configuración", "Academia Matemática", "Laboratorio de Física", "Nihil Morari (Álbum)"]
     )
     
     st.markdown("---")
@@ -106,8 +138,8 @@ with st.sidebar:
     st.markdown("**Versión:** 2.0 (Streamlit Beta)")
 
 # Lógica principal según el menú
-if menu == "🏠 Inicio":
-    st.title("Bienvenido a Cosmic Generator 🌌")
+if menu == "Inicio":
+    st.title("Bienvenido a Cosmic Generator ")
     st.markdown("""
     > **Propósito de Rebeldía Cósmica:**
     > Nuestra misión es *democratizar el acceso a la producción de videos musicales*. Queremos que los pequeños artistas, bandas emergentes y creadores independientes tengan la capacidad de generar videoclips hiper-profesionales y estéticamente alucinantes sin necesidad de presupuestos millonarios. Combinamos el **Arte Matemático**, los **Sistemas Dinámicos No-Lineales** y la **Inteligencia Artificial** para que tu música tenga el acompañamiento visual que merece.
@@ -119,10 +151,10 @@ if menu == "🏠 Inicio":
     - **Director IA:** Deja que nuestra IA escuche la canción, imagine la escena y elija los parámetros.
     - **Motores:** Explora el modo manual y motores experimentales (Caos, IFS, LBM).
     
-    ### 🌟 Novedades (V2.1)
-    - **Cromestesia Global:** La IA ahora extrae la "Tonalidad Reina" de toda la canción (ej. Do Mayor, Sol Menor) y fuerza una paleta emocional a todos los motores físicos (Otoño, Océano, Fuego, etc). ¡El color ya no rota caóticamente!
+    ###  Novedades (V2.1)
+    - **Cromestesia Global:** La IA ahora extrae la "Tonalidad Reina" de toda la canción (ej. Do Mayor, Sol Menor) y fuerza una paleta emocional a todos los motores físicos (Otoño, Océano, Fuego, etc). El color ahora se mantiene estable.
     - **Modo Sinestesia (Multi-Stems):** Separación neuronal de pistas. La batería controla el caos y la cámara, la voz brilla las letras, y los sintetizadores mutan la geometría sagrada.
-    - **Estabilidad Matemática:** Se parchó la explosión numérica del motor de Redes Neuronales (CPPN). ¡Adiós errores NaN!
+    - **Estabilidad Matemática:** Se parchó la explosión numérica del motor de Redes Neuronales (CPPN). Se han resuelto los errores numéricos (NaN).
     
     ### Instrucciones
     1. Ve a la pestaña **Generador**.
@@ -132,7 +164,7 @@ if menu == "🏠 Inicio":
     """)
     
     st.markdown("---")
-    st.markdown("### 🎬 Última Creación (Showcase)")
+    st.markdown("###  Última Creación (Showcase)")
     import glob
     import os
     renders_dir = "RENDERS"
@@ -143,11 +175,11 @@ if menu == "🏠 Inicio":
             st.markdown(f"**Viendo:** `{os.path.basename(latest_video)}`")
             st.video(latest_video)
         else:
-            st.info("Aún no has renderizado ningún video. ¡Ve al Generador para crear el primero!")
+            st.info("Aún no has renderizado ningún video. Diríjase al Generador para crear el primero.")
     else:
-        st.info("Aún no has renderizado ningún video. ¡Ve al Generador para crear el primero!")
+        st.info("Aún no has renderizado ningún video. Diríjase al Generador para crear el primero.")
         
-elif menu == "🎛️ Generador":
+elif menu == "Generador":
     st.title("Generador de Videos (Motores Estables)")
     
     # Subida de archivo (Soporta múltiples para batch processing nocturno)
@@ -185,20 +217,20 @@ elif menu == "🎛️ Generador":
             else:
                 ui_seed = int(time.time() * 1000) % 1000000
             ui_duracion = st.number_input("Duración Test (Segundos, 0 = Canción Completa)", value=0, min_value=0, max_value=600)
-            ui_video_format = st.radio("Formato de Video", ["Horizontal 16:9 (1280x720) - YouTube/PC", "📱 Vertical 9:16 (1080x1920) - Reel/TikTok"], index=0)
+            ui_video_format = st.radio("Formato de Video", ["Horizontal 16:9 (1280x720) - YouTube/PC", " Vertical 9:16 (1080x1920) - Reel/TikTok"], index=0)
             is_reel = "Vertical" in ui_video_format
             
         with col2:
             use_spirits = st.checkbox("Usar Espíritus", value=True)
             use_kaleido = st.checkbox("Efecto Caleidoscopio", value=True)
             use_flash = st.checkbox("Flash/Bloom", value=True)
-            hq_mode = st.checkbox("🌟 Modo HQ (Alta Resolución Física - Más lento)", value=False)
+            hq_mode = st.checkbox(" Modo HQ (Alta Resolución Física - Más lento)", value=False)
             use_chroma = st.checkbox("Activar Cromestesia Global (Color por Vibra de la Canción)", value=False)
             use_stems = st.checkbox("Modo Sinestesia (Usar Stems si existen)", value=False, help="Si ya usaste el Separador de Pistas, la física reaccionará de forma independiente a cada instrumento.")
             
             use_superposition = False
             if use_stems:
-                use_superposition = st.checkbox("🌌 Modo Multiverso (Superposición)", value=False, help="Cada instrumento ejecuta su propio motor físico a la vez (Requiere mucho CPU).")
+                use_superposition = st.checkbox(" Modo Multiverso (Superposición)", value=False, help="Cada instrumento ejecuta su propio motor físico a la vez (Requiere mucho CPU).")
             use_lyrics = st.checkbox("Incrustar Letra (Lyrics Neón)", value=False)
             lyrics_pos = "Abajo"
             if use_lyrics:
@@ -207,7 +239,7 @@ elif menu == "🎛️ Generador":
         allowed_engines_list = None
         custom_engines_list = []
         if modo_render == "Mix (Todos los Motores)":
-            with st.expander("⚙️ Modo Avanzado (Constructor de Motores)", expanded=True):
+            with st.expander(" Modo Avanzado (Constructor de Motores)", expanded=True):
                 st.markdown("Activa o desactiva ecuaciones individuales para crear tu propio ecosistema físico:")
                 colA, colB = st.columns(2)
                 with colA:
@@ -286,7 +318,7 @@ elif menu == "🎛️ Generador":
             final_video = os.path.join("RENDERS", f"FINAL_{target_audio_file.name}.mp4")
             os.makedirs("RENDERS", exist_ok=True)
             
-            st.markdown("### 🖥️ Consola de Desarrollo (Logs)")
+            st.markdown("###  Consola de Desarrollo (Logs)")
             log_box = st.empty()
             
             with st.spinner("Ejecutando simulación física (esto puede tomar tiempo)..."):
@@ -357,7 +389,7 @@ elif menu == "🎛️ Generador":
                         st.info("Mezclando audio con el video...")
                         unir_video_con_musica(temp_video, target_audio_path, final_video, duracion=mix_dur_val)
                         progress_bar.progress(100)
-                        st.success(f"✅ ¡Video generado con éxito! Guardado en: {final_video}")
+                        st.success(f" Video generado con éxito. Guardado en: {final_video}")
                         if is_reel:
                             col_v1, col_v2, col_v3 = st.columns([1, 2, 1])
                             with col_v2:
@@ -366,7 +398,7 @@ elif menu == "🎛️ Generador":
                             st.video(final_video)
                         with open(final_video, "rb") as file:
                             st.download_button(
-                                label="💾 Descargar Video Generado",
+                                label=" Descargar Video Generado",
                                 data=file,
                                 file_name=os.path.basename(final_video),
                                 mime="video/mp4"
@@ -384,10 +416,10 @@ elif menu == "🎛️ Generador":
             st.warning("Opciones de Letras (Lyrics)")
             modo_letra = st.radio(
                 "¿Cómo quieres sincronizar la letra?", 
-                ["📝 Extraer con IA (No tengo la letra)", "🎯 Alineación Forzada (Pegar Letra Original)"]
+                [" Extraer con IA (No tengo la letra)", " Alineación Forzada (Pegar Letra Original)"]
             )
             
-            if modo_letra == "📝 Extraer con IA (No tengo la letra)":
+            if modo_letra == " Extraer con IA (No tengo la letra)":
                 st.info("La IA adivinará la letra desde cero. Primero debemos extraerla y luego podrás corregirla.")
                 whisper_model = st.selectbox(
                     "Potencia de Transcripción (Modelo de Inteligencia Artificial)",
@@ -395,14 +427,14 @@ elif menu == "🎛️ Generador":
                     index=3, # medium por defecto
                     help="Los modelos más grandes (medium/large) son mucho más precisos con la ortografía y el tiempo, pero requieren más potencia y tiempo de cálculo."
                 )
-                if st.button("📝 Paso 1: Extraer Letra"):
+                if st.button(" Paso 1: Extraer Letra"):
                     # Guardar el archivo subido temporalmente para Whisper
                     os.makedirs("temp", exist_ok=True)
                     temp_audio_path = os.path.join("temp", audio_file.name)
                     with open(temp_audio_path, "wb") as f:
                         f.write(audio_file.getbuffer())
                         
-                    st.markdown("### 🖥️ Consola de Extracción (IA)")
+                    st.markdown("###  Consola de Extracción (IA)")
                     log_box_letra = st.empty()
                     progress_bar_letra = st.progress(0)
                     
@@ -426,7 +458,7 @@ elif menu == "🎛️ Generador":
                         )
                         
                         progress_bar_letra.progress(100)
-                        print("¡Extracción completada con éxito!")
+                        print("Extracción completada con éxito.")
                     finally:
                         sys.stdout = old_stdout
                         sys.stderr = old_stderr
@@ -437,7 +469,7 @@ elif menu == "🎛️ Generador":
                     st.info("Corrige cualquier error en la letra antes de renderizar:")
                     texto_editado = st.text_area("Editor de Letras (Revisa y aprueba):", value=st.session_state.lyrics_text, height=250)
                     
-                    if st.button("🚀 Paso 2: Aprobar Letra y Renderizar Video"):
+                    if st.button(" Paso 2: Aprobar Letra y Renderizar Video"):
                         # NOTA: En batch con letras manuales, solo renderizamos la primera canción cargada.
                         temp_audio_txt = os.path.join("temp", os.path.splitext(audio_file.name)[0] + ".txt")
                         temp_audio_path = os.path.join("temp", audio_file.name)
@@ -450,9 +482,9 @@ elif menu == "🎛️ Generador":
             else:
                 st.info("Pega tu letra oficial aquí. La IA usará exactamente estas palabras y solo buscará en qué milisegundo se pronuncian para lograr una sincronización perfecta.")
                 texto_original = st.text_area("Letra Original de la Canción:", height=300, help="Asegúrate de que la letra esté completa e incluya todas las partes cantadas.")
-                if st.button("🚀 Sincronizar Letra y Renderizar Video"):
+                if st.button(" Sincronizar Letra y Renderizar Video"):
                     if texto_original.strip() == "":
-                        st.error("¡Por favor, pega la letra original en la caja de texto antes de continuar!")
+                        st.error("Por favor, introduzca la letra original en la caja de texto antes de continuar.")
                     else:
                         temp_audio_txt = os.path.join("temp", os.path.splitext(audio_file.name)[0] + ".txt")
                         temp_audio_path = os.path.join("temp", audio_file.name)
@@ -475,9 +507,9 @@ elif menu == "🎛️ Generador":
                         procesar_y_renderizar(dur_val, dur_val, audio_file, temp_audio_path)
                         
         else:
-            if st.button("🚀 Renderizar Álbum Completo (Batch)"):
+            if st.button(" Renderizar Álbum Completo (Batch)"):
                 for single_audio_file in audio_files:
-                    st.write(f"⏳ **Iniciando:** {single_audio_file.name}")
+                    st.write(f" **Iniciando:** {single_audio_file.name}")
                     # Guardar el archivo subido temporalmente
                     os.makedirs("temp", exist_ok=True)
                     temp_audio_path = os.path.join("temp", single_audio_file.name)
@@ -487,7 +519,7 @@ elif menu == "🎛️ Generador":
                     dur_val = ui_duracion if ui_duracion > 0 else None
                     procesar_y_renderizar(dur_val, dur_val, single_audio_file, temp_audio_path)
 
-elif menu == "🎬 Director IA":
+elif menu == "Director IA":
     st.title("Director IA (Deep Learning)")
     st.markdown("Delega el montaje visual y la sincronización a nuestra red neuronal.")
     
@@ -495,7 +527,7 @@ elif menu == "🎬 Director IA":
     clips_folder = st.text_input("Carpeta origen de clips generados (Opcional):", placeholder="Ej: RENDERS o deja vacío para escanear todo")
     duration_ia = st.number_input("Duración Test (Segundos, 0 = Completo)", value=0, min_value=0, max_value=600, key="ia_dur")
     
-    if st.button("✨ Iniciar Montaje Automático"):
+    if st.button(" Iniciar Montaje Automático"):
         if audio_file_ia is None:
             st.error("Debes subir una canción para iniciar el montaje.")
         else:
@@ -530,11 +562,11 @@ elif menu == "🎬 Director IA":
                     )
                     
                     if res:
-                        st.success(f"✅ ¡Montaje Épico completado! Guardado en {res}")
+                        st.success(f" Montaje completado. Guardado en {res}")
                         st.video(res)
                         with open(res, "rb") as file:
                             st.download_button(
-                                label="💾 Descargar Montaje IA",
+                                label=" Descargar Montaje IA",
                                 data=file,
                                 file_name=os.path.basename(res),
                                 mime="video/mp4"
@@ -544,25 +576,25 @@ elif menu == "🎬 Director IA":
                 except Exception as e:
                     st.error(f"Excepción en el Director IA: {e}")
 
-elif menu == "🧪 Motores":
+elif menu == "Motores":
     st.title("Motores Experimentales")
-    st.warning("⚠️ Estos motores están en desarrollo y pueden ser inestables.")
+    st.warning(" Estos motores están en desarrollo y pueden ser inestables.")
     st.selectbox("Motores", ["Caos 3D (Lorenz/Atractores)", "Fractales (IFS)", "Ecuaciones Inestables"])
 
-elif menu == "📚 Academia Matemática":
-    st.title("Academia Matemática Cósmica 📚")
-    st.markdown("Bienvenido al centro de aprendizaje matemático de la Cooperativa. Aquí podrás estudiar la física real detrás de nuestras simulaciones.")
+elif menu == "Academia Matemática":
+    st.title("Academia Matemática Cósmica ")
+    st.markdown("Bienvenido al centro de aprendizaje matemático del sistema. Aquí podrás estudiar la física real detrás de nuestras simulaciones.")
     
     manual_path = "explicacion funcionalidades/Manual_de_Usuario_2_Definitivo.pdf"
     if os.path.exists(manual_path):
         with open(manual_path, "rb") as f:
             st.download_button(
-                label="📥 Descargar Manual Definitivo (PDF)",
+                label=" Descargar Manual Definitivo (PDF)",
                 data=f,
                 file_name="Manual_de_Usuario_2_Definitivo.pdf",
                 mime="application/pdf"
             )
-    # Cargar reporte del agente
+    # Cargar reporte del sistema
     try:
         with open("data/reporte_matematico.md", "r", encoding="utf-8") as f:
             reporte = f.read()
@@ -570,8 +602,8 @@ elif menu == "📚 Academia Matemática":
     except FileNotFoundError:
         st.warning("El reporte matemático aún se está generando o no se encontró el archivo. Por favor espera unos minutos e intenta nuevamente.")
 
-elif menu == "🎧 Separador de Stems":
-    st.title("Separador de Pistas (Stems) 🎧")
+elif menu == "Separador de Stems":
+    st.title("Separador de Pistas (Stems) ")
     st.markdown("""
     Utiliza IA (**Demucs de Meta**) para separar tu canción en **Batería, Bajo, Voces y Otros**.
     *Nota: Si es la primera vez que lo usas, descargará automáticamente el modelo preentrenado (puede tardar unos minutos).*
@@ -637,9 +669,9 @@ elif menu == "🎧 Separador de Stems":
                     process.wait()
                     if process.returncode == 0:
                         progress_bar.progress(1.0)
-                        status_text.text("¡Completado!")
-                        st.success("¡Separación completada con éxito!")
-                        st.balloons()
+                        status_text.text("Completado.")
+                        st.success("Separación completada.")
+                        
                         
                         # Mostrar rutas
                         base_name = os.path.splitext(os.path.basename(temp_audio_path))[0]
@@ -656,7 +688,7 @@ elif menu == "🎧 Separador de Stems":
                     if os.path.exists(temp_audio_path):
                         os.remove(temp_audio_path)
 
-elif menu == "🧪 Laboratorio de Física":
+elif menu == "Laboratorio de Física":
     st.title("Laboratorio de Simulación (Sin Música)")
     st.markdown("Modo de simulación puramente física. No requiere canciones. Se inyectan perturbadores matemáticos sintéticos para observar la dinámica canónica de los sistemas fluidos y de reacción-difusión.")
     
@@ -761,7 +793,7 @@ elif menu == "🧪 Laboratorio de Física":
         st.markdown("- Perturbador de Frecuencia: Oscilador Senoidal (0.5 Hz)")
         st.markdown("- Renderizado: God Mode V2 (Numba + Multi-Threading)")
         
-    if st.button("🔬 Iniciar Simulación de Laboratorio", type="primary"):
+    if st.button(" Iniciar Simulación de Laboratorio", type="primary"):
         st.info("Laboratorio Puro de Sistemas Complejos: Evaluando Ecuación en Derivadas Parciales (Determinista)...")
         
         # Desacople total: Importar el simulador puro en lugar del motor audiovisual
@@ -802,11 +834,11 @@ elif menu == "🧪 Laboratorio de Física":
                 )
                 
                 if success and os.path.exists(temp_video_lab):
-                    st.success("✅ Simulación rigurosa completada.")
+                    st.success(" Simulación rigurosa completada.")
                     st.video(temp_video_lab)
                     with open(temp_video_lab, "rb") as file:
                         st.download_button(
-                            label="💾 Descargar Simulación",
+                            label=" Descargar Simulación",
                             data=file,
                             file_name=os.path.basename(temp_video_lab),
                             mime="video/mp4"
@@ -816,17 +848,17 @@ elif menu == "🧪 Laboratorio de Física":
             except Exception as e:
                 st.error(f"Error Crítico Numérico: {e}")
 
-elif menu == "⚙️ Configuración":
+elif menu == "Configuración":
     st.title("Configuración Global")
     st.selectbox("Resolución de Salida", ["1920x1080 (FHD)", "1280x720 (HD)", "640x360 (SD)"])
     st.number_input("FPS (Frames por segundo)", value=30, min_value=15, max_value=60)
     st.text_input("Ruta de Guardado", value="RENDERS/")
 
-elif menu == "🎵 Nihil Morari (Álbum)":
-    st.title("🎵 Nihil Morari - Rebeldía Cósmica")
+elif menu == "Nihil Morari (Álbum)":
+    st.title(" Nihil Morari - Rebeldía Cósmica")
     st.write("*Rebeldía Cósmica es un proyecto musical latinoamericano que mezcla rock progresivo y experimental con synth-pop, heavy metal, salsa y más. Sus canciones forman parte de un álbum conceptual que explora temas como el nihilismo, la conciencia y el cosmos.*")
     st.markdown("### Escucha el álbum completo aquí:")
-    st.markdown("[▶️ **Rebeldía Cósmica en Bandcamp: Nihil Morari**](https://rebeldiacosmica.bandcamp.com/album/nihil-morari-2)", unsafe_allow_html=True)
+    st.markdown("[ **Rebeldía Cósmica en Bandcamp: Nihil Morari**](https://rebeldiacosmica.bandcamp.com/album/nihil-morari-2)", unsafe_allow_html=True)
     st.markdown("---")
     
     st.markdown('''
