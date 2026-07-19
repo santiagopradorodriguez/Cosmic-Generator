@@ -15,8 +15,6 @@ from audio.motor_lyrics import transcribir_audio_para_edicion
 
 import time
 
-import time
-
 try:
     from streamlit.runtime.scriptrunner import get_script_run_ctx, add_script_run_ctx
 except ImportError:
@@ -37,29 +35,30 @@ class StreamlitLogRedirector:
         self.text = ""
         self.terminal = sys.stdout
         self.last_update = 0
-        self._is_writing = False
+        self._lock = threading.Lock()
         
     def write(self, msg):
-        if self._is_writing:
+        if not self._lock.acquire(blocking=False):
             self.terminal.write(msg)
             return
             
-        self._is_writing = True
         try:
             self.text += msg
+            # Evitar memory leak actuando como un Ring Buffer
+            if len(self.text) > 10000: self.text = self.text[-10000:] 
             self.terminal.write(msg)
             
-            # Ignorar actualización visual si el log viene de un hilo secundario sin contexto (Numba, Audio)
-            if get_script_run_ctx() is None:
+            # Ignorar actualización visual si el log viene de un hilo secundario
+            # para evitar colisiones con Streamlit
+            if not getattr(self.st_empty_element, "_is_rendered", True):
                 return
                 
             now = time.time()
-            # Actualizar UI como máximo 2 veces por segundo (cada 0.5s)
             if now - self.last_update > 0.5:
                 self.st_empty_element.code(self.text[-2500:], language='bash')
                 self.last_update = now
         finally:
-            self._is_writing = False
+            self._lock.release()
             
     def flush(self):
         self.terminal.flush()
@@ -165,6 +164,7 @@ elif menu == "🎛️ Generador":
                 "Selecciona Motor Matemático", 
                 [
                     "Mix (Todos los Motores)", 
+                    "Motor ProjectM (MilkDrop)",
                     "Gray-Scott Puro", 
                     "Kuramoto-Sivashinsky (Fuego)",
                     "Gross-Pitaevskii (Cuántica)", 
@@ -224,6 +224,7 @@ elif menu == "🎛️ Generador":
                     e9 = st.checkbox("Red Neuronal Rápida (CPPN)", value=True)
                     e10 = st.checkbox("Entidades Alienígenas (Pareidolia)", value=True)
                     e11 = st.checkbox("Relatividad General (Agujero Negro)", value=True)
+                    e12 = st.checkbox("Motor ProjectM (MilkDrop)", value=False)
                 
                 if e1: custom_engines_list.append('GS')
                 if e2: custom_engines_list.append('KS')
@@ -241,6 +242,8 @@ elif menu == "🎛️ Generador":
         # Determinar allowed_engines final basado en el selectbox principal
         if modo_render == "Mix (Todos los Motores)":
             allowed_engines_list = custom_engines_list # Usa lo que haya en avanzado
+        elif modo_render == "Motor ProjectM (MilkDrop)":
+            allowed_engines_list = ['PROJECTM']
         elif modo_render == "Gray-Scott Puro":
             allowed_engines_list = ['GS']
         elif modo_render == "Kuramoto-Sivashinsky (Fuego)":
@@ -298,26 +301,56 @@ elif menu == "🎛️ Generador":
                     def update_progress(current, total):
                         progress_bar.progress(int((current / total) * 100))
                         
-                    success = generar_animacion_god_mode(
-                        ruta_audio=target_audio_path,
-                        nombre_salida_temp=temp_video,
-                        fps=30,
-                        duracion=dur_val,
-                        seed=ui_seed,
-                        allowed_engines=allowed_engines_list,
-                        use_spirits=use_spirits,
-                        use_kaleido=use_kaleido,
-                        use_flash=use_flash,
-                        use_chroma=use_chroma,
-                        use_lyrics=use_lyrics,
-                        lyrics_pos=lyrics_pos,
-                        use_stems=use_stems,
-                        stem_folder=os.path.join(os.getcwd(), "STEMS", "htdemucs", os.path.splitext(target_audio_file.name)[0]),
-                        use_superposition=use_superposition,
-                        progress_callback=update_progress,
-                        hq_mode=hq_mode,
-                        is_reel=is_reel
-                    )
+                    if modo_render == "Motor ProjectM (MilkDrop)":
+                        import subprocess
+                        script_path = os.path.join(os.path.dirname(__file__), 'src', 'render', 'stable', 'render_projectm.py')
+                        
+                        if is_reel:
+                            w, h = 1080, 1920
+                        else:
+                            from src.core.config import WIDTH as C_WIDTH, HEIGHT as C_HEIGHT
+                            w, h = C_WIDTH, C_HEIGHT
+                            
+                        # Modo normal reduce resolución a la mitad por rendimiento (salvo en HQ)
+                        if not hq_mode:
+                            w, h = w // 2, h // 2
+                        
+                        cmd = [sys.executable, script_path, "--audio", target_audio_path, "--output", temp_video, "--fps", "30", "--width", str(w), "--height", str(h)]
+                        if dur_val is not None:
+                            cmd.extend(["--duracion", str(dur_val)])
+                            
+                        # Ejecutar en proceso separado aislando los crashes OpenGL de Streamlit
+                        result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                        
+                        # Escribir el log devuelto por el proceso al redirector
+                        sys.stdout.write(result.stdout)
+                        
+                        if result.returncode == 0:
+                            success = True
+                        else:
+                            success = False
+                            st.error(f"El motor ProjectM falló. Código de salida: {result.returncode}")
+                    else:
+                        success = generar_animacion_god_mode(
+                            ruta_audio=target_audio_path,
+                            nombre_salida_temp=temp_video,
+                            fps=30,
+                            duracion=dur_val,
+                            seed=ui_seed,
+                            allowed_engines=allowed_engines_list,
+                            use_spirits=use_spirits,
+                            use_kaleido=use_kaleido,
+                            use_flash=use_flash,
+                            use_chroma=use_chroma,
+                            use_lyrics=use_lyrics,
+                            lyrics_pos=lyrics_pos,
+                            use_stems=use_stems,
+                            stem_folder=os.path.join(os.getcwd(), "STEMS", "htdemucs", os.path.splitext(target_audio_file.name)[0]),
+                            use_superposition=use_superposition,
+                            progress_callback=update_progress,
+                            hq_mode=hq_mode,
+                            is_reel=is_reel
+                        )
                     progress_bar.progress(100)
                     
                     if success:
