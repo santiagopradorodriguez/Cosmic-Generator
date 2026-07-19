@@ -6,6 +6,7 @@
 # ==============================================================================
 
 import os
+os.environ["PYOPENGL_PLATFORM"] = "egl"
 import moderngl
 import numpy as np
 
@@ -23,7 +24,7 @@ class ProjectMHeadlessContext:
         self.depth_renderbuffer = None
         
         # Forzar el uso de EGL a nivel de variables de entorno para PyOpenGL/moderngl
-        os.environ['PYOPENGL_PLATFORM'] = 'egl'
+        pass
         
     def initialize(self):
         """
