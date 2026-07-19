@@ -1,44 +1,44 @@
-# 🌌 Cosmic Generator V2.1
-**El Motor Visual de la Cooperativa "Rebeldía Cósmica"**
+# Cosmic Generator V2.1
+**Visual Engine by the "Rebeldía Cósmica" Cooperative**
 
-¡Bienvenidxs a la revolución visual! **Cosmic Generator** es un avanzado motor de arte matemático impulsado por Inteligencia Artificial y dinámicas no lineales. Nuestra herramienta está diseñada para "escuchar" la música, respirar su esencia y generar visuales deslumbrantes basados en la comunión entre el caos algorítmico y nuestro Director de IA. 
+Welcome to Cosmic Generator. This software is an advanced mathematical art engine driven by Artificial Intelligence and non-linear dynamics. The tool is designed to analyze audio inputs and generate visual outputs based on algorithmic chaos and our AI Director system.
 
-Aquí no hay barreras de presupuesto: creemos firmemente que todo artista emergente tiene derecho a un videoclip espectacular. ¡Democratizar el arte es nuestra misión!
+Our mission is to provide emerging artists with access to high-quality visual content, ensuring that budget constraints do not limit artistic expression.
 
-## 🚀 Novedades Épicas: Versión 2.0 (Streamlit Beta)
-¡La revolución visual evoluciona! Nuestra nueva versión trae herramientas que elevan el estándar de democratización del arte:
-- **Santuario "Nihil Morari" (NUEVO):** La UI ahora cuenta con una pestaña promocional oficial celebrando el álbum "Nihil Morari", incluyendo su imponente arte y un enlace directo a Bandcamp. ¡Nuestra raíz artística!
-- **Luma Tone Mapping HDR (NUEVO):** Incorporado en el Modo Mix para la retroalimentación analógica. Evitamos que la energía sature la pantalla a blanco intenso, logrando una gradación de colores verdaderamente cinemática y profunda.
-- **Alineación Forzada Absoluta (Forced Alignment):** En el menú de letras, hemos roto la dependencia de los errores ortográficos de la IA. ¡Pega tu letra oficial exacta y deja que nuestro motor calcule milimétricamente el tiempo de cada sílaba!
-- **Barra de Progreso Fluida:** Monitorea la magia del Forced Alignment a través de una barra de carga rediseñada en la UI que fluye en sintonía con el algoritmo.
-- **Destellos y Bloom Suavizados:** Vinculados al bombo (kick), hemos optimizado los efectos lumínicos. Disfruta del impacto brutal de las explosiones de energía protegiendo la retina de tus espectadores. ¡Caos responsable sin perder agresividad!
+## New Features: Version 2.0 (Streamlit Beta)
+The latest version introduces tools that elevate our standard of operations:
+- **"Nihil Morari" Promotional Sanctuary:** The user interface now features an official promotional tab for the "Nihil Morari" album, including its artwork and a direct link to Bandcamp.
+- **Luma Tone Mapping HDR:** Integrated into the Mix Mode for analog feedback. This feature prevents energy saturation to stark white, achieving a cinematic and deep color grading.
+- **Absolute Forced Alignment:** In the lyrics menu, we have removed dependency on AI orthographic errors. Users can input exact official lyrics, and the engine will precisely calculate syllable timing.
+- **Fluid Progress Bar:** Monitor the Forced Alignment process through a redesigned loading bar in the UI.
+- **Smoothed Flares and Bloom:** Linked to the kick drum, lighting effects have been optimized. This ensures visual impact while protecting the viewer's retina, maintaining a responsible yet aggressive aesthetic.
 
-## ⚡ Características Centrales
-- **Cromestesia Global:** La IA extrae la "Tonalidad Reina" absoluta de la canción y fuerza una Paleta de Color Sinestésica Emocional a todo el video.
-- **Sinestesia Multi-Stems:** Integración con redes neuronales de aislamiento acústico. El caos físico responde a la batería, el arte matemático responde a los sintetizadores y la rotación al bajo.
-- **Modularidad:** Motores separados por ramas estables (Fluidos, Automatas Celulares) y experimentales (Redes Neuronales CPPN, Caos 3D Lorenz, Fractales IFS).
-- **Director de IA:** Analiza la pista de audio y selecciona la estética visual y los parámetros mediante IA.
-- **Interfaz Streamlit Neón:** Una interfaz fácil e intuitiva con estilo Cyberpunk/Spotify para una experiencia de usuario fluida.
+## Core Features
+- **Global Chromesthesia:** The AI extracts the primary tonality of the track and applies an emotional synesthetic color palette to the entire video.
+- **Multi-Stems Synesthesia:** Integration with acoustic isolation neural networks. Physical chaos responds to the drums, mathematical art to the synthesizers, and rotation to the bass.
+- **Modularity:** Separate engines for stable branches (Fluids, Cellular Automata) and experimental branches (CPPN Neural Networks, 3D Lorenz Chaos, IFS Fractals).
+- **AI Director:** Analyzes the audio track and selects visual aesthetics and parameters using AI.
+- **Streamlit Interface:** A user-friendly interface designed for a seamless user experience.
 
-## 🌟 Cooperativa Central de Agentes IA
+## AI Agents Central Cooperative
 
-En el corazón de **Cosmic Generator** palpita la **Cooperativa Central de Agentes IA**, un esfuerzo colectivo y asambleario diseñado para democratizar la creación artística. Nuestra misión es empoderar a los artistas musicales emergentes, dotándolos de herramientas visuales de vanguardia sin que el presupuesto sea un obstáculo. Todo creador merece un videoclip espectacular que exprese fielmente la esencia de su sonido.
+At the core of Cosmic Generator is the AI Agents Central Cooperative, a collective effort designed to facilitate artistic creation. Our goal is to empower emerging musical artists by providing cutting-edge visual tools.
 
-Para lograr esta utopía de arte accesible, nuestra cooperativa se organiza en cuatro equipos autónomos pero profundamente interconectados:
+To achieve this, our organization is structured into four autonomous yet interconnected teams:
 
-- **👨‍💻 Equipo de Programación:** Los arquitectos del código. Encargados de tejer las bases de software, optimizar los algoritmos y asegurar que nuestra infraestructura tecnológica sea robusta y escalable.
-- **🌌 Equipo de Física e IA:** Los traductores de la naturaleza. Transforman las leyes del universo, el caos y los modelos de aprendizaje profundo en motores matemáticos que laten al ritmo de la música.
-- **🎨 Equipo de Arte:** Los poetas de la estética. Se dedican a comprender la emoción acústica, seleccionando paletas de colores (Cromestesia) y estilos visuales para que cada fotograma tenga alma.
-- **⚖️ Equipo de Gerencia/Antigravity:** Los guardianes de la visión. Coordinan los esfuerzos asamblearios, gestionan el flujo de trabajo y garantizan que cada decisión tecnológica responda fielmente a nuestros ideales de democratización.
+- **Programming Team:** Responsible for software architecture, algorithm optimization, and ensuring technological infrastructure scalability.
+- **Physics and AI Team:** Translates physical laws, chaos, and deep learning models into mathematical engines synchronized with audio.
+- **Art Team:** Focuses on acoustic emotion, selecting color palettes (Chromesthesia) and visual styles.
+- **Management/Antigravity Team:** Coordinates efforts, manages workflow, and ensures technological decisions align with our objectives.
 
-## 🛠️ Instalación y Uso
-1. Clona el repositorio.
-2. Instala las dependencias: `pip install -r requirements.txt`
-3. Ejecuta la aplicación web:
+## Installation and Usage
+1. Clone the repository.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Execute the web application:
    ```bash
    streamlit run app.py
    ```
-4. Navega en el menú lateral, sube tu `.wav` o `.flac` y ¡Renderiza!
+4. Navigate the side menu, upload a `.wav` or `.flac` file, and render.
 
-## 👥 Autores
-- **Santiago Prado** - (Estudiante de Física y Compositor)
+## Authors
+- **Santiago Prado** - Physics Student and Composer
