@@ -5,6 +5,63 @@ import cv2
 import numpy as np
 import random
 
+class DirectorIA:
+    def __init__(self, fps=30):
+        self.fps = fps
+        self.sentiment = "neutral"
+        self.intensity = 0.0
+        self.target_cmap = "viridis"
+        self.time_since_cut = 0.0
+        
+    def analyze_frame(self, drums, bass, vocals, other):
+        # Calcular intensidad global (0.0 a 1.0)
+        self.intensity = (drums + bass + vocals + other) / 4.0
+        self.time_since_cut += 1.0 / self.fps
+        
+        # --- ANALIZAR SENTIMIENTO ---
+        # Euforia: Voces altas, mucha percusión (Cálidos)
+        if vocals > 0.4 and self.intensity > 0.5:
+            self.sentiment = "euforia"
+            self.target_cmap = "magma"
+        # Agresivo/Oscuro: Mucho bajo y batería, pocas voces
+        elif bass > 0.5 and drums > 0.4 and vocals < 0.3:
+            self.sentiment = "agresivo"
+            self.target_cmap = "plasma"
+        # Calma: Baja intensidad
+        elif self.intensity < 0.3:
+            self.sentiment = "calma"
+            self.target_cmap = "ocean"
+        else:
+            self.sentiment = "neutral"
+            self.target_cmap = "viridis"
+            
+        return self.sentiment
+        
+    def decide_camera_cut(self, current_camera_mode, kick, energy):
+        import random
+        # --- DECIDIR CORTES Y TRANSICIONES ---
+        force_cut = False
+        new_mode = current_camera_mode
+        
+        if self.sentiment == "euforia" and self.time_since_cut > 1.5 and kick > 0.7:
+            force_cut = True
+            new_mode = random.choice([1, 3]) # Vértigo o Derretimiento
+            self.time_since_cut = 0.0
+        elif self.sentiment == "agresivo" and self.time_since_cut > 2.0 and kick > 0.8:
+            force_cut = True
+            new_mode = random.choice([1, 2]) # Vértigo o Alejamiento
+            self.time_since_cut = 0.0
+        elif self.sentiment == "calma" and self.time_since_cut > 5.0 and energy > 0.5:
+            force_cut = True
+            new_mode = 0 # Clásico paneo
+            self.time_since_cut = 0.0
+        elif kick > 0.9 and self.time_since_cut > 1.0:
+            force_cut = True
+            new_mode = random.choice([1, 2, 3])
+            self.time_since_cut = 0.0
+            
+        return force_cut, new_mode
+
 class CamaraVirtual:
     def __init__(self, width, height):
         self.w = width
