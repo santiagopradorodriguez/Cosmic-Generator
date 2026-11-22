@@ -1,0 +1,24 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
+glcontext
+imageio-ffmpeg
+librosa
+matplotlib
+moderngl
+moviepy<2.0.0
+numba
+numpy
+openai-whisper
+opencv-python-headless
+pillow
+PyOpenGL
+requests
+scipy
+soundfile
+SpeechRecognition
+streamlit
+torch
+tqdm
+uvicorn
+# Opcional para recorte automático perfecto de personajes 2.5D:
+# rembg

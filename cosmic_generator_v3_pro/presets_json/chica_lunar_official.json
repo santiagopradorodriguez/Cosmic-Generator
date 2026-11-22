@@ -1,0 +1,110 @@
+{
+  "name": "Chica Lunar - Official 3 Acts (Rebeldía Cósmica)",
+  "art_preset": "chica_lunar_3_actos",
+  "fps": 24,
+  "posterize_fps": 12,
+  "width": 1920,
+  "height": 1080,
+  "relief_3d_strength": 0.6,
+  "grain": 0.07,
+  "enable_procedural_symbols": true,
+  "enable_stage_25d": true,
+  "crossfade_frames": 10,
+  "act_boundaries_sec": [
+    0.0,
+    71.0,
+    158.0
+  ],
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 18.0,
+      "act": 0,
+      "engine": "MOIRE_TUNNEL",
+      "cmap": "magma",
+      "kaleido": false,
+      "label": "Intro FX Espacial"
+    },
+    {
+      "start": 18.0,
+      "end": 38.0,
+      "act": 0,
+      "engine": "GS",
+      "cmap": "magma",
+      "kaleido": false,
+      "label": "Intro Rítmica / Cápsula"
+    },
+    {
+      "start": 38.0,
+      "end": 71.0,
+      "act": 0,
+      "engine": "WAVE",
+      "cmap": "plasma",
+      "kaleido": false,
+      "label": "Estrofa 1 - Solo busco una señal"
+    },
+    {
+      "start": 71.0,
+      "end": 101.0,
+      "act": 1,
+      "engine": "MOIRE_TUNNEL",
+      "cmap": "winter",
+      "kaleido": true,
+      "label": "Estribillo 1 - Dos líneas tangentes"
+    },
+    {
+      "start": 101.0,
+      "end": 118.0,
+      "act": 1,
+      "engine": "CLIFFORD",
+      "cmap": "ocean",
+      "kaleido": false,
+      "label": "Post-Estribillo 1 + Transición Sintes"
+    },
+    {
+      "start": 118.0,
+      "end": 158.0,
+      "act": 1,
+      "engine": "GS",
+      "cmap": "GnBu",
+      "kaleido": false,
+      "label": "Solo Space-Funk Psicodélico"
+    },
+    {
+      "start": 158.0,
+      "end": 192.0,
+      "act": 2,
+      "engine": "RELATIVITY",
+      "cmap": "plasma",
+      "kaleido": false,
+      "label": "Estribillo 2 - Eclipse Lunar"
+    },
+    {
+      "start": 192.0,
+      "end": 209.0,
+      "act": 2,
+      "engine": "CLIFFORD",
+      "cmap": "magma",
+      "kaleido": false,
+      "label": "Post-Estribillo 2 + Puente Coral"
+    },
+    {
+      "start": 209.0,
+      "end": 236.0,
+      "act": 2,
+      "engine": "KS",
+      "cmap": "inferno",
+      "kaleido": true,
+      "label": "Clímax Final - Chica Lunar"
+    },
+    {
+      "start": 236.0,
+      "end": 260.0,
+      "act": 2,
+      "engine": "MOIRE_TUNNEL",
+      "cmap": "twilight",
+      "kaleido": false,
+      "label": "Outro Espacial"
+    }
+  ]
+}

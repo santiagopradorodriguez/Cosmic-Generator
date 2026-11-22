@@ -1,0 +1,62 @@
+Actuá como Ingeniero Senior de Gráficos Procedurales, Video Pipeline y Dirección Técnica Audiovisual.
+Tu objetivo es poner en marcha **Cosmic Generator V3.0 Pro** en este repositorio y producir el videoclip oficial de **"Chica Lunar"** (de Rebeldía Cósmica) con la máxima calidad visual posible, sin depender de generadores de video IA inconsistentes.
+
+### QUÉ TRAE ESTA VERSIÓN V3.0 PRO (YA IMPLEMENTADO EN EL REPO)
+1. **`src/core/cinema_postfx.py`**: Mastering ACES Filmic, Relieve 3D Blinn-Phong sobre EDPs, motor nativo `MOIRE_TUNNEL` a resolución completa, capa simbólica de Chica Lunar (Orbe Negro / Líneas Tangentes / Eclipse + Hipercubo 3D), aberración cromática radial óptica, halación y grano 16mm, y 5 presets curados (`chica_lunar_3_actos` por defecto).
+2. **`src/core/stage_25d.py`**: Animador 2.5D de personajes propios recortados (`assets/chica_lunar/protagonist.png`, `lunar_girl.png`, `eclipse.png`) con *squash & stretch*, deformación líquida *rubber-hose*, ecos fantasmales en los delays vocales y coreografía automática en 3 Actos.
+3. **`src/render/stable/render_v3_cinema.py`**: Motor flagship en **1 sola pasada FFmpeg (`libx264`, CRF 16, `yuv420p`, AAC 320k)** + modo `--preview-time` (1 frame instantáneo) + cadencia indie `12fps` opcional.
+4. **`presets_json/chica_lunar_official.json`**: Guion temporal exacto de *"Chica Lunar"* (Acto 1 Magenta `0:00–1:11`, Acto 2 Cian `1:11–2:38`, Acto 3 Eclipse Negro `2:38–4:15`).
+5. **`src/core/blender_bridge.py`**: Exportador opcional de escena 2.5D/3D completa para Blender 4.x (`blender_export/blender_chica_lunar_scene.py`).
+6. **Fixes críticos aplicados en el motor legacy (`render_standard.py`, `config.py`, `nucleo_visual.py`, `audio_analyzer.py`, `app.py`)**: Corregida inversión RGB->BGR, corregido damping de `WAVE`, implementado Atractor de `CLIFFORD` real en Numba, eliminada la sopa destructiva de 12 FX y quitada la marca de agua forzada.
+
+---
+
+### PLAN DE EJECUCIÓN PASO A PASO (EJECUTÁ EN ORDEN)
+
+#### PASO 1: Verificación del Entorno y Dependencias
+1. Verificá que `python`, `ffmpeg` (o `imageio-ffmpeg`), `numpy`, `cv2`, `librosa`, `numba`, `scipy`, `matplotlib` y `streamlit` estén instalados. Instalá lo que falte desde `requirements.txt`.
+2. Verificá que el audio master (`master chica lunar nuevo.flac` o la pista de Chica Lunar que te indique el usuario) esté accesible en la raíz o en `./data/`. Si no lo encontrás, pedime la ruta exacta antes de seguir.
+
+#### PASO 2: Preparación de Sprites 2.5D (Opcional pero RECOMENDADO)
+1. Revisá si el usuario ya dejó ilustraciones de personajes en `./assets/chica_lunar/` o en la carpeta del proyecto (por ejemplo `protagonist.png`, `lunar_girl.png`, `eclipse.png` o las referencias JPG de Rebeldía Cósmica).
+2. Si hay imágenes JPG sin transparencia (con fondo), instalá `rembg` si es posible (o usá nuestro recorte integrado) y ejecutá:
+   ```bash
+   python src/utils/cutout_sprites.py "<ruta_imagen_protagonista>" assets/chica_lunar/protagonist.png
+   python src/utils/cutout_sprites.py "<ruta_imagen_chica_lunar>" assets/chica_lunar/lunar_girl.png
+   ```
+3. Si el usuario todavía no cargó sprites, no frenes: el motor funciona espectacular igual con física 3D + Moiré + Símbolos procedimentales (Orbe, Líneas Tangentes y Eclipse + Hipercubo 3D).
+
+#### PASO 3: Validación Visual Rápida (3 Frames Clave en < 5 segundos)
+Antes de renderizar 4 minutos de video, generá 3 previews estáticos para comprobar los 3 Actos cromáticos de *"Chica Lunar"*:
+```bash
+python src/render/stable/render_v3_cinema.py --preset presets_json/chica_lunar_official.json --preview-time 45  --preview-out temp/preview_acto1_magenta.png
+python src/render/stable/render_v3_cinema.py --preset presets_json/chica_lunar_official.json --preview-time 80  --preview-out temp/preview_acto2_cian.png
+python src/render/stable/render_v3_cinema.py --preset presets_json/chica_lunar_official.json --preview-time 215 --preview-out temp/preview_acto3_eclipse.png
+```
+Verificá que los 3 PNG existan, no estén negros/quemados y mostrame confirmación (o abrilos si hay entorno gráfico).
+
+#### PASO 4: Prueba Piloto de Transición de Acto (18 segundos: `1:05` a `1:23`)
+Renderizá un tramo corto en 720p que cruce exactamente el estallido del primer estribillo (`1:11`, cambio abrupto de Acto 1 Magenta a Acto 2 Cian):
+```bash
+python src/render/stable/render_v3_cinema.py "master chica lunar nuevo.flac"   --preset presets_json/chica_lunar_official.json   --sprites-dir assets/chica_lunar   --width 1280 --height 720 --fps 24 --posterize-fps 12   --start-sec 65 --duration 18   --output RENDERS/Chica_Lunar_PILOT_transicion.mp4
+```
+Esperá mi confirmación sobre el look y ritmo del piloto (o ajustes finos en `presets_json/chica_lunar_official.json`).
+
+#### PASO 5: Render Master Final 1080p CRF 16 (Canción Completa)
+Cuando apruebe el piloto (si además hay stems de Demucs en `STEMS/htdemucs/...`, agregá `--stems`):
+```bash
+python src/render/stable/render_v3_cinema.py "master chica lunar nuevo.flac"   --preset presets_json/chica_lunar_official.json   --sprites-dir assets/chica_lunar   --width 1920 --height 1080 --fps 24 --posterize-fps 12 --crf 16   --output RENDERS/Chica_Lunar_OFFICIAL_V3_1080p.mp4
+```
+
+#### PASO 6 (OPCIONAL — PUENTE A BLENDER 3D/2.5D)
+Si quiero llevar los personajes y la cámara a 3D real en Blender usando el render V3 como fondo envolvente, corré un script corto llamando a `export_blender_scene_script(...)` desde `src/core/blender_bridge.py` (o usá el botón "Exportar Escena a Blender" dentro de `streamlit run app.py`) y ejecutá:
+```bash
+blender --python blender_export/blender_chica_lunar_scene.py
+```
+
+#### REGLAS DE ORO PARA EL AGENTE
+- Nunca vuelvas a usar `cv2.VideoWriter(..., 'mp4v')` ni recompresión doble con MoviePy: usá siempre `FFmpegPipeWriter` (`libx264`, `CRF 16`, `yuv420p`).
+- Si te pido retocar tiempos, motores o paletas de *"Chica Lunar"*, editá `presets_json/chica_lunar_official.json` o `ART_PRESETS` en `src/core/cinema_postfx.py` y volvé a sacar los 3 previews del Paso 3 antes de renderizar el master completo.
+- Reportame siempre: resolución final, FPS, tiempo de render, tamaño del MP4 y si se cargaron sprites 2.5D y/o stems de Demucs.
+
+Arrancá ahora con el PASO 1 y PASO 3.
