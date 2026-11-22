@@ -1,0 +1,28 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
+faster-whisper
+glcontext
+imageio-ffmpeg
+librosa
+matplotlib
+moderngl
+moviepy<2.0.0
+numba
+numpy
+openai-whisper
+opencv-python-headless
+pandas
+pillow
+PyOpenGL
+requests
+scipy
+soundfile
+SpeechRecognition
+streamlit
+torch
+tqdm
+uvicorn
+# Recomendado para separación neuronal de 4 stems y recorte IA de sprites:
+# demucs
+# stable-ts
+# rembg
