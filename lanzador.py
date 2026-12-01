@@ -14,7 +14,7 @@ import time
 class VisualizerLauncher:
     def __init__(self, root):
         self.root = root
-        self.root.title("🚀 Motor de Visualización Física")
+        self.root.title("🌙 Cosmic Generator V5.0 Pro — Desktop Studio")
         self.root.geometry("420x900") # Aumentado para evitar cortes
         self.root.configure(bg="#1e1e1e")
         
@@ -35,7 +35,9 @@ class VisualizerLauncher:
         self.start_ai_server()
 
         # Título
-        lbl_title = tk.Label(root, text="MOTOR DE RENDER", font=('Helvetica', 14, 'bold'), bg="#1e1e1e", fg="#00ffcc")
+        lbl_title = tk.Label(root, text="COSMIC STUDIO V4.0 ULTRA PRO", font=('Helvetica', 14, 'bold'), bg="#1e1e1e", fg="#00e5ff")
+        btn_web_v4 = ttk.Button(root, text="🌐 ABRIR ESTUDIO WEB V4 (STREAMLIT)", command=lambda: subprocess.Popen([sys.executable, "-m", "streamlit", "run", os.path.join(self.base_dir, "app.py")]))
+        btn_web_v4.pack(fill="x", padx=12, pady=2)
         lbl_title.pack(pady=10)
         
         # Variable para la canción
@@ -165,15 +167,16 @@ class VisualizerLauncher:
 
         # Lista de Scripts
         self.scripts = [
-            ("🚀 God Mode (Estándar)", os.path.join(self.base_dir, "src", "render_standard.py")),
-            ("🧠 Neural (IA)", os.path.join(self.base_dir, "src", "render_main_autoencoders.py")),
-            ("🏛️ Clásico (Main)", os.path.join(self.base_dir, "src", "render_main clasico.py")),
-            ("🧬 Lenia (Vida)", os.path.join(self.base_dir, "src", "render_lenia.py")),
-            ("🌊 Fluidos (LBM)", os.path.join(self.base_dir, "src", "render_lbm.py")),
-            ("🌀 Caos (3D)", os.path.join(self.base_dir, "src", "render_chaos.py")),
-            ("🌿 Fractales (IFS)", os.path.join(self.base_dir, "src", "render_ifs.py")),
-            ("🧪 Experimental", os.path.join(self.base_dir, "src", "render_experimental.py")),
-            ("📜 Legacy (V1.0)", os.path.join(self.base_dir, "src", "render_main_legacy.py")),
+            ("🎬 Cinema V5 Pro", os.path.join(self.base_dir, "src", "render", "stable", "render_v5_pro.py")),
+            ("🚀 God Mode (Estándar)", os.path.join(self.base_dir, "src", "render", "stable", "render_standard.py")),
+            ("🧠 Neural (IA)", os.path.join(self.base_dir, "src", "render", "stable", "render_main_autoencoders.py")),
+            ("🏛️ Clásico (Main)", os.path.join(self.base_dir, "src", "render", "stable", "render_main_clasico.py")),
+            ("🧬 Lenia (Vida)", os.path.join(self.base_dir, "src", "render", "stable", "render_lenia.py")),
+            ("🌊 Fluidos (LBM)", os.path.join(self.base_dir, "src", "render", "stable", "render_lbm.py")),
+            ("🌀 Caos (3D)", os.path.join(self.base_dir, "src", "render", "experimental", "render_chaos.py")),
+            ("🌿 Fractales (IFS)", os.path.join(self.base_dir, "src", "render", "experimental", "render_ifs.py")),
+            ("🧪 Experimental", os.path.join(self.base_dir, "src", "render", "experimental", "render_experimental.py")),
+            ("📜 Legacy (V1.0)", os.path.join(self.base_dir, "src", "render", "stable", "render_main_legacy.py")),
         ]
 
         # Frame contenedor para grid de scripts (2 columnas)
@@ -213,7 +216,7 @@ class VisualizerLauncher:
     def start_ai_server(self):
         """Inicia el servidor FastAPI en un hilo separado si no está corriendo."""
         def run_server():
-            api_path = os.path.join(self.base_dir, "src", "api_ai.py")
+            api_path = os.path.join(self.base_dir, "src", "ai", "api_ai.py")
             if os.path.exists(api_path):
                 # Verificar si ya está corriendo (simple check de puerto)
                 try:
@@ -600,7 +603,7 @@ class VisualizerLauncher:
 
     def update_config_file(self, event=None):
         """Edita src/config.py con la resolución seleccionada"""
-        config_path = os.path.join("src", "config.py")
+        config_path = os.path.join("src", "core", "config.py")
         if not os.path.exists(config_path):
             return
         
@@ -910,7 +913,7 @@ class VisualizerLauncher:
         self.root.after(0, lambda: self.status_label.config(text="🎬 Ejecutando Director IA...", fg="cyan"))
         print(f"\n{'='*50}\n🎬 EJECUTANDO DIRECTOR IA\n{'='*50}")
         
-        director_script = os.path.join(self.base_dir, "src", "director_ai.py")
+        director_script = os.path.join(self.base_dir, "src", "ai", "director_ai.py")
         if os.path.exists(director_script):
             cmd_dir = [sys.executable, director_script, self.audio_file]
             if dur_str:
@@ -940,7 +943,7 @@ class VisualizerLauncher:
             messagebox.showwarning("Atención", "Por favor selecciona una canción primero.")
             return
             
-        script_path = os.path.join(self.base_dir, "src", "director_ai.py")
+        script_path = os.path.join(self.base_dir, "src", "ai", "director_ai.py")
         if not os.path.exists(script_path):
             # Si no existe, crearlo al vuelo (opcional, pero mejor tener el archivo)
             messagebox.showerror("Error", "No se encontró src/director_ai.py")

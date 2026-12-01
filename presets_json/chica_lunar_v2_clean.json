@@ -1,0 +1,3430 @@
+{
+  "version": "6.3",
+  "method": "stable_whisper_medium_trimmed_intro_verified",
+  "source_audio": "vocals.wav",
+  "segments": [
+    {
+      "start": 20.82,
+      "end": 23.16,
+      "text": "Solo busco una señal",
+      "words": [
+        {
+          "text": "Solo",
+          "start": 20.82,
+          "end": 21.371,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 20.82,
+              "end": 21.096
+            },
+            {
+              "text": "lo",
+              "start": 21.096,
+              "end": 21.371
+            }
+          ]
+        },
+        {
+          "text": "busco",
+          "start": 21.371,
+          "end": 22.059,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 21.371,
+              "end": 21.784
+            },
+            {
+              "text": "co",
+              "start": 21.784,
+              "end": 22.059
+            }
+          ]
+        },
+        {
+          "text": "una",
+          "start": 22.059,
+          "end": 22.472,
+          "syllables": [
+            {
+              "text": "una",
+              "start": 22.059,
+              "end": 22.472
+            }
+          ]
+        },
+        {
+          "text": "señal",
+          "start": 22.472,
+          "end": 23.16,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 22.472,
+              "end": 22.747
+            },
+            {
+              "text": "ñal",
+              "start": 22.747,
+              "end": 23.16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 23.24,
+      "end": 27.04,
+      "text": "que me dé signos para no dejar de respirar",
+      "words": [
+        {
+          "text": "que",
+          "start": 23.24,
+          "end": 23.575,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 23.24,
+              "end": 23.575
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "start": 23.575,
+          "end": 23.799,
+          "syllables": [
+            {
+              "text": "me",
+              "start": 23.575,
+              "end": 23.799
+            }
+          ]
+        },
+        {
+          "text": "dé",
+          "start": 23.799,
+          "end": 24.022,
+          "syllables": [
+            {
+              "text": "dé",
+              "start": 23.799,
+              "end": 24.022
+            }
+          ]
+        },
+        {
+          "text": "signos",
+          "start": 24.022,
+          "end": 24.693,
+          "syllables": [
+            {
+              "text": "sig",
+              "start": 24.022,
+              "end": 24.358
+            },
+            {
+              "text": "nos",
+              "start": 24.358,
+              "end": 24.693
+            }
+          ]
+        },
+        {
+          "text": "para",
+          "start": 24.693,
+          "end": 25.14,
+          "syllables": [
+            {
+              "text": "pa",
+              "start": 24.693,
+              "end": 24.916
+            },
+            {
+              "text": "ra",
+              "start": 24.916,
+              "end": 25.14
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 25.14,
+          "end": 25.364,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 25.14,
+              "end": 25.364
+            }
+          ]
+        },
+        {
+          "text": "dejar",
+          "start": 25.364,
+          "end": 25.922,
+          "syllables": [
+            {
+              "text": "de",
+              "start": 25.364,
+              "end": 25.587
+            },
+            {
+              "text": "jar",
+              "start": 25.587,
+              "end": 25.922
+            }
+          ]
+        },
+        {
+          "text": "de",
+          "start": 25.922,
+          "end": 26.146,
+          "syllables": [
+            {
+              "text": "de",
+              "start": 25.922,
+              "end": 26.146
+            }
+          ]
+        },
+        {
+          "text": "respirar",
+          "start": 26.146,
+          "end": 27.04,
+          "syllables": [
+            {
+              "text": "res",
+              "start": 26.146,
+              "end": 26.481
+            },
+            {
+              "text": "pi",
+              "start": 26.481,
+              "end": 26.705
+            },
+            {
+              "text": "rar",
+              "start": 26.705,
+              "end": 27.04
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 27.72,
+      "end": 29.16,
+      "text": "en esta soledad",
+      "words": [
+        {
+          "text": "en",
+          "start": 27.72,
+          "end": 27.942,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 27.72,
+              "end": 27.942
+            }
+          ]
+        },
+        {
+          "text": "esta",
+          "start": 27.942,
+          "end": 28.385,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 27.942,
+              "end": 28.163
+            },
+            {
+              "text": "ta",
+              "start": 28.163,
+              "end": 28.385
+            }
+          ]
+        },
+        {
+          "text": "soledad",
+          "start": 28.385,
+          "end": 29.16,
+          "syllables": [
+            {
+              "text": "so",
+              "start": 28.385,
+              "end": 28.606
+            },
+            {
+              "text": "le",
+              "start": 28.606,
+              "end": 28.828
+            },
+            {
+              "text": "dad",
+              "start": 28.828,
+              "end": 29.16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 29.42,
+      "end": 32.1,
+      "text": "y buscaré el final",
+      "words": [
+        {
+          "text": "y",
+          "start": 29.42,
+          "end": 29.755,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 29.42,
+              "end": 29.755
+            }
+          ]
+        },
+        {
+          "text": "buscaré",
+          "start": 29.755,
+          "end": 30.928,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 29.755,
+              "end": 30.258
+            },
+            {
+              "text": "ca",
+              "start": 30.258,
+              "end": 30.593
+            },
+            {
+              "text": "ré",
+              "start": 30.593,
+              "end": 30.928
+            }
+          ]
+        },
+        {
+          "text": "el",
+          "start": 30.928,
+          "end": 31.263,
+          "syllables": [
+            {
+              "text": "el",
+              "start": 30.928,
+              "end": 31.263
+            }
+          ]
+        },
+        {
+          "text": "final",
+          "start": 31.263,
+          "end": 32.1,
+          "syllables": [
+            {
+              "text": "fi",
+              "start": 31.263,
+              "end": 31.598
+            },
+            {
+              "text": "nal",
+              "start": 31.598,
+              "end": 32.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 32.12,
+      "end": 38.5,
+      "text": "¿si hay final?",
+      "words": [
+        {
+          "text": "¿si",
+          "start": 32.12,
+          "end": 32.652,
+          "syllables": [
+            {
+              "text": "si",
+              "start": 32.12,
+              "end": 32.652
+            }
+          ]
+        },
+        {
+          "text": "hay",
+          "start": 32.652,
+          "end": 33.449,
+          "syllables": [
+            {
+              "text": "hay",
+              "start": 32.652,
+              "end": 33.449
+            }
+          ]
+        },
+        {
+          "text": "final?",
+          "start": 33.449,
+          "end": 34.778,
+          "syllables": [
+            {
+              "text": "fi",
+              "start": 33.449,
+              "end": 33.892
+            },
+            {
+              "text": "nal,",
+              "start": 33.892,
+              "end": 34.778
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 38.98,
+      "end": 42.76,
+      "text": "Aquí, solo quiero salir de esta nave",
+      "words": [
+        {
+          "text": "Aquí,",
+          "start": 38.98,
+          "end": 39.501,
+          "syllables": [
+            {
+              "text": "A",
+              "start": 38.98,
+              "end": 39.084
+            },
+            {
+              "text": "quí,",
+              "start": 39.084,
+              "end": 39.501
+            }
+          ]
+        },
+        {
+          "text": "solo",
+          "start": 39.501,
+          "end": 40.023,
+          "syllables": [
+            {
+              "text": "so",
+              "start": 39.501,
+              "end": 39.762
+            },
+            {
+              "text": "lo",
+              "start": 39.762,
+              "end": 40.023
+            }
+          ]
+        },
+        {
+          "text": "quiero",
+          "start": 40.023,
+          "end": 40.805,
+          "syllables": [
+            {
+              "text": "quie",
+              "start": 40.023,
+              "end": 40.544
+            },
+            {
+              "text": "ro",
+              "start": 40.544,
+              "end": 40.805
+            }
+          ]
+        },
+        {
+          "text": "salir",
+          "start": 40.805,
+          "end": 41.457,
+          "syllables": [
+            {
+              "text": "sa",
+              "start": 40.805,
+              "end": 41.066
+            },
+            {
+              "text": "lir",
+              "start": 41.066,
+              "end": 41.457
+            }
+          ]
+        },
+        {
+          "text": "de",
+          "start": 41.457,
+          "end": 41.717,
+          "syllables": [
+            {
+              "text": "de",
+              "start": 41.457,
+              "end": 41.717
+            }
+          ]
+        },
+        {
+          "text": "esta",
+          "start": 41.717,
+          "end": 42.239,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 41.717,
+              "end": 41.978
+            },
+            {
+              "text": "ta",
+              "start": 41.978,
+              "end": 42.239
+            }
+          ]
+        },
+        {
+          "text": "nave",
+          "start": 42.239,
+          "end": 42.76,
+          "syllables": [
+            {
+              "text": "na",
+              "start": 42.239,
+              "end": 42.499
+            },
+            {
+              "text": "ve",
+              "start": 42.499,
+              "end": 42.76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 42.78,
+      "end": 45.3,
+      "text": "orbitando sin parar, sin parar",
+      "words": [
+        {
+          "text": "orbitando",
+          "start": 42.78,
+          "end": 43.687,
+          "syllables": [
+            {
+              "text": "or",
+              "start": 42.78,
+              "end": 42.982
+            },
+            {
+              "text": "bi",
+              "start": 42.982,
+              "end": 43.183
+            },
+            {
+              "text": "tan",
+              "start": 43.183,
+              "end": 43.485
+            },
+            {
+              "text": "do",
+              "start": 43.485,
+              "end": 43.687
+            }
+          ]
+        },
+        {
+          "text": "sin",
+          "start": 43.687,
+          "end": 43.99,
+          "syllables": [
+            {
+              "text": "sin",
+              "start": 43.687,
+              "end": 43.99
+            }
+          ]
+        },
+        {
+          "text": "parar,",
+          "start": 43.99,
+          "end": 44.494,
+          "syllables": [
+            {
+              "text": "pa",
+              "start": 43.99,
+              "end": 44.158
+            },
+            {
+              "text": "rar,",
+              "start": 44.158,
+              "end": 44.494
+            }
+          ]
+        },
+        {
+          "text": "sin",
+          "start": 44.494,
+          "end": 44.796,
+          "syllables": [
+            {
+              "text": "sin",
+              "start": 44.494,
+              "end": 44.796
+            }
+          ]
+        },
+        {
+          "text": "parar",
+          "start": 44.796,
+          "end": 45.3,
+          "syllables": [
+            {
+              "text": "pa",
+              "start": 44.796,
+              "end": 44.998
+            },
+            {
+              "text": "rar",
+              "start": 44.998,
+              "end": 45.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 45.32,
+      "end": 48.8,
+      "text": "buscando ese sentido de girar",
+      "words": [
+        {
+          "text": "buscando",
+          "start": 45.32,
+          "end": 46.434,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 45.32,
+              "end": 45.738
+            },
+            {
+              "text": "can",
+              "start": 45.738,
+              "end": 46.155
+            },
+            {
+              "text": "do",
+              "start": 46.155,
+              "end": 46.434
+            }
+          ]
+        },
+        {
+          "text": "ese",
+          "start": 46.434,
+          "end": 46.851,
+          "syllables": [
+            {
+              "text": "ese",
+              "start": 46.434,
+              "end": 46.851
+            }
+          ]
+        },
+        {
+          "text": "sentido",
+          "start": 46.851,
+          "end": 47.826,
+          "syllables": [
+            {
+              "text": "sen",
+              "start": 46.851,
+              "end": 47.269
+            },
+            {
+              "text": "ti",
+              "start": 47.269,
+              "end": 47.547
+            },
+            {
+              "text": "do",
+              "start": 47.547,
+              "end": 47.826
+            }
+          ]
+        },
+        {
+          "text": "de",
+          "start": 47.826,
+          "end": 48.104,
+          "syllables": [
+            {
+              "text": "de",
+              "start": 47.826,
+              "end": 48.104
+            }
+          ]
+        },
+        {
+          "text": "girar",
+          "start": 48.104,
+          "end": 48.8,
+          "syllables": [
+            {
+              "text": "gi",
+              "start": 48.104,
+              "end": 48.382
+            },
+            {
+              "text": "rar",
+              "start": 48.382,
+              "end": 48.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 49.98,
+      "end": 54.04,
+      "text": "y buscaré el final, ¿si hay final?",
+      "words": [
+        {
+          "text": "y",
+          "start": 49.98,
+          "end": 50.292,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 49.98,
+              "end": 50.292
+            }
+          ]
+        },
+        {
+          "text": "buscaré",
+          "start": 50.292,
+          "end": 51.385,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 50.292,
+              "end": 50.76
+            },
+            {
+              "text": "ca",
+              "start": 50.76,
+              "end": 51.073
+            },
+            {
+              "text": "ré",
+              "start": 51.073,
+              "end": 51.385
+            }
+          ]
+        },
+        {
+          "text": "el",
+          "start": 51.385,
+          "end": 51.698,
+          "syllables": [
+            {
+              "text": "el",
+              "start": 51.385,
+              "end": 51.698
+            }
+          ]
+        },
+        {
+          "text": "final,",
+          "start": 51.698,
+          "end": 52.478,
+          "syllables": [
+            {
+              "text": "fi",
+              "start": 51.698,
+              "end": 51.958
+            },
+            {
+              "text": "nal,",
+              "start": 51.958,
+              "end": 52.478
+            }
+          ]
+        },
+        {
+          "text": "¿si",
+          "start": 52.478,
+          "end": 52.791,
+          "syllables": [
+            {
+              "text": "si",
+              "start": 52.478,
+              "end": 52.791
+            }
+          ]
+        },
+        {
+          "text": "hay",
+          "start": 52.791,
+          "end": 53.259,
+          "syllables": [
+            {
+              "text": "hay",
+              "start": 52.791,
+              "end": 53.259
+            }
+          ]
+        },
+        {
+          "text": "final?",
+          "start": 53.259,
+          "end": 54.04,
+          "syllables": [
+            {
+              "text": "fi",
+              "start": 53.259,
+              "end": 53.571
+            },
+            {
+              "text": "nal",
+              "start": 53.571,
+              "end": 54.04
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 56.45,
+      "end": 57.9,
+      "text": "¿Y a dónde estás?",
+      "words": [
+        {
+          "text": "¿y",
+          "start": 56.45,
+          "end": 56.75
+        },
+        {
+          "text": "a",
+          "start": 56.75,
+          "end": 57.050000000000004
+        },
+        {
+          "text": "dónde",
+          "start": 57.050000000000004,
+          "end": 57.5
+        },
+        {
+          "text": "estás?",
+          "start": 57.5,
+          "end": 57.9
+        }
+      ]
+    },
+    {
+      "start": 58.4,
+      "end": 61.1,
+      "text": "Somos dos líneas tangentes",
+      "words": [
+        {
+          "text": "Somos",
+          "start": 58.4,
+          "end": 58.987,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 58.4,
+              "end": 58.635
+            },
+            {
+              "text": "mos",
+              "start": 58.635,
+              "end": 58.987
+            }
+          ]
+        },
+        {
+          "text": "dos",
+          "start": 58.987,
+          "end": 59.339,
+          "syllables": [
+            {
+              "text": "dos",
+              "start": 58.987,
+              "end": 59.339
+            }
+          ]
+        },
+        {
+          "text": "líneas",
+          "start": 59.339,
+          "end": 60.043,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 59.339,
+              "end": 59.574
+            },
+            {
+              "text": "neas",
+              "start": 59.574,
+              "end": 60.043
+            }
+          ]
+        },
+        {
+          "text": "tangentes",
+          "start": 60.043,
+          "end": 61.1,
+          "syllables": [
+            {
+              "text": "tan",
+              "start": 60.043,
+              "end": 60.395
+            },
+            {
+              "text": "gen",
+              "start": 60.395,
+              "end": 60.748
+            },
+            {
+              "text": "tes",
+              "start": 60.748,
+              "end": 61.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 61.15,
+      "end": 64.88,
+      "text": "que no se volverán a cruzar en la eternidad",
+      "words": [
+        {
+          "text": "que",
+          "start": 61.15,
+          "end": 61.461,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 61.15,
+              "end": 61.461
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 61.461,
+          "end": 61.668,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 61.461,
+              "end": 61.668
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 61.668,
+          "end": 61.875,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 61.668,
+              "end": 61.875
+            }
+          ]
+        },
+        {
+          "text": "volverán",
+          "start": 61.875,
+          "end": 62.704,
+          "syllables": [
+            {
+              "text": "vol",
+              "start": 61.875,
+              "end": 62.186
+            },
+            {
+              "text": "ve",
+              "start": 62.186,
+              "end": 62.393
+            },
+            {
+              "text": "rán",
+              "start": 62.393,
+              "end": 62.704
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "start": 62.704,
+          "end": 62.911,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 62.704,
+              "end": 62.911
+            }
+          ]
+        },
+        {
+          "text": "cruzar",
+          "start": 62.911,
+          "end": 63.533,
+          "syllables": [
+            {
+              "text": "cru",
+              "start": 62.911,
+              "end": 63.222
+            },
+            {
+              "text": "zar",
+              "start": 63.222,
+              "end": 63.533
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 63.533,
+          "end": 63.74,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 63.533,
+              "end": 63.74
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 63.74,
+          "end": 63.947,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 63.74,
+              "end": 63.947
+            }
+          ]
+        },
+        {
+          "text": "eternidad",
+          "start": 63.947,
+          "end": 64.88,
+          "syllables": [
+            {
+              "text": "e",
+              "start": 63.947,
+              "end": 64.051
+            },
+            {
+              "text": "ter",
+              "start": 64.051,
+              "end": 64.362
+            },
+            {
+              "text": "ni",
+              "start": 64.362,
+              "end": 64.569
+            },
+            {
+              "text": "dad",
+              "start": 64.569,
+              "end": 64.88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 65.76,
+      "end": 67.9,
+      "text": "¿Y a dónde estás?",
+      "words": [
+        {
+          "text": "¿y",
+          "start": 65.76,
+          "end": 66.06
+        },
+        {
+          "text": "a",
+          "start": 66.06,
+          "end": 66.36
+        },
+        {
+          "text": "dónde",
+          "start": 66.36,
+          "end": 67.5
+        },
+        {
+          "text": "estás?",
+          "start": 67.5,
+          "end": 67.9
+        }
+      ]
+    },
+    {
+      "start": 67.95,
+      "end": 70.1,
+      "text": "Somos dos líneas tangentes",
+      "words": [
+        {
+          "text": "Somos",
+          "start": 67.95,
+          "end": 68.417,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 67.95,
+              "end": 68.137
+            },
+            {
+              "text": "mos",
+              "start": 68.137,
+              "end": 68.417
+            }
+          ]
+        },
+        {
+          "text": "dos",
+          "start": 68.417,
+          "end": 68.698,
+          "syllables": [
+            {
+              "text": "dos",
+              "start": 68.417,
+              "end": 68.698
+            }
+          ]
+        },
+        {
+          "text": "líneas",
+          "start": 68.698,
+          "end": 69.259,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 68.698,
+              "end": 68.885
+            },
+            {
+              "text": "neas",
+              "start": 68.885,
+              "end": 69.259
+            }
+          ]
+        },
+        {
+          "text": "tangentes",
+          "start": 69.259,
+          "end": 70.1,
+          "syllables": [
+            {
+              "text": "tan",
+              "start": 69.259,
+              "end": 69.539
+            },
+            {
+              "text": "gen",
+              "start": 69.539,
+              "end": 69.82
+            },
+            {
+              "text": "tes",
+              "start": 69.82,
+              "end": 70.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 70.15,
+      "end": 73.84,
+      "text": "que no se volverán a cruzar en la eternidad",
+      "words": [
+        {
+          "text": "que",
+          "start": 70.15,
+          "end": 70.458,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 70.15,
+              "end": 70.458
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 70.458,
+          "end": 70.663,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 70.458,
+              "end": 70.663
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 70.663,
+          "end": 70.868,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 70.663,
+              "end": 70.868
+            }
+          ]
+        },
+        {
+          "text": "volverán",
+          "start": 70.868,
+          "end": 71.688,
+          "syllables": [
+            {
+              "text": "vol",
+              "start": 70.868,
+              "end": 71.175
+            },
+            {
+              "text": "ve",
+              "start": 71.175,
+              "end": 71.38
+            },
+            {
+              "text": "rán",
+              "start": 71.38,
+              "end": 71.688
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "start": 71.688,
+          "end": 71.892,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 71.688,
+              "end": 71.892
+            }
+          ]
+        },
+        {
+          "text": "cruzar",
+          "start": 71.892,
+          "end": 72.507,
+          "syllables": [
+            {
+              "text": "cru",
+              "start": 71.892,
+              "end": 72.2
+            },
+            {
+              "text": "zar",
+              "start": 72.2,
+              "end": 72.507
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 72.507,
+          "end": 72.712,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 72.507,
+              "end": 72.712
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 72.712,
+          "end": 72.917,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 72.712,
+              "end": 72.917
+            }
+          ]
+        },
+        {
+          "text": "eternidad",
+          "start": 72.917,
+          "end": 73.84,
+          "syllables": [
+            {
+              "text": "e",
+              "start": 72.917,
+              "end": 73.02
+            },
+            {
+              "text": "ter",
+              "start": 73.02,
+              "end": 73.327
+            },
+            {
+              "text": "ni",
+              "start": 73.327,
+              "end": 73.532
+            },
+            {
+              "text": "dad",
+              "start": 73.532,
+              "end": 73.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 74.85,
+      "end": 77.72,
+      "text": "A menos que el espacio se curve",
+      "words": [
+        {
+          "text": "A",
+          "start": 74.85,
+          "end": 75.071,
+          "syllables": [
+            {
+              "text": "A",
+              "start": 74.85,
+              "end": 75.071
+            }
+          ]
+        },
+        {
+          "text": "menos",
+          "start": 75.071,
+          "end": 75.623,
+          "syllables": [
+            {
+              "text": "me",
+              "start": 75.071,
+              "end": 75.292
+            },
+            {
+              "text": "nos",
+              "start": 75.292,
+              "end": 75.623
+            }
+          ]
+        },
+        {
+          "text": "que",
+          "start": 75.623,
+          "end": 75.954,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 75.623,
+              "end": 75.954
+            }
+          ]
+        },
+        {
+          "text": "el",
+          "start": 75.954,
+          "end": 76.175,
+          "syllables": [
+            {
+              "text": "el",
+              "start": 75.954,
+              "end": 76.175
+            }
+          ]
+        },
+        {
+          "text": "espacio",
+          "start": 76.175,
+          "end": 76.947,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 76.175,
+              "end": 76.396
+            },
+            {
+              "text": "pa",
+              "start": 76.396,
+              "end": 76.616
+            },
+            {
+              "text": "cio",
+              "start": 76.616,
+              "end": 76.947
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 76.947,
+          "end": 77.168,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 76.947,
+              "end": 77.168
+            }
+          ]
+        },
+        {
+          "text": "curve",
+          "start": 77.168,
+          "end": 77.72,
+          "syllables": [
+            {
+              "text": "cur",
+              "start": 77.168,
+              "end": 77.499
+            },
+            {
+              "text": "ve",
+              "start": 77.499,
+              "end": 77.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 77.75,
+      "end": 80.76,
+      "text": "y nos una una vez más",
+      "words": [
+        {
+          "text": "y",
+          "start": 77.75,
+          "end": 78.104,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 77.75,
+              "end": 78.104
+            }
+          ]
+        },
+        {
+          "text": "nos",
+          "start": 78.104,
+          "end": 78.635,
+          "syllables": [
+            {
+              "text": "nos",
+              "start": 78.104,
+              "end": 78.635
+            }
+          ]
+        },
+        {
+          "text": "una",
+          "start": 78.635,
+          "end": 79.166,
+          "syllables": [
+            {
+              "text": "una",
+              "start": 78.635,
+              "end": 79.166
+            }
+          ]
+        },
+        {
+          "text": "una",
+          "start": 79.166,
+          "end": 79.698,
+          "syllables": [
+            {
+              "text": "una",
+              "start": 79.166,
+              "end": 79.698
+            }
+          ]
+        },
+        {
+          "text": "vez",
+          "start": 79.698,
+          "end": 80.229,
+          "syllables": [
+            {
+              "text": "vez",
+              "start": 79.698,
+              "end": 80.229
+            }
+          ]
+        },
+        {
+          "text": "más",
+          "start": 80.229,
+          "end": 80.76,
+          "syllables": [
+            {
+              "text": "más",
+              "start": 80.229,
+              "end": 80.76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 83.84,
+      "end": 85.82,
+      "text": "Ya no te buscaré",
+      "words": [
+        {
+          "text": "Ya",
+          "start": 83.84,
+          "end": 84.145,
+          "syllables": [
+            {
+              "text": "Ya",
+              "start": 83.84,
+              "end": 84.145
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 84.145,
+          "end": 84.449,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 84.145,
+              "end": 84.449
+            }
+          ]
+        },
+        {
+          "text": "te",
+          "start": 84.449,
+          "end": 84.754,
+          "syllables": [
+            {
+              "text": "te",
+              "start": 84.449,
+              "end": 84.754
+            }
+          ]
+        },
+        {
+          "text": "buscaré",
+          "start": 84.754,
+          "end": 85.82,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 84.754,
+              "end": 85.211
+            },
+            {
+              "text": "ca",
+              "start": 85.211,
+              "end": 85.515
+            },
+            {
+              "text": "ré",
+              "start": 85.515,
+              "end": 85.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 85.85,
+      "end": 89.48,
+      "text": "caminando en línea recta me encontrarás",
+      "words": [
+        {
+          "text": "caminando",
+          "start": 85.85,
+          "end": 86.811,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 85.85,
+              "end": 86.064
+            },
+            {
+              "text": "mi",
+              "start": 86.064,
+              "end": 86.277
+            },
+            {
+              "text": "nan",
+              "start": 86.277,
+              "end": 86.597
+            },
+            {
+              "text": "do",
+              "start": 86.597,
+              "end": 86.811
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 86.811,
+          "end": 87.024,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 86.811,
+              "end": 87.024
+            }
+          ]
+        },
+        {
+          "text": "línea",
+          "start": 87.024,
+          "end": 87.558,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 87.024,
+              "end": 87.238
+            },
+            {
+              "text": "nea",
+              "start": 87.238,
+              "end": 87.558
+            }
+          ]
+        },
+        {
+          "text": "recta",
+          "start": 87.558,
+          "end": 88.092,
+          "syllables": [
+            {
+              "text": "rec",
+              "start": 87.558,
+              "end": 87.878
+            },
+            {
+              "text": "ta",
+              "start": 87.878,
+              "end": 88.092
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "start": 88.092,
+          "end": 88.306,
+          "syllables": [
+            {
+              "text": "me",
+              "start": 88.092,
+              "end": 88.306
+            }
+          ]
+        },
+        {
+          "text": "encontrarás",
+          "start": 88.306,
+          "end": 89.48,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 88.306,
+              "end": 88.519
+            },
+            {
+              "text": "con",
+              "start": 88.519,
+              "end": 88.84
+            },
+            {
+              "text": "tra",
+              "start": 88.84,
+              "end": 89.16
+            },
+            {
+              "text": "rás",
+              "start": 89.16,
+              "end": 89.48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 92.6,
+      "end": 94.82,
+      "text": "Solo espero encontrar",
+      "words": [
+        {
+          "text": "Solo",
+          "start": 92.6,
+          "end": 93.067,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 92.6,
+              "end": 92.833
+            },
+            {
+              "text": "lo",
+              "start": 92.833,
+              "end": 93.067
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 93.067,
+          "end": 93.768,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 93.067,
+              "end": 93.301
+            },
+            {
+              "text": "pe",
+              "start": 93.301,
+              "end": 93.534
+            },
+            {
+              "text": "ro",
+              "start": 93.534,
+              "end": 93.768
+            }
+          ]
+        },
+        {
+          "text": "encontrar",
+          "start": 93.768,
+          "end": 94.82,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 93.768,
+              "end": 94.002
+            },
+            {
+              "text": "con",
+              "start": 94.002,
+              "end": 94.352
+            },
+            {
+              "text": "trar",
+              "start": 94.352,
+              "end": 94.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 94.86,
+      "end": 98.5,
+      "text": "a la antigua y misteriosa chica lunar",
+      "words": [
+        {
+          "text": "a",
+          "start": 94.86,
+          "end": 95.081,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 94.86,
+              "end": 95.081
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 95.081,
+          "end": 95.301,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 95.081,
+              "end": 95.301
+            }
+          ]
+        },
+        {
+          "text": "antigua",
+          "start": 95.301,
+          "end": 96.073,
+          "syllables": [
+            {
+              "text": "an",
+              "start": 95.301,
+              "end": 95.522
+            },
+            {
+              "text": "ti",
+              "start": 95.522,
+              "end": 95.742
+            },
+            {
+              "text": "gua",
+              "start": 95.742,
+              "end": 96.073
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "start": 96.073,
+          "end": 96.294,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 96.073,
+              "end": 96.294
+            }
+          ]
+        },
+        {
+          "text": "misteriosa",
+          "start": 96.294,
+          "end": 97.397,
+          "syllables": [
+            {
+              "text": "mis",
+              "start": 96.294,
+              "end": 96.625
+            },
+            {
+              "text": "te",
+              "start": 96.625,
+              "end": 96.846
+            },
+            {
+              "text": "rio",
+              "start": 96.846,
+              "end": 97.176
+            },
+            {
+              "text": "sa",
+              "start": 97.176,
+              "end": 97.397
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 97.397,
+          "end": 97.948,
+          "syllables": [
+            {
+              "text": "chi",
+              "start": 97.397,
+              "end": 97.728
+            },
+            {
+              "text": "ca",
+              "start": 97.728,
+              "end": 97.948
+            }
+          ]
+        },
+        {
+          "text": "lunar",
+          "start": 97.948,
+          "end": 98.5,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 97.948,
+              "end": 98.169
+            },
+            {
+              "text": "nar",
+              "start": 98.169,
+              "end": 98.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 128.26,
+      "end": 129.6,
+      "text": "¿Y a dónde estás?",
+      "words": [
+        {
+          "text": "¿y",
+          "start": 128.26,
+          "end": 128.56
+        },
+        {
+          "text": "a",
+          "start": 128.56,
+          "end": 128.85999999999999
+        },
+        {
+          "text": "dónde",
+          "start": 128.85999999999999,
+          "end": 129.2
+        },
+        {
+          "text": "estás?",
+          "start": 129.2,
+          "end": 129.6
+        }
+      ]
+    },
+    {
+      "start": 130.9,
+      "end": 132.7,
+      "text": "Somos dos líneas tangentes",
+      "words": [
+        {
+          "text": "Somos",
+          "start": 130.9,
+          "end": 131.291,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 130.9,
+              "end": 131.056
+            },
+            {
+              "text": "mos",
+              "start": 131.056,
+              "end": 131.291
+            }
+          ]
+        },
+        {
+          "text": "dos",
+          "start": 131.291,
+          "end": 131.526,
+          "syllables": [
+            {
+              "text": "dos",
+              "start": 131.291,
+              "end": 131.526
+            }
+          ]
+        },
+        {
+          "text": "líneas",
+          "start": 131.526,
+          "end": 131.996,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 131.526,
+              "end": 131.683
+            },
+            {
+              "text": "neas",
+              "start": 131.683,
+              "end": 131.996
+            }
+          ]
+        },
+        {
+          "text": "tangentes",
+          "start": 131.996,
+          "end": 132.7,
+          "syllables": [
+            {
+              "text": "tan",
+              "start": 131.996,
+              "end": 132.231
+            },
+            {
+              "text": "gen",
+              "start": 132.231,
+              "end": 132.465
+            },
+            {
+              "text": "tes",
+              "start": 132.465,
+              "end": 132.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 132.75,
+      "end": 136.66,
+      "text": "que no se volverán a cruzar en la eternidad",
+      "words": [
+        {
+          "text": "que",
+          "start": 132.75,
+          "end": 133.076,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 132.75,
+              "end": 133.076
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 133.076,
+          "end": 133.293,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 133.076,
+              "end": 133.293
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 133.293,
+          "end": 133.51,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 133.293,
+              "end": 133.51
+            }
+          ]
+        },
+        {
+          "text": "volverán",
+          "start": 133.51,
+          "end": 134.379,
+          "syllables": [
+            {
+              "text": "vol",
+              "start": 133.51,
+              "end": 133.836
+            },
+            {
+              "text": "ve",
+              "start": 133.836,
+              "end": 134.053
+            },
+            {
+              "text": "rán",
+              "start": 134.053,
+              "end": 134.379
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "start": 134.379,
+          "end": 134.596,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 134.379,
+              "end": 134.596
+            }
+          ]
+        },
+        {
+          "text": "cruzar",
+          "start": 134.596,
+          "end": 135.248,
+          "syllables": [
+            {
+              "text": "cru",
+              "start": 134.596,
+              "end": 134.922
+            },
+            {
+              "text": "zar",
+              "start": 134.922,
+              "end": 135.248
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 135.248,
+          "end": 135.465,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 135.248,
+              "end": 135.465
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 135.465,
+          "end": 135.683,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 135.465,
+              "end": 135.683
+            }
+          ]
+        },
+        {
+          "text": "eternidad",
+          "start": 135.683,
+          "end": 136.66,
+          "syllables": [
+            {
+              "text": "e",
+              "start": 135.683,
+              "end": 135.792
+            },
+            {
+              "text": "ter",
+              "start": 135.792,
+              "end": 136.117
+            },
+            {
+              "text": "ni",
+              "start": 136.117,
+              "end": 136.334
+            },
+            {
+              "text": "dad",
+              "start": 136.334,
+              "end": 136.66
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 137.78,
+      "end": 138.9,
+      "text": "¿Y a dónde estás?",
+      "words": [
+        {
+          "text": "¿y",
+          "start": 137.78,
+          "end": 138.08
+        },
+        {
+          "text": "a",
+          "start": 138.08,
+          "end": 138.38
+        },
+        {
+          "text": "dónde",
+          "start": 138.38,
+          "end": 138.5
+        },
+        {
+          "text": "estás?",
+          "start": 138.5,
+          "end": 138.9
+        }
+      ]
+    },
+    {
+      "start": 139.85,
+      "end": 141.9,
+      "text": "Somos dos líneas tangentes",
+      "words": [
+        {
+          "text": "Somos",
+          "start": 139.85,
+          "end": 140.296,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 139.85,
+              "end": 140.028
+            },
+            {
+              "text": "mos",
+              "start": 140.028,
+              "end": 140.296
+            }
+          ]
+        },
+        {
+          "text": "dos",
+          "start": 140.296,
+          "end": 140.563,
+          "syllables": [
+            {
+              "text": "dos",
+              "start": 140.296,
+              "end": 140.563
+            }
+          ]
+        },
+        {
+          "text": "líneas",
+          "start": 140.563,
+          "end": 141.098,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 140.563,
+              "end": 140.741
+            },
+            {
+              "text": "neas",
+              "start": 140.741,
+              "end": 141.098
+            }
+          ]
+        },
+        {
+          "text": "tangentes",
+          "start": 141.098,
+          "end": 141.9,
+          "syllables": [
+            {
+              "text": "tan",
+              "start": 141.098,
+              "end": 141.365
+            },
+            {
+              "text": "gen",
+              "start": 141.365,
+              "end": 141.633
+            },
+            {
+              "text": "tes",
+              "start": 141.633,
+              "end": 141.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 141.95,
+      "end": 145.6,
+      "text": "que no se volverán a cruzar en la eternidad",
+      "words": [
+        {
+          "text": "que",
+          "start": 141.95,
+          "end": 142.254,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 141.95,
+              "end": 142.254
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 142.254,
+          "end": 142.457,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 142.254,
+              "end": 142.457
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 142.457,
+          "end": 142.66,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 142.457,
+              "end": 142.66
+            }
+          ]
+        },
+        {
+          "text": "volverán",
+          "start": 142.66,
+          "end": 143.471,
+          "syllables": [
+            {
+              "text": "vol",
+              "start": 142.66,
+              "end": 142.964
+            },
+            {
+              "text": "ve",
+              "start": 142.964,
+              "end": 143.167
+            },
+            {
+              "text": "rán",
+              "start": 143.167,
+              "end": 143.471
+            }
+          ]
+        },
+        {
+          "text": "a",
+          "start": 143.471,
+          "end": 143.674,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 143.471,
+              "end": 143.674
+            }
+          ]
+        },
+        {
+          "text": "cruzar",
+          "start": 143.674,
+          "end": 144.282,
+          "syllables": [
+            {
+              "text": "cru",
+              "start": 143.674,
+              "end": 143.978
+            },
+            {
+              "text": "zar",
+              "start": 143.978,
+              "end": 144.282
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 144.282,
+          "end": 144.485,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 144.282,
+              "end": 144.485
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 144.485,
+          "end": 144.688,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 144.485,
+              "end": 144.688
+            }
+          ]
+        },
+        {
+          "text": "eternidad",
+          "start": 144.688,
+          "end": 145.6,
+          "syllables": [
+            {
+              "text": "e",
+              "start": 144.688,
+              "end": 144.789
+            },
+            {
+              "text": "ter",
+              "start": 144.789,
+              "end": 145.093
+            },
+            {
+              "text": "ni",
+              "start": 145.093,
+              "end": 145.296
+            },
+            {
+              "text": "dad",
+              "start": 145.296,
+              "end": 145.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 146.62,
+      "end": 149.5,
+      "text": "A menos que el espacio se curve",
+      "words": [
+        {
+          "text": "A",
+          "start": 146.62,
+          "end": 146.842,
+          "syllables": [
+            {
+              "text": "A",
+              "start": 146.62,
+              "end": 146.842
+            }
+          ]
+        },
+        {
+          "text": "menos",
+          "start": 146.842,
+          "end": 147.395,
+          "syllables": [
+            {
+              "text": "me",
+              "start": 146.842,
+              "end": 147.063
+            },
+            {
+              "text": "nos",
+              "start": 147.063,
+              "end": 147.395
+            }
+          ]
+        },
+        {
+          "text": "que",
+          "start": 147.395,
+          "end": 147.728,
+          "syllables": [
+            {
+              "text": "que",
+              "start": 147.395,
+              "end": 147.728
+            }
+          ]
+        },
+        {
+          "text": "el",
+          "start": 147.728,
+          "end": 147.949,
+          "syllables": [
+            {
+              "text": "el",
+              "start": 147.728,
+              "end": 147.949
+            }
+          ]
+        },
+        {
+          "text": "espacio",
+          "start": 147.949,
+          "end": 148.725,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 147.949,
+              "end": 148.171
+            },
+            {
+              "text": "pa",
+              "start": 148.171,
+              "end": 148.392
+            },
+            {
+              "text": "cio",
+              "start": 148.392,
+              "end": 148.725
+            }
+          ]
+        },
+        {
+          "text": "se",
+          "start": 148.725,
+          "end": 148.946,
+          "syllables": [
+            {
+              "text": "se",
+              "start": 148.725,
+              "end": 148.946
+            }
+          ]
+        },
+        {
+          "text": "curve",
+          "start": 148.946,
+          "end": 149.5,
+          "syllables": [
+            {
+              "text": "cur",
+              "start": 148.946,
+              "end": 149.278
+            },
+            {
+              "text": "ve",
+              "start": 149.278,
+              "end": 149.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 149.55,
+      "end": 152.72,
+      "text": "y nos una una vez más",
+      "words": [
+        {
+          "text": "y",
+          "start": 149.55,
+          "end": 149.923,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 149.55,
+              "end": 149.923
+            }
+          ]
+        },
+        {
+          "text": "nos",
+          "start": 149.923,
+          "end": 150.482,
+          "syllables": [
+            {
+              "text": "nos",
+              "start": 149.923,
+              "end": 150.482
+            }
+          ]
+        },
+        {
+          "text": "una",
+          "start": 150.482,
+          "end": 151.042,
+          "syllables": [
+            {
+              "text": "una",
+              "start": 150.482,
+              "end": 151.042
+            }
+          ]
+        },
+        {
+          "text": "una",
+          "start": 151.042,
+          "end": 151.601,
+          "syllables": [
+            {
+              "text": "una",
+              "start": 151.042,
+              "end": 151.601
+            }
+          ]
+        },
+        {
+          "text": "vez",
+          "start": 151.601,
+          "end": 152.161,
+          "syllables": [
+            {
+              "text": "vez",
+              "start": 151.601,
+              "end": 152.161
+            }
+          ]
+        },
+        {
+          "text": "más",
+          "start": 152.161,
+          "end": 152.72,
+          "syllables": [
+            {
+              "text": "más",
+              "start": 152.161,
+              "end": 152.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 155.56,
+      "end": 157.62,
+      "text": "Ya no te buscaré",
+      "words": [
+        {
+          "text": "Ya",
+          "start": 155.56,
+          "end": 155.877,
+          "syllables": [
+            {
+              "text": "Ya",
+              "start": 155.56,
+              "end": 155.877
+            }
+          ]
+        },
+        {
+          "text": "no",
+          "start": 155.877,
+          "end": 156.194,
+          "syllables": [
+            {
+              "text": "no",
+              "start": 155.877,
+              "end": 156.194
+            }
+          ]
+        },
+        {
+          "text": "te",
+          "start": 156.194,
+          "end": 156.511,
+          "syllables": [
+            {
+              "text": "te",
+              "start": 156.194,
+              "end": 156.511
+            }
+          ]
+        },
+        {
+          "text": "buscaré",
+          "start": 156.511,
+          "end": 157.62,
+          "syllables": [
+            {
+              "text": "bus",
+              "start": 156.511,
+              "end": 156.986
+            },
+            {
+              "text": "ca",
+              "start": 156.986,
+              "end": 157.303
+            },
+            {
+              "text": "ré",
+              "start": 157.303,
+              "end": 157.62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 157.65,
+      "end": 161.5,
+      "text": "caminando en línea recta me encontrarás",
+      "words": [
+        {
+          "text": "caminando",
+          "start": 157.65,
+          "end": 158.669,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 157.65,
+              "end": 157.876
+            },
+            {
+              "text": "mi",
+              "start": 157.876,
+              "end": 158.103
+            },
+            {
+              "text": "nan",
+              "start": 158.103,
+              "end": 158.443
+            },
+            {
+              "text": "do",
+              "start": 158.443,
+              "end": 158.669
+            }
+          ]
+        },
+        {
+          "text": "en",
+          "start": 158.669,
+          "end": 158.896,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 158.669,
+              "end": 158.896
+            }
+          ]
+        },
+        {
+          "text": "línea",
+          "start": 158.896,
+          "end": 159.462,
+          "syllables": [
+            {
+              "text": "lí",
+              "start": 158.896,
+              "end": 159.122
+            },
+            {
+              "text": "nea",
+              "start": 159.122,
+              "end": 159.462
+            }
+          ]
+        },
+        {
+          "text": "recta",
+          "start": 159.462,
+          "end": 160.028,
+          "syllables": [
+            {
+              "text": "rec",
+              "start": 159.462,
+              "end": 159.802
+            },
+            {
+              "text": "ta",
+              "start": 159.802,
+              "end": 160.028
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "start": 160.028,
+          "end": 160.254,
+          "syllables": [
+            {
+              "text": "me",
+              "start": 160.028,
+              "end": 160.254
+            }
+          ]
+        },
+        {
+          "text": "encontrarás",
+          "start": 160.254,
+          "end": 161.5,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 160.254,
+              "end": 160.481
+            },
+            {
+              "text": "con",
+              "start": 160.481,
+              "end": 160.82
+            },
+            {
+              "text": "tra",
+              "start": 160.82,
+              "end": 161.16
+            },
+            {
+              "text": "rás",
+              "start": 161.16,
+              "end": 161.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 164.64,
+      "end": 166.45,
+      "text": "Solo espero encontrar",
+      "words": [
+        {
+          "text": "Solo",
+          "start": 164.64,
+          "end": 165.021,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 164.64,
+              "end": 164.83
+            },
+            {
+              "text": "lo",
+              "start": 164.83,
+              "end": 165.021
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 165.021,
+          "end": 165.593,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 165.021,
+              "end": 165.212
+            },
+            {
+              "text": "pe",
+              "start": 165.212,
+              "end": 165.402
+            },
+            {
+              "text": "ro",
+              "start": 165.402,
+              "end": 165.593
+            }
+          ]
+        },
+        {
+          "text": "encontrar",
+          "start": 165.593,
+          "end": 166.45,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 165.593,
+              "end": 165.783
+            },
+            {
+              "text": "con",
+              "start": 165.783,
+              "end": 166.069
+            },
+            {
+              "text": "trar",
+              "start": 166.069,
+              "end": 166.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 166.68,
+      "end": 170.28,
+      "text": "a la antigua y misteriosa chica lunar",
+      "words": [
+        {
+          "text": "a",
+          "start": 166.68,
+          "end": 166.898,
+          "syllables": [
+            {
+              "text": "a",
+              "start": 166.68,
+              "end": 166.898
+            }
+          ]
+        },
+        {
+          "text": "la",
+          "start": 166.898,
+          "end": 167.116,
+          "syllables": [
+            {
+              "text": "la",
+              "start": 166.898,
+              "end": 167.116
+            }
+          ]
+        },
+        {
+          "text": "antigua",
+          "start": 167.116,
+          "end": 167.88,
+          "syllables": [
+            {
+              "text": "an",
+              "start": 167.116,
+              "end": 167.334
+            },
+            {
+              "text": "ti",
+              "start": 167.334,
+              "end": 167.553
+            },
+            {
+              "text": "gua",
+              "start": 167.553,
+              "end": 167.88
+            }
+          ]
+        },
+        {
+          "text": "y",
+          "start": 167.88,
+          "end": 168.098,
+          "syllables": [
+            {
+              "text": "y",
+              "start": 167.88,
+              "end": 168.098
+            }
+          ]
+        },
+        {
+          "text": "misteriosa",
+          "start": 168.098,
+          "end": 169.189,
+          "syllables": [
+            {
+              "text": "mis",
+              "start": 168.098,
+              "end": 168.425
+            },
+            {
+              "text": "te",
+              "start": 168.425,
+              "end": 168.643
+            },
+            {
+              "text": "rio",
+              "start": 168.643,
+              "end": 168.971
+            },
+            {
+              "text": "sa",
+              "start": 168.971,
+              "end": 169.189
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 169.189,
+          "end": 169.735,
+          "syllables": [
+            {
+              "text": "chi",
+              "start": 169.189,
+              "end": 169.517
+            },
+            {
+              "text": "ca",
+              "start": 169.517,
+              "end": 169.735
+            }
+          ]
+        },
+        {
+          "text": "lunar",
+          "start": 169.735,
+          "end": 170.28,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 169.735,
+              "end": 169.953
+            },
+            {
+              "text": "nar",
+              "start": 169.953,
+              "end": 170.28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 183.06,
+      "end": 186.96,
+      "text": "Solo espero encontrar, solo espero encontrar",
+      "words": [
+        {
+          "text": "Solo",
+          "start": 183.06,
+          "end": 183.471,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 183.06,
+              "end": 183.266
+            },
+            {
+              "text": "lo",
+              "start": 183.266,
+              "end": 183.471
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 183.471,
+          "end": 184.086,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 183.471,
+              "end": 183.676
+            },
+            {
+              "text": "pe",
+              "start": 183.676,
+              "end": 183.881
+            },
+            {
+              "text": "ro",
+              "start": 183.881,
+              "end": 184.086
+            }
+          ]
+        },
+        {
+          "text": "encontrar,",
+          "start": 184.086,
+          "end": 185.01,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 184.086,
+              "end": 184.271
+            },
+            {
+              "text": "con",
+              "start": 184.271,
+              "end": 184.548
+            },
+            {
+              "text": "trar,",
+              "start": 184.548,
+              "end": 185.01
+            }
+          ]
+        },
+        {
+          "text": "solo",
+          "start": 185.01,
+          "end": 185.421,
+          "syllables": [
+            {
+              "text": "so",
+              "start": 185.01,
+              "end": 185.215
+            },
+            {
+              "text": "lo",
+              "start": 185.215,
+              "end": 185.421
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 185.421,
+          "end": 186.036,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 185.421,
+              "end": 185.626
+            },
+            {
+              "text": "pe",
+              "start": 185.626,
+              "end": 185.831
+            },
+            {
+              "text": "ro",
+              "start": 185.831,
+              "end": 186.036
+            }
+          ]
+        },
+        {
+          "text": "encontrar",
+          "start": 186.036,
+          "end": 186.96,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 186.036,
+              "end": 186.241
+            },
+            {
+              "text": "con",
+              "start": 186.241,
+              "end": 186.549
+            },
+            {
+              "text": "trar",
+              "start": 186.549,
+              "end": 186.96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 186.98,
+      "end": 191.1,
+      "text": "chica lunar, chica lunar, chica lunar",
+      "words": [
+        {
+          "text": "chica",
+          "start": 186.98,
+          "end": 187.838,
+          "syllables": [
+            {
+              "text": "chi",
+              "start": 186.98,
+              "end": 187.495
+            },
+            {
+              "text": "ca",
+              "start": 187.495,
+              "end": 187.838
+            }
+          ]
+        },
+        {
+          "text": "lunar,",
+          "start": 187.838,
+          "end": 188.697,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 187.838,
+              "end": 188.124
+            },
+            {
+              "text": "nar,",
+              "start": 188.124,
+              "end": 188.697
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 188.697,
+          "end": 189.04,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 188.697,
+              "end": 189.04
+            }
+          ]
+        },
+        {
+          "text": "lunar,",
+          "start": 189.04,
+          "end": 189.898,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 189.04,
+              "end": 189.326
+            },
+            {
+              "text": "nar,",
+              "start": 189.326,
+              "end": 189.898
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 189.898,
+          "end": 190.242,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 189.898,
+              "end": 190.242
+            }
+          ]
+        },
+        {
+          "text": "lunar",
+          "start": 190.242,
+          "end": 191.1,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 190.242,
+              "end": 190.585
+            },
+            {
+              "text": "nar",
+              "start": 190.585,
+              "end": 191.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 191.14,
+      "end": 195.8,
+      "text": "Solo espero encontrar, solo espero encontrar",
+      "words": [
+        {
+          "text": "Solo",
+          "start": 191.14,
+          "end": 191.631,
+          "syllables": [
+            {
+              "text": "So",
+              "start": 191.14,
+              "end": 191.385
+            },
+            {
+              "text": "lo",
+              "start": 191.385,
+              "end": 191.631
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 191.631,
+          "end": 192.366,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 191.631,
+              "end": 191.876
+            },
+            {
+              "text": "pe",
+              "start": 191.876,
+              "end": 192.121
+            },
+            {
+              "text": "ro",
+              "start": 192.121,
+              "end": 192.366
+            }
+          ]
+        },
+        {
+          "text": "encontrar,",
+          "start": 192.366,
+          "end": 193.47,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 192.366,
+              "end": 192.587
+            },
+            {
+              "text": "con",
+              "start": 192.587,
+              "end": 192.918
+            },
+            {
+              "text": "trar,",
+              "start": 192.918,
+              "end": 193.47
+            }
+          ]
+        },
+        {
+          "text": "solo",
+          "start": 193.47,
+          "end": 193.961,
+          "syllables": [
+            {
+              "text": "so",
+              "start": 193.47,
+              "end": 193.716
+            },
+            {
+              "text": "lo",
+              "start": 193.716,
+              "end": 193.961
+            }
+          ]
+        },
+        {
+          "text": "espero",
+          "start": 193.961,
+          "end": 194.696,
+          "syllables": [
+            {
+              "text": "es",
+              "start": 193.961,
+              "end": 194.206
+            },
+            {
+              "text": "pe",
+              "start": 194.206,
+              "end": 194.451
+            },
+            {
+              "text": "ro",
+              "start": 194.451,
+              "end": 194.696
+            }
+          ]
+        },
+        {
+          "text": "encontrar",
+          "start": 194.696,
+          "end": 195.8,
+          "syllables": [
+            {
+              "text": "en",
+              "start": 194.696,
+              "end": 194.941
+            },
+            {
+              "text": "con",
+              "start": 194.941,
+              "end": 195.309
+            },
+            {
+              "text": "trar",
+              "start": 195.309,
+              "end": 195.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 195.82,
+      "end": 200.44,
+      "text": "chica lunar, chica lunar, chica lunar",
+      "words": [
+        {
+          "text": "chica",
+          "start": 195.82,
+          "end": 196.782,
+          "syllables": [
+            {
+              "text": "chi",
+              "start": 195.82,
+              "end": 196.397
+            },
+            {
+              "text": "ca",
+              "start": 196.397,
+              "end": 196.782
+            }
+          ]
+        },
+        {
+          "text": "lunar,",
+          "start": 196.782,
+          "end": 197.745,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 196.782,
+              "end": 197.103
+            },
+            {
+              "text": "nar,",
+              "start": 197.103,
+              "end": 197.745
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 197.745,
+          "end": 198.13,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 197.745,
+              "end": 198.13
+            }
+          ]
+        },
+        {
+          "text": "lunar,",
+          "start": 198.13,
+          "end": 199.093,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 198.13,
+              "end": 198.451
+            },
+            {
+              "text": "nar,",
+              "start": 198.451,
+              "end": 199.093
+            }
+          ]
+        },
+        {
+          "text": "chica",
+          "start": 199.093,
+          "end": 199.477,
+          "syllables": [
+            {
+              "text": "ca",
+              "start": 199.093,
+              "end": 199.477
+            }
+          ]
+        },
+        {
+          "text": "lunar",
+          "start": 199.477,
+          "end": 200.44,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 199.477,
+              "end": 199.862
+            },
+            {
+              "text": "nar",
+              "start": 199.862,
+              "end": 200.44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 204.91,
+      "end": 206.14,
+      "text": "Chica lunar",
+      "words": [
+        {
+          "text": "Chica",
+          "start": 204.91,
+          "end": 205.525,
+          "syllables": [
+            {
+              "text": "Chi",
+              "start": 204.91,
+              "end": 205.279
+            },
+            {
+              "text": "ca",
+              "start": 205.279,
+              "end": 205.525
+            }
+          ]
+        },
+        {
+          "text": "lunar",
+          "start": 205.525,
+          "end": 206.14,
+          "syllables": [
+            {
+              "text": "lu",
+              "start": 205.525,
+              "end": 205.771
+            },
+            {
+              "text": "nar",
+              "start": 205.771,
+              "end": 206.14
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

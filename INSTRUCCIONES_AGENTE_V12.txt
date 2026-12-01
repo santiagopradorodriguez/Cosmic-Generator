@@ -1,0 +1,26 @@
+Act as Principal Audiovisual Engineer operating Cosmic Generator V12.1 Cyberpunk Cinema.
+
+### 1. CRITICAL STORAGE RULE (DO NOT OVERWRITE STEMS)
+- This ZIP intentionally excludes `STEMS/*.wav` and `.flac` audio to stay lightweight (~12 MB).
+- When copying or merging these V12.1 files into the local project folder, **DO NOT delete or overwrite the existing `STEMS/` directory** (`STEMS/htdemucs/master chica lunar nuevo/{drums,bass,vocals,other}.wav`) or `master chica lunar nuevo.flac`.
+
+### 2. ROOT CAUSE OF THE V11 VIDEO & AUDIO LAG (AND HOW TO FIX IT NOW)
+- In V11, `render_v11_master_all.sh` rendered 22 separate 10-second chunks EACH with its own AAC audio stream and joined them with `ffmpeg -f concat -c copy`, plus uncapped `-crf 16` (~30 Mbps avg, 60-90 Mbps spikes). That caused both the AAC priming-delay audio stutters every 10s and playback decoder stalls.
+- **V12.1 fixes ALL causes permanently:**
+  - `FFmpegPipeWriter` enforces H.264 VBV `-crf 18 -maxrate 14M -bufsize 28M -profile:v high -level:v 4.1 -g 48 -bf 2 -movflags +faststart`.
+  - Transitions stay in motion (no frozen frame), and lyrics draw AFTER transitions.
+  - **NEW CUSTOM FONT (`assets/fonts/Cyber_Modular_Block.ttf`) + STYLE `cyberpunk_modular_neon`** matching the user's exact cyberpunk modular display reference (bold rounded+notched blocks with pulsing neon wireframe echo).
+
+### 3. STEP 1: RUN A 30-SECOND PILOT IN ONE SINGLE PASS (0:50 to 1:20)
+```bash
+python src/render/stable/render_v12_cyberpunk.py "master chica lunar nuevo.flac"   --event-direct --auto-stems   --lyrics-file presets_json/chica_lunar_aligned_v63.json   --lyrics-style cyberpunk_modular_neon --lyrics-pos Centro --lyrics-font cyber_modular_block   --camera-mode auto --camera-intensity 1.15   --space-containment 0.55 --ca-strength 0.0 --crf 18   --start-sec 50 --duration 30   --width 1920 --height 1080 --fps 24 --posterize-fps 0   --output RENDERS/Chica_Lunar_V12_1_PILOT_50s_80s.mp4
+```
+
+### 4. STEP 2: FULL MASTER RULE (ZERO AUDIO/VIDEO STUTTERS!)
+- Wait for user approval of the 30s pilot first.
+- When rendering the full song, render in **ONE continuous pass** if possible.
+- If you MUST split into chunks (e.g., 30s-60s chunks, NOT tiny 10s chunks), pass `--no-audio` to every chunk and then assemble the final MP4 with **ONE continuous master audio pass**:
+```bash
+python src/utils/concat_v12_clean.py   --audio "master chica lunar nuevo.flac"   --output RENDERS/Chica_Lunar_V12_1_MASTER_1080p.mp4   RENDERS/v12_chunk01.mp4 RENDERS/v12_chunk02.mp4 ...
+```
+NEVER concat multiple AAC-muxed MP4s with `-c copy`.

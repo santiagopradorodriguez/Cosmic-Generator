@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0",
+  "preset": "obsidian_minimal",
+  "project": {
+    "artist": "Nombre Artista",
+    "title": "Nombre Cancion",
+    "audio_path": "ruta/al/tema.wav",
+    "cover_art_path": "ruta/a/la/portada.png",
+    "lyrics_path": "",
+    "output_dir": "RENDERS/cliente_ejemplo",
+    "seed": 42
+  },
+  "palette": {
+    "mode": "cover_auto",
+    "extract_from_cover": true
+  },
+  "typography": {
+    "enabled": false,
+    "style": "editorial_drift",
+    "font": "editorial_light",
+    "tracking": 0.16,
+    "case": "upper",
+    "max_lines": 2,
+    "balanced_wrap": true,
+    "position": "center_lower"
+  },
+  "exports": {
+    "master_16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "lyrics": false,
+      "crf": 18,
+      "maxrate": "14M"
+    },
+    "reel_9x16": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "start": 55.0,
+      "duration": 15.0,
+      "lyrics": false
+    },
+    "spotify_canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "start": 58.0,
+      "duration": 8.0,
+      "loop_crossfade": 1.2,
+      "lyrics": false
+    },
+    "preview": {
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "start": 48.0,
+      "duration": 20.0,
+      "watermark": "PREVIEW - COSMIC STUDIO"
+    }
+  }
+}

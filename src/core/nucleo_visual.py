@@ -1,21 +1,75 @@
-# (C) Rebeldía Cósmica | Creado por Santiago Prado
+# (C) Rebeldia Cosmica | Cosmic-Generator V2.5 Commercial
 import numpy as np
 import cv2
 
 try:
     from numba import jit, prange
+    HAS_NUMBA = True
 except ImportError:
-    # Fallback dummy si no hay numba
+    HAS_NUMBA = False
     def jit(*args, **kwargs):
         def decorator(func): return func
         return decorator
     def prange(*args): return range(*args)
 
+_LAP9_KERNEL = (np.array([
+    [0.2,  0.8, 0.2],
+    [0.8, -4.0, 0.8],
+    [0.2,  0.8, 0.2],
+], dtype=np.float32) / (1.2 ** 2))
+
+_LAP5_KS = (np.array([
+    [0.0,  1.0, 0.0],
+    [1.0, -4.0, 1.0],
+    [0.0,  1.0, 0.0],
+], dtype=np.float32) / (1.5 ** 2))
+
+
+def simulacion_gray_scott_fast(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=None, tension=0.0):
+    """Vectorized C++/OpenCV Gray-Scott reaction-diffusion (works identically with or without Numba)."""
+    k_mod = float(k) + float(tension) * 0.015
+    lap_u = cv2.filter2D(U, cv2.CV_32F, _LAP9_KERNEL, borderType=cv2.BORDER_REFLECT_101)
+    lap_v = cv2.filter2D(V, cv2.CV_32F, _LAP9_KERNEL, borderType=cv2.BORDER_REFLECT_101)
+    uvv = U * V * V
+    du = float(Du) * lap_u - uvv + float(f) * (1.0 - U)
+    dv = float(Dv) * lap_v + uvv - (float(f) + k_mod) * V
+    np.add(U, du * float(dt), out=out_U)
+    np.add(V, dv * float(dt), out=out_V)
+    if seed_mask is not None:
+        m = seed_mask > 0.1
+        out_V[m] += seed_mask[m] * (0.5 * float(dt))
+        out_U[m] -= seed_mask[m] * (0.1 * float(dt))
+    np.clip(out_U, 0.0, 1.0, out=out_U)
+    np.clip(out_V, 0.0, 1.0, out=out_V)
+
+
+def simulacion_ondas_fast(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
+    """Vectorized C++/OpenCV 2D wave equation."""
+    lap = cv2.filter2D(u, cv2.CV_32F, _LAP9_KERNEL, borderType=cv2.BORDER_REFLECT_101)
+    np.multiply(u, 2.0, out=out_u)
+    out_u -= u_prev
+    out_u += float(c2_dt2) * lap
+    out_u *= float(damping)
+    if seed_mask is not None:
+        m = seed_mask > 0.1
+        out_u[m] += 0.1
+
+
+def simulacion_ks_fast(u, out_u, dt):
+    """Vectorized C++/OpenCV stabilized Kuramoto-Sivashinsky fallback."""
+    lap = cv2.filter2D(u, cv2.CV_32F, _LAP5_KS, borderType=cv2.BORDER_REFLECT_101)
+    bilap = cv2.filter2D(lap, cv2.CV_32F, _LAP5_KS, borderType=cv2.BORDER_REFLECT_101)
+    gx = cv2.Sobel(u, cv2.CV_32F, 1, 0, ksize=3, scale=0.125 / 1.5, borderType=cv2.BORDER_REFLECT_101)
+    gy = cv2.Sobel(u, cv2.CV_32F, 0, 1, ksize=3, scale=0.125 / 1.5, borderType=cv2.BORDER_REFLECT_101)
+    val = u + float(dt) * (-bilap - lap - (gx * gx + gy * gy))
+    np.tanh(val / 20.0, out=out_u)
+    out_u *= 20.0
+
 # ==========================================
 # 1. GRAY-SCOTT (OPTIMIZADO + INYECCIÓN)
 # ==========================================
 @jit(nopython=True, parallel=True, fastmath=True)
-def simulacion_gray_scott(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=None, tension=0.0):
+def _jit_simulacion_gray_scott(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=None, tension=0.0):
     rows, cols = U.shape
     
     # Modulación de parámetros por tensión (Anticipación)
@@ -57,7 +111,7 @@ def simulacion_gray_scott(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=None, 
 # 2. ONDAS (OPTIMIZADO)
 # ==========================================
 @jit(nopython=True, parallel=True, fastmath=True)
-def simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
+def _jit_simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
     rows, cols = u.shape
     
     for r in prange(1, rows - 1):
@@ -80,7 +134,7 @@ def simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
 # 3. KURAMOTO-SIVASHINSKY (ESTABILIZADO)
 # ==========================================
 @jit(nopython=True, parallel=True, fastmath=True)
-def simulacion_ks(u, out_u, dt):
+def _jit_simulacion_ks(u, out_u, dt):
     rows, cols = u.shape
     
     for r in prange(2, rows - 2):
@@ -370,3 +424,61 @@ def compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon=1e-
                 event_horizon_mask[y, x] = False
                 
     return map_x, map_y, event_horizon_mask
+
+
+# ==========================================
+# 9. ATRACTOR DE CLIFFORD (FLAME FRACTAL NUMBA — NUEVO V3.0)
+# ==========================================
+@jit(nopython=True, fastmath=True)
+def simulacion_clifford_flame(grid, iters, a, b, c, d, x0=0.1, y0=0.1):
+    """
+    Evalúa el verdadero Atractor Caótico de Clifford en 2D:
+        x_{n+1} = sin(a * y_n) + c * cos(a * x_n)
+        y_{n+1} = sin(b * x_n) + d * cos(b * y_n)
+    Acumula densidad en `grid` para producir un Flame Fractal de alta nitidez.
+    """
+    h, w = grid.shape
+    x = x0
+    y = y0
+    # Warm-up para caer sobre el atractor
+    for _ in range(30):
+        nx = np.sin(a * y) + c * np.cos(a * x)
+        ny = np.sin(b * x) + d * np.cos(b * y)
+        x = nx
+        y = ny
+
+    scale_x = w / 5.2
+    scale_y = h / 5.2
+    cx = w * 0.5
+    cy = h * 0.5
+
+    for _ in range(iters):
+        nx = np.sin(a * y) + c * np.cos(a * x)
+        ny = np.sin(b * x) + d * np.cos(b * y)
+        x = nx
+        y = ny
+        px = int(x * scale_x + cx)
+        py = int(y * scale_y + cy)
+        if 0 <= px < w and 0 <= py < h:
+            grid[py, px] += 1.0
+
+    return x, y
+
+
+# Unified fast dispatchers (uses C++/OpenCV vectorized kernels if Numba is unavailable, zero slowdown!)
+def simulacion_gray_scott(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=None, tension=0.0):
+    if HAS_NUMBA:
+        return _jit_simulacion_gray_scott(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask, tension)
+    return simulacion_gray_scott_fast(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask, tension)
+
+
+def simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
+    if HAS_NUMBA:
+        return _jit_simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask)
+    return simulacion_ondas_fast(u, u_prev, out_u, damping, c2_dt2, seed_mask)
+
+
+def simulacion_ks(u, out_u, dt):
+    if HAS_NUMBA:
+        return _jit_simulacion_ks(u, out_u, dt)
+    return simulacion_ks_fast(u, out_u, dt)

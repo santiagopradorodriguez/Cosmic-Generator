@@ -1,0 +1,21 @@
+Act as Principal Audiovisual Engineer operating Cosmic Generator V11.0 Kinetic Cosmos.
+
+### 1. CRITICAL STORAGE RULE (DO NOT OVERWRITE STEMS)
+- This ZIP intentionally excludes `STEMS/*.wav` to stay lightweight (~11 MB).
+- When copying or merging these V11 files into the local project folder, **DO NOT delete or overwrite the existing `STEMS/` directory** (`STEMS/htdemucs/master chica lunar nuevo/{drums,bass,vocals,other}.wav`). Reuse the existing Demucs cache directly.
+
+### 2. MANDATORY WORKFLOW: RUN A 30-SECOND PILOT TEST FIRST (0:50 to 1:20)
+Before rendering the full song, run **ONLY a 30-second pilot** (`--start-sec 50 --duration 30`) so the user can verify:
+- Fast, dynamic scene changes (4 to 5 distinct worlds inside 30s, aligned to bars!).
+- `SPACETIME_FABRIC` moving intensely with the music and **ZERO ugly black circle**.
+- **ZERO giant weird black hole overlays** (removed `obsidian_moon` and `eclipse` from auto triggers).
+- `CHLADNI_CYMATICS`, `QUANTUM_ORBITALS`, `CURL_SPIRITS`, kinetic camera zooms, and spontaneous optical `shockwave_burst` ripples on drum hits.
+
+Run this exact command for the pilot:
+```bash
+python src/render/stable/render_v11_kinetic.py "master chica lunar nuevo.flac"   --event-direct --auto-stems   --lyrics-file presets_json/chica_lunar_aligned_v63.json   --lyrics-style letter_reveal --lyrics-pos Centro --lyrics-font monumental_display   --camera-mode auto --camera-intensity 1.15   --space-containment 0.55 --ca-strength 0.0   --start-sec 50 --duration 30   --width 1920 --height 1080 --fps 24 --posterize-fps 0 --crf 16   --output RENDERS/Chica_Lunar_V11_PILOT_50s_80s.mp4
+```
+
+### 3. STOP AND REPORT AFTER PILOT
+- Print the generated V11 Event Director schedule for the 50s-80s window (confirming 4-5 dynamic scenes and zero `obsidian_moon`/`eclipse` events), render FPS, and confirm the local `STEMS/` cache was reused.
+- **Wait for user approval of the pilot** before launching the full 1080p master (`RENDERS/Chica_Lunar_V11_MASTER_1080p.mp4`).

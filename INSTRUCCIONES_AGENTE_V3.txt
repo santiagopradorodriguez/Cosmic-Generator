@@ -1,0 +1,16 @@
+Actua como Ingeniero Principal ejecutando Cosmic-Generator V3 Sinestesica (100% autonomo, cero timestamps manuales).
+
+1. Descomprime `cosmic_generator_v3_synesthetic.zip` sin borrar ni sobrescribir tu carpeta local `STEMS/` ni `master chica lunar nuevo.flac`.
+2. Primero ejecuta una auditoria instantanea (~2s) para inspeccionar el `director_plan.json` generado por el Cerebro Sinestesico V3 sobre los 4 stems reales:
+```bash
+python cosmic_v3.py projects/chica_lunar_v3_auto.json --audit-only
+```
+3. Genera el preview automatico de 28 segundos (el cerebro encuadra automaticamente 8s de pre-drop + 20s del primer estribillo descubierto):
+```bash
+python cosmic_v3.py projects/chica_lunar_v3_auto.json --target preview
+```
+(Si ademas queres probar el mismo tramo exacto 48s-76s para comparar mano a mano con V2.5, agrega `--start-sec 48 --duration 28`).
+4. Cuando se apruebe visualmente el preview, genera el pack comercial completo:
+```bash
+python cosmic_v3.py projects/chica_lunar_v3_auto.json --target all
+```

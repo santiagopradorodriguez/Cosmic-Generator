@@ -1,0 +1,20 @@
+Act as Principal Audiovisual Engineer operating Cosmic Generator V10.0 Astrophysics Cinema.
+
+### 1. CRITICAL STORAGE RULE (DO NOT OVERWRITE STEMS)
+- This ZIP intentionally excludes `STEMS/*.wav` to stay lightweight (~11 MB).
+- When copying or merging these V10 files into the local project folder, **DO NOT delete or overwrite the existing `STEMS/` directory** (`STEMS/htdemucs/master chica lunar nuevo/{drums,bass,vocals,other}.wav`). Reuse the existing Demucs cache directly.
+
+### 2. MANDATORY WORKFLOW: RUN A 25-SECOND PILOT TEST FIRST
+Before rendering the full song, run **ONLY a 25-second pilot clip** (`0:50` to `1:15`, crossing Verse 1 into Chorus 1 drop) to verify:
+- The new V10 astrophysics worlds (`SPACETIME_FABRIC`, `CHLADNI_CYMATICS`, `QUANTUM_ORBITALS`, silky `CURL_SPIRITS`) and `obsidian_moon` foreground occlusion.
+- The V9 musical transients (`drums_hit`, `bass_punch`, `vocal_attack`, `chord_change`), breathing spatial portal, and 8-bar camera evolution.
+- The V8 imposing centered lyrics (`letter_reveal`) rendered cleanly above post-FX with zero chromatic aberration.
+
+Run this exact command for the pilot:
+```bash
+python src/render/stable/render_v10_cosmos.py "master chica lunar nuevo.flac"   --event-direct --auto-stems   --lyrics-file presets_json/chica_lunar_aligned_v63.json   --lyrics-style letter_reveal --lyrics-pos Centro --lyrics-font monumental_display   --camera-mode auto --camera-intensity 0.85   --space-containment 0.60 --ca-strength 0.0   --start-sec 50 --duration 25   --width 1920 --height 1080 --fps 24 --posterize-fps 0 --crf 16   --output RENDERS/Chica_Lunar_V10_PILOT_50s_75s.mp4
+```
+
+### 3. STOP AND REPORT AFTER PILOT
+- Print the generated V10 Event Director schedule (so the user sees which microscopic -> ethereal -> cosmological scenes were picked), render FPS, and output path.
+- **Wait for user approval of the pilot** before launching the full 1080p master (`RENDERS/Chica_Lunar_V10_MASTER_1080p.mp4`).

@@ -342,3 +342,9 @@ if __name__ == "__main__":
     
     if generar_animacion_god_mode(CANCION, TEMP, fps=30, duracion=DURACION_TEST):
         unir_video_con_musica(TEMP, CANCION, FINAL, duracion=DURACION_TEST)
+
+# --- Integración V4.0 Ultra Pro (Blender 4.x Bridge) ---
+try:
+    from core.blender_bridge import export_blender_scene_script, find_blender_executable, run_blender_headless
+except Exception:
+    pass

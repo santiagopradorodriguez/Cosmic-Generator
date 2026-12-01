@@ -1,75 +1,245 @@
-/* style.css - Tema Neón (Inspirado en Spotify y Cyberpunk) */
+/* Cosmic Generator V6.0 Final - Commercial Audiovisual Studio Theme */
 
-/* Fondo general */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+    --bg-main: #07090D;
+    --bg-panel: #0E121B;
+    --bg-elevated: #141A27;
+    --border-subtle: #222B3E;
+    --accent-cyan: #00D8F5;
+    --accent-magenta: #D946EF;
+    --accent-amber: #F59E0B;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+}
+
 .stApp {
-    background-color: #121212;
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at 10% 6%, rgba(139, 92, 246, 0.10), transparent 36%),
+                radial-gradient(circle at 90% 10%, rgba(0, 216, 245, 0.08), transparent 38%),
+                var(--bg-main) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: #000000;
-    border-right: 1px solid #282828;
+    background: #0A0D14 !important;
+    border-right: 1px solid var(--border-subtle) !important;
 }
 
-/* Títulos y Headers */
-h1, h2, h3 {
-    color: #1DB954 !important; /* Verde Spotify / Neon */
-    text-shadow: 0 0 10px rgba(29, 185, 84, 0.5);
+h1, h2, h3, h4 {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+code, pre, .mono-badge {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+.studio-header {
+    background: linear-gradient(135deg, rgba(14, 18, 27, 0.96), rgba(20, 26, 39, 0.94));
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.studio-title {
+    font-size: 1.4rem;
     font-weight: 800;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #00D8F5 0%, #D946EF 60%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
 }
 
-/* Botones principales */
-.stButton > button {
-    background: linear-gradient(45deg, #1DB954, #1ed760);
-    color: #000000 !important;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 24px;
-    font-weight: bold;
+.studio-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 4px 0 0 0;
+}
+
+.status-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.status-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-subtle);
+    color: #CBD5E1;
     text-transform: uppercase;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+    letter-spacing: 0.04em;
+}
+
+.status-pill.ok {
+    border-color: rgba(0, 216, 245, 0.55);
+    color: #67E8F9;
+}
+
+.status-pill.warn {
+    border-color: rgba(245, 158, 11, 0.50);
+    color: #FCD34D;
+}
+
+.proposal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.proposal-card h4 {
+    margin: 0 0 6px 0;
+    font-size: 0.98rem !important;
+    color: var(--accent-cyan) !important;
+}
+
+.proposal-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.stem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 10px 0 16px 0;
+}
+
+.stem-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.stem-card .stem-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+}
+
+.stem-card .stem-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.daw-timeline-wrap {
+    background: #0B0F18;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.daw-track {
+    display: flex;
+    width: 100%;
+    height: 46px;
+    border-radius: 6px;
+    overflow: hidden;
+    gap: 2px;
+    background: #06080D;
+}
+
+.daw-clip {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.67rem;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 4px;
+}
+
+.daw-act-0 { background: linear-gradient(135deg, #6B21A8, #C026D3); }
+.daw-act-1 { background: linear-gradient(135deg, #075985, #0891B2); }
+.daw-act-2 { background: linear-gradient(135deg, #1E1B4B, #6D28D9); border: 1px solid rgba(217, 70, 239, 0.45); }
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background: var(--bg-panel);
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 6px !important;
+    padding: 8px 14px !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(0, 216, 245, 0.16), rgba(217, 70, 239, 0.18)) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(0, 216, 245, 0.45) !important;
+}
+
+.stButton > button {
+    background: var(--bg-elevated) !important;
+    color: #F8FAFC !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+    transition: all 0.16s ease !important;
 }
 
 .stButton > button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgba(29, 185, 84, 0.6);
-    border: none;
-    background: linear-gradient(45deg, #1ed760, #1DB954);
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 12px rgba(0, 216, 245, 0.20) !important;
 }
 
-/* Cajas de estado (info, success, warning) */
-div[data-testid="stAlert"] {
-    background-color: rgba(40, 40, 40, 0.8) !important;
-    border: 1px solid #333 !important;
-    border-radius: 10px !important;
+.stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #0284C7 0%, #A21CAF 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
 }
 
-/* Texto genérico */
-p, li, span {
-    color: #b3b3b3;
+div[data-testid="stMetric"] {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 14px;
 }
 
-/* Inputs y Selectores */
-.stTextInput > div > div > input, .stSelectbox > div > div > select {
-    background-color: #282828 !important;
-    color: white !important;
-    border: 1px solid #404040 !important;
-    border-radius: 5px;
+div[data-testid="stMetricValue"] {
+    font-family: 'JetBrains Mono', monospace !important;
+    color: var(--accent-cyan) !important;
 }
 
-.stTextInput > div > div > input:focus {
-    border-color: #1DB954 !important;
-    box-shadow: 0 0 5px rgba(29, 185, 84, 0.5) !important;
-}
-
-/* Contenedores tipo tarjeta */
-.css-1r6slb0, .css-12oz5g7 {
-    background-color: #181818;
-    border-radius: 15px;
-    padding: 20px;
-    border: 1px solid #282828;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stTextArea textarea,
+.stSelectbox > div > div {
+    background-color: #0D121E !important;
+    color: #F8FAFC !important;
+    border-color: var(--border-subtle) !important;
+    border-radius: 6px !important;
 }

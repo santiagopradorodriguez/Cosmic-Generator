@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0",
+  "preset": "cyberpunk_neon",
+  "project": {
+    "artist": "Rebeldia Cosmica",
+    "title": "Chica Lunar",
+    "audio_path": "master chica lunar nuevo.flac",
+    "cover_art_path": "assets/chica_lunar/01_chica_lunar_principal.png",
+    "lyrics_path": "presets_json/chica_lunar_v2_clean.json",
+    "output_dir": "RENDERS/chica_lunar_v2",
+    "seed": 42
+  },
+  "palette": {
+    "mode": "locked",
+    "extract_from_cover": false,
+    "base_bg": "#060412",
+    "primary": "#00F0FF",
+    "secondary": "#7B2CBF",
+    "accent": "#FF1E9E",
+    "text_color": "#F5F7FF",
+    "section_evolution": {
+      "intro": {
+        "saturation": 0.92,
+        "accent_mix": 0.4,
+        "atmosphere": 0.12
+      },
+      "verse": {
+        "saturation": 1.0,
+        "accent_mix": 0.6,
+        "atmosphere": 0.14
+      },
+      "chorus": {
+        "saturation": 1.08,
+        "accent_mix": 0.95,
+        "atmosphere": 0.16
+      },
+      "bridge": {
+        "saturation": 0.96,
+        "accent_mix": 0.7,
+        "atmosphere": 0.12
+      },
+      "outro": {
+        "saturation": 0.96,
+        "accent_mix": 0.65,
+        "atmosphere": 0.12
+      }
+    }
+  },
+  "typography": {
+    "enabled": true,
+    "style": "editorial_drift",
+    "font": "geometric_bold",
+    "case": "upper",
+    "tracking": 0.13,
+    "max_lines": 2,
+    "balanced_wrap": true,
+    "position": "lower_third"
+  },
+  "direction": {
+    "allowed_engines": [
+      "GS",
+      "KS",
+      "MOIRE_TUNNEL",
+      "LENIA",
+      "SPACETIME_FABRIC",
+      "LIGHT_GATE_TUNNEL",
+      "QUANTUM_ORBITALS",
+      "CHLADNI_CYMATICS",
+      "MIRROR_FEEDBACK_CHAMBER",
+      "EVENT_HORIZON_REFLECTION",
+      "CLIFFORD",
+      "IFS",
+      "CURL_SPIRITS",
+      "DEEP_SPACE_WARP"
+    ],
+    "transitions": {
+      "default": [
+        "additive_crossfade",
+        "camera_zoom_drift",
+        "particle_dissolve"
+      ],
+      "structural_only": [
+        "shockwave_burst"
+      ],
+      "structural_timestamps": [
+        56.4,
+        128.2,
+        183.0
+      ]
+    },
+    "sections": [
+      {
+        "name": "intro",
+        "start": 0.0,
+        "end": 20.5,
+        "engines": [
+          "EVENT_HORIZON_REFLECTION",
+          "CHLADNI_CYMATICS",
+          "LENIA",
+          "CURL_SPIRITS"
+        ],
+        "energy": "low",
+        "structural_hit": false
+      },
+      {
+        "name": "verse_1",
+        "start": 20.5,
+        "end": 56.4,
+        "engines": [
+          "CHLADNI_CYMATICS",
+          "CURL_SPIRITS",
+          "QUANTUM_ORBITALS",
+          "MIRROR_FEEDBACK_CHAMBER",
+          "GS",
+          "LENIA"
+        ],
+        "energy": "mid",
+        "structural_hit": false
+      },
+      {
+        "name": "chorus_1",
+        "start": 56.4,
+        "end": 99.0,
+        "engines": [
+          "KS",
+          "SPACETIME_FABRIC",
+          "MOIRE_TUNNEL",
+          "GS",
+          "LIGHT_GATE_TUNNEL",
+          "CLIFFORD",
+          "IFS",
+          "QUANTUM_ORBITALS"
+        ],
+        "energy": "high",
+        "structural_hit": true
+      },
+      {
+        "name": "bridge",
+        "start": 99.0,
+        "end": 128.2,
+        "engines": [
+          "LENIA",
+          "EVENT_HORIZON_REFLECTION",
+          "GS",
+          "CHLADNI_CYMATICS",
+          "DEEP_SPACE_WARP"
+        ],
+        "energy": "mid",
+        "structural_hit": false
+      },
+      {
+        "name": "chorus_2",
+        "start": 128.2,
+        "end": 183.0,
+        "engines": [
+          "MOIRE_TUNNEL",
+          "KS",
+          "LIGHT_GATE_TUNNEL",
+          "SPACETIME_FABRIC",
+          "GS",
+          "IFS",
+          "CLIFFORD",
+          "DEEP_SPACE_WARP",
+          "QUANTUM_ORBITALS"
+        ],
+        "energy": "high",
+        "structural_hit": true
+      },
+      {
+        "name": "outro",
+        "start": 183.0,
+        "end": 228.0,
+        "engines": [
+          "EVENT_HORIZON_REFLECTION",
+          "LENIA",
+          "GS",
+          "SPACETIME_FABRIC",
+          "CHLADNI_CYMATICS",
+          "QUANTUM_ORBITALS"
+        ],
+        "energy": "mid",
+        "structural_hit": true
+      }
+    ]
+  },
+  "postfx": {
+    "film_grain": 0.034,
+    "vignette": 0.28,
+    "bloom_strength": 0.56,
+    "atmosphere_glow": 0.14,
+    "chromatic_aberration": 0.18,
+    "neon_vibrancy": 1.36
+  },
+  "exports": {
+    "master_16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "lyrics": true,
+      "crf": 18,
+      "maxrate": "14M"
+    },
+    "visualizer_16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "lyrics": false,
+      "crf": 18,
+      "maxrate": "14M"
+    },
+    "reel_9x16": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "start": 56.4,
+      "duration": 15.0,
+      "lyrics": false
+    },
+    "spotify_canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "start": 58.4,
+      "duration": 8.0,
+      "loop_crossfade": 1.2,
+      "lyrics": false
+    },
+    "preview": {
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "start": 48.0,
+      "duration": 28.0,
+      "lyrics": true,
+      "watermark": "PREVIEW - REBELDIA COSMICA"
+    }
+  }
+}

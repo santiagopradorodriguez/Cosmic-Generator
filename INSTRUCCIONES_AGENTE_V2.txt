@@ -1,0 +1,26 @@
+Actua como Ingeniero Principal y Director de Arte Tecnico ejecutando Cosmic-Generator V2 Commercial sobre Chica Lunar.
+
+### 1. REGLA CRITICA DE ALMACENAMIENTO
+- Este ZIP conserva todos los modulos previos (V1-V12.1 intactos) y excluye `STEMS/*.wav` y `.flac` para mantenerse liviano (~12 MB).
+- NO borres ni sobrescribas la carpeta local `STEMS/` ni `master chica lunar nuevo.flac`. El nuevo cache `.npz` en `STEMS/.cache/` reutilizara los 4 stems de Demucs instantaneamente.
+
+### 2. FASE 3 - PASO 1: CLIP DE PRUEBA DE 28 SEGUNDOS (0:48 a 1:16) CON MARCA DE AGUA
+Antes de renderizar los 3:48 completos, genera primero el clip de validacion (cubre cierre de Estrofa 1 -> drop de Estribillo 1 en 0:56.4 -> "Somos dos lineas tangentes" -> "A menos que el espacio se curve"):
+
+```bash
+python cosmic_v2.py projects/chica_lunar_v2.json --target preview
+```
+
+Detente al terminar, reporta los FPS reales (verifica la aceleracion del cache .npz + Spacetime vectorizado), la ruta del preview (`RENDERS/chica_lunar_v2/chica_lunar_V2_preview.mp4`) y espera aprobacion visual antes del paso 3.
+
+### 3. FASE 3 - PASO 2: PACK COMERCIAL COMPLETO DE CHICA LUNAR V2 (TRAS APROBACION)
+Genera el master 16:9 completo, el Reel vertical 9:16 nativo de 15s (sin texto) y el Spotify Canvas de 8s en loop perfecto con un solo comando:
+
+```bash
+python cosmic_v2.py projects/chica_lunar_v2.json --target all
+```
+
+(Opcional: si tambien se necesita el visualizer 16:9 puro sin letras, correr:)
+```bash
+python cosmic_v2.py projects/chica_lunar_v2.json --target visualizer_16x9
+```

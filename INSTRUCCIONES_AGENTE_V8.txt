@@ -1,0 +1,21 @@
+Act as Principal Audiovisual Engineer operating Cosmic Generator V8.0 Deep Space Cinema.
+
+### CRITICAL DEPLOYMENT NOTICE (NO STEMS IN THIS ZIP)
+- This ZIP package intentionally DOES NOT include the `STEMS/` audio WAV files (`drums.wav`, `bass.wav`, `vocals.wav`, `other.wav`) to keep the download lightweight.
+- **DO NOT delete or overwrite the user's existing local `STEMS/` directory** when copying or merging these V8 files into the local project workspace.
+- Reuse the existing local cache at `STEMS/htdemucs/<track_name>/` (for example `STEMS/htdemucs/master chica lunar nuevo/`). If `STEMS/` is missing for a new track, `--auto-stems` will automatically generate and cache the 4 stems via Demucs.
+
+### SUMMARY OF V8.0 DEEP SPACE UPGRADES
+- Pure physics + deep space aesthetic by default (`enable_stage_25d=False`, `deep_space_layer=True`, `space_containment=0.60`).
+- Zero chromatic aberration blur (`ca_strength=0.0`), zero fisheye distortion, recalibrated Oil-Slick obsidian blacks, tighter bloom threshold (`0.72`), and majestic 14-26s scene pacing in `EventDirector`.
+- Native 1080p vector layer (`src/core/deep_space_layer.py`): 3D warp starfield, 1px constellation webs, Keplerian orbital tracks, plus standalone `DEEP_SPACE_WARP` and `CONSTELLATION_WEB` engines.
+- Imposing centered lyrics rendered ABOVE post-FX (`lyrics_above_master=True`, `lyrics_pos=Centro`) with 6 bundled studio fonts in `assets/fonts/`, adaptive invisible radial contrast dimmer, crisp dark border, and 3 progressive animations (`letter_reveal`, `word_mask_rise`, `monumental_split`).
+
+### EXECUTION STEPS
+1. Merge/copy the V8 code files (`app.py`, `src/`, `assets/fonts/`, `presets_json/`, `README_V8_DEEPSPACE.md`) into the local project directory **while preserving the existing local `STEMS/` folder and audio master FLAC/WAV**.
+2. Verify that `STEMS/htdemucs/master chica lunar nuevo/{drums,bass,vocals,other}.wav` are present before rendering (if not, pass `--auto-stems`).
+3. Render a 15-second 1080p Full HD validation pilot across the chorus (`0:52` to `1:07`):
+   ```bash
+   python src/render/stable/render_v8_deepspace.py "master chica lunar nuevo.flac"      --event-direct --auto-stems      --lyrics-file presets_json/chica_lunar_aligned_v63.json      --lyrics-style letter_reveal --lyrics-pos Centro --lyrics-font monumental_display      --camera-mode auto --camera-intensity 0.8      --space-containment 0.60 --ca-strength 0.0      --start-sec 52 --duration 15      --width 1920 --height 1080 --fps 24 --posterize-fps 0 --crf 16      --output RENDERS/Chica_Lunar_V8_PILOT_1080p.mp4
+   ```
+4. Once approved, run without `--start-sec`/`--duration` to export the full master `RENDERS/Chica_Lunar_V8_MASTER_1080p.mp4`.

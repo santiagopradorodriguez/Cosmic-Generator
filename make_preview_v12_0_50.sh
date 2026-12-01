@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+PYTHON="../venv/bin/python"
+AUDIO="master chica lunar nuevo.flac"
+OUT="RENDERS/Chica_Lunar_V12_1_PREVIEW_0s_50s.mp4"
+
+$PYTHON src/utils/concat_v12_clean.py \
+    --audio "$AUDIO" \
+    --output "$OUT" \
+    RENDERS/v12_seg01.mp4 RENDERS/v12_seg02.mp4 RENDERS/v12_seg03.mp4 RENDERS/v12_seg04.mp4 RENDERS/v12_seg05.mp4
+
+ls -lh "$OUT"
+gdrive mutate upload "$OUT" --parent 18qEZuCs76BubVI6CmeiVFiYh53XHMpF6

@@ -1,0 +1,72 @@
+{
+  "schema_version": "3.0",
+  "preset": "auto",
+  "project": {
+    "artist": "Rebeldia Cosmica",
+    "title": "Chica Lunar",
+    "audio_path": "master chica lunar nuevo.flac",
+    "cover_art_path": "assets/chica_lunar/01_chica_lunar_principal.png",
+    "lyrics_path": "presets_json/chica_lunar_v2_clean.json",
+    "output_dir": "RENDERS/chica_lunar_v3",
+    "seed": 42
+  },
+  "palette": {
+    "mode": "auto_synesthetic",
+    "extract_from_cover": false
+  },
+  "typography": {
+    "enabled": true,
+    "mode": "kinetic",
+    "primary_font": "geometric_bold",
+    "hero_font": "editorial_italic",
+    "light_font": "editorial_clean",
+    "case": "upper",
+    "tracking": 0.13,
+    "max_lines": 2
+  },
+  "direction": {
+    "autonomous": true,
+    "allowed_engines": [
+      "SPACETIME_FABRIC",
+      "CHLADNI_CYMATICS",
+      "QUANTUM_ORBITALS",
+      "CURL_SPIRITS",
+      "LIGHT_GATE_TUNNEL",
+      "MIRROR_FEEDBACK_CHAMBER",
+      "EVENT_HORIZON_REFLECTION",
+      "GS",
+      "KS",
+      "LENIA",
+      "MOIRE_TUNNEL",
+      "WAVE",
+      "CLIFFORD",
+      "CHAOS",
+      "IFS",
+      "DEEP_SPACE_WARP",
+      "CONSTELLATION_WEB",
+      "OPTICS_OIL_SLICK",
+      "OPTICS_CAUSTICS",
+      "OPTICS_QUANTUM_KERR",
+      "SYNAPTIC_ORIGAMI",
+      "PRISMATIC_CRYSTAL_CAUSTICS"
+    ]
+  },
+  "postfx": {
+    "film_grain": 0.032,
+    "vignette": 0.28,
+    "bloom_strength": 0.58,
+    "atmosphere_glow": 0.14,
+    "chromatic_aberration": 0.14,
+    "neon_vibrancy": 1.42
+  },
+  "exports": {
+    "preview": {
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "duration": 28.0,
+      "lyrics": true,
+      "watermark": "PREVIEW - REBELDIA COSMICA V3.6.1"
+    }
+  }
+}

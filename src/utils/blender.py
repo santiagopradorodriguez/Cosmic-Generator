@@ -265,3 +265,9 @@ if __name__ == "__main__":
     # 4. Si salió bien, ponerle audio (Función 2)
     if exito:
         unir_video_con_musica(VIDEO_TEMP, CANCION, VIDEO_FINAL, duracion=DURACION_PRUEBA)
+
+# --- Integración V4.0 Ultra Pro (Blender 4.x Bridge) ---
+try:
+    from core.blender_bridge import export_blender_scene_script, find_blender_executable, run_blender_headless
+except Exception:
+    pass
