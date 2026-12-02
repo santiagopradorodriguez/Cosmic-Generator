@@ -1,44 +1,46 @@
-# Cosmic Generator V2.1
-**Visual Engine by the "Rebeldía Cósmica" Cooperative**
+# Cosmic Generator
 
-Welcome to Cosmic Generator. This software is an advanced mathematical art engine driven by Artificial Intelligence and non-linear dynamics. The tool is designed to analyze audio inputs and generate visual outputs based on algorithmic chaos and our AI Director system.
+**Audio-Reactive Mathematical & Synesthetic Visual Engine**
 
-Our mission is to provide emerging artists with access to high-quality visual content, ensuring that budget constraints do not limit artistic expression.
+Cosmic Generator is a modular visual synthesis engine driven by non-linear dynamics, physics-inspired simulations, and AI-assisted audio analysis. It analyzes audio inputs and multi-stem features to generate synchronized, high-resolution visual outputs for music production and audiovisual projects.
 
-## New Features: Version 2.0 (Streamlit Beta)
-The latest version introduces tools that elevate our standard of operations:
-- **"Nihil Morari" Promotional Sanctuary:** The user interface now features an official promotional tab for the "Nihil Morari" album, including its artwork and a direct link to Bandcamp.
-- **Luma Tone Mapping HDR:** Integrated into the Mix Mode for analog feedback. This feature prevents energy saturation to stark white, achieving a cinematic and deep color grading.
-- **Absolute Forced Alignment:** In the lyrics menu, we have removed dependency on AI orthographic errors. Users can input exact official lyrics, and the engine will precisely calculate syllable timing.
-- **Fluid Progress Bar:** Monitor the Forced Alignment process through a redesigned loading bar in the UI.
-- **Smoothed Flares and Bloom:** Linked to the kick drum, lighting effects have been optimized. This ensures visual impact while protecting the viewer's retina, maintaining a responsible yet aggressive aesthetic.
+## Core Capabilities
 
-## Core Features
-- **Global Chromesthesia:** The AI extracts the primary tonality of the track and applies an emotional synesthetic color palette to the entire video.
-- **Multi-Stems Synesthesia:** Integration with acoustic isolation neural networks. Physical chaos responds to the drums, mathematical art to the synthesizers, and rotation to the bass.
-- **Modularity:** Separate engines for stable branches (Fluids, Cellular Automata) and experimental branches (CPPN Neural Networks, 3D Lorenz Chaos, IFS Fractals).
-- **AI Director:** Analyzes the audio track and selects visual aesthetics and parameters using AI.
-- **Streamlit Interface:** A user-friendly interface designed for a seamless user experience.
+- **Multi-Stem Audio Analysis (`src/audio/`):** Separates and analyzes acoustic stems so visual layers respond independently to drums, bass, vocals, and harmonic instruments.
+- **Forced Lyrics Alignment & Kinetic Typography:** Calculates syllable- and word-level timing from user-provided lyrics for synchronized on-screen text rendering.
+- **Synesthetic Palette & Event Direction (`src/core/`, `src/ai/`):** Extracts tonal and emotional characteristics from the audio track (chromesthesia) to drive color palettes, transitions, and event-based visual direction.
+- **Modular Visual Engines (`src/core/`, `src/optics_lab/`, `src/render/`):** Supports multiple rendering pipelines, including fluid dynamics, cellular automata, 3D Lorenz attractors, IFS fractals, CPPN neural networks, PDE shaders, 2.5D stage compositing, and optical simulations.
+- **HDR Post-Processing:** Includes luma tone mapping, beat-synchronized bloom and flare modulation, and cinematic post-processing filters to maintain dynamic range and prevent over-saturation.
+- **Interactive Web Interface (`app.py`, `src/ui/`):** Built with Streamlit for uploading audio tracks, configuring visual engines and presets, aligning lyrics, and monitoring render progress.
 
-## AI Agents Central Cooperative
+## Repository Structure
 
-At the core of Cosmic Generator is the AI Agents Central Cooperative, a collective effort designed to facilitate artistic creation. Our goal is to empower emerging musical artists by providing cutting-edge visual tools.
-
-To achieve this, our organization is structured into four autonomous yet interconnected teams:
-
-- **Programming Team:** Responsible for software architecture, algorithm optimization, and ensuring technological infrastructure scalability.
-- **Physics and AI Team:** Translates physical laws, chaos, and deep learning models into mathematical engines synchronized with audio.
-- **Art Team:** Focuses on acoustic emotion, selecting color palettes (Chromesthesia) and visual styles.
-- **Management/Antigravity Team:** Coordinates efforts, manages workflow, and ensures technological decisions align with our objectives.
+- `app.py`: Main Streamlit web application entry point.
+- `src/audio/`: Stem management, lyric alignment, and audio feature extraction.
+- `src/core/`: Mathematical visual engines, synesthetic direction, camera, and post-processing modules.
+- `src/optics_lab/`: Optical simulation and coupled-world visual modules.
+- `src/render/`: Stable and experimental rendering pipelines.
+- `src/ui/`: Streamlit UI components and layout helpers.
+- `src/utils/`: Media, sprite, and concatenation utilities.
+- `presets/` & `presets_json/`: Visual presets and configuration schemas.
 
 ## Installation and Usage
-1. Clone the repository.
-2. Install dependencies: `pip install -r requirements.txt`
-3. Execute the web application:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/santiagopradorodriguez/Cosmic-Generator.git
+   cd Cosmic-Generator
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Launch the web application:
    ```bash
    streamlit run app.py
    ```
-4. Navigate the side menu, upload a `.wav` or `.flac` file, and render.
+4. Use the sidebar in the web interface to upload an audio file (such as `.wav` or `.flac`), select a rendering mode or preset, and start the render.
 
-## Authors
+## Author
+
 - **Santiago Prado** - Physics Student and Composer
