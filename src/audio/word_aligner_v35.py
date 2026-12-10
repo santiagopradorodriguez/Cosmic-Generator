@@ -27,6 +27,12 @@ import json
 import math
 import os
 import re
+import sys
+
+# Ensure `src/` is on sys.path even when executed directly as `python src/audio/word_aligner_v35.py`!
+_SRC_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 import unicodedata
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
@@ -325,6 +331,274 @@ def _reconstruct_segments_from_global_spans(segments: list, all_orig_words: list
     return aligned_segs
 
 
+
+def repair_ctc_segments_cohesion(
+    segments: list,
+    max_orphan_gap_s: float = 2.2,
+    split_silence_gap_s: float = 3.5,
+    split_comma_pause_s: float = 0.25,
+    min_comma_split_words: int = 6,
+) -> tuple:
+    """
+    V3.8.2 Self-Healing Post-CTC Cohesion & Strict Monotonicity Pass:
+      1. Leading Orphan Rescue: If short opening words (e.g. '¿Y', 'a', 'y') teleported > `max_orphan_gap_s`
+         before the rest of the phrase (e.g. '¿Y' @ 98.29s before 'dónde' @ 109.36s), pulls them back
+         directly ahead of the anchored phrase body!
+      2. Long-Silence Split: If a multi-clause phrase spans an internal instrumental gap > `split_silence_gap_s`
+         (e.g. 'chica lunar,' @ 205..207s then 'chica lunar' @ 217..221s), splits it into two clean segments
+         so text NEVER sits frozen on screen for 10 seconds!
+      3. Comma-Pause Symmetric Split: Optionally splits long phrases (>= `min_comma_split_words` words)
+         with an internal comma and an acoustic pause >= `split_comma_pause_s` into two symmetric phrases.
+      4. Strict Monotonicity: Guarantees w[i].start < w[i].end <= w[i+1].start across every word and segment.
+    """
+    fixes = {"orphans_rescued": 0, "splits_performed": 0, "comma_splits_performed": 0, "inversions_fixed": 0}
+    repaired = []
+
+    for seg in segments:
+        ws = [dict(w) for w in (seg.get("words") or [])]
+        if not ws:
+            txt_fb = str(seg.get("text", "")).strip()
+            if txt_fb and float(seg.get("end", 0.0)) > float(seg.get("start", 0.0)):
+                toks_fb = txt_fb.split()
+                st_fb, en_fb = float(seg["start"]), float(seg["end"])
+                step_fb = max(0.08, (en_fb - st_fb) / float(len(toks_fb)))
+                ws = [
+                    {
+                        "text": tok,
+                        "start": round(st_fb + idx_fb * step_fb, 4),
+                        "end": round(st_fb + (idx_fb + 1) * step_fb, 4),
+                    }
+                    for idx_fb, tok in enumerate(toks_fb)
+                ]
+            else:
+                continue
+
+        # 1. Enforce intra-segment monotonic starts first
+        for k in range(1, len(ws)):
+            if float(ws[k]["start"]) < float(ws[k - 1]["start"]) + 0.04:
+                ws[k]["start"] = round(float(ws[k - 1]["start"]) + 0.04, 4)
+                fixes["inversions_fixed"] += 1
+            if float(ws[k - 1]["end"]) > float(ws[k]["start"]):
+                ws[k - 1]["end"] = round(float(ws[k]["start"]), 4)
+            if float(ws[k]["end"]) <= float(ws[k]["start"]) + 0.04:
+                ws[k]["end"] = round(float(ws[k]["start"]) + 0.10, 4)
+
+        # 2. Rescue leading orphan short words that jumped > max_orphan_gap_s ahead of phrase body
+        if len(ws) >= 2:
+            # Find largest gap among first half of words
+            for k in range(len(ws) - 1, 0, -1):
+                gap = float(ws[k]["start"]) - float(ws[k - 1]["end"])
+                if gap > max_orphan_gap_s:
+                    left_words = ws[:k]
+                    right_words = ws[k:]
+                    left_chars = sum(len(_clean_letters(w["text"])) for w in left_words)
+                    # If left side is just 1-2 tiny function words (<= 5 letters total, like "¿Y a"), pull to right!
+                    if len(left_words) <= 2 and left_chars <= 5:
+                        anchor_t = float(right_words[0]["start"])
+                        step = 0.17
+                        for li, lw in enumerate(left_words):
+                            nst = max(0.0, anchor_t - (len(left_words) - li) * step)
+                            lw["start"] = round(nst, 4)
+                            lw["end"] = round(nst + step - 0.02, 4)
+                        fixes["orphans_rescued"] += len(left_words)
+
+        # 3. Split any remaining huge internal instrumental silence (> split_silence_gap_s) into clean sub-segments!
+        chunks = []
+        cur_chunk = [ws[0]]
+        for k in range(1, len(ws)):
+            gap = float(ws[k]["start"]) - float(ws[k - 1]["end"])
+            if gap > split_silence_gap_s:
+                chunks.append(cur_chunk)
+                cur_chunk = [ws[k]]
+                fixes["splits_performed"] += 1
+            else:
+                cur_chunk.append(ws[k])
+        chunks.append(cur_chunk)
+
+        # 3b. Optional Comma-Pause Symmetric Split for long phrases (>= min_comma_split_words)
+        if split_comma_pause_s is not None and float(split_comma_pause_s) > 0.0:
+            min_cw = max(4, int(min_comma_split_words))
+            comma_chunks = []
+            for ch in chunks:
+                if len(ch) >= min_cw:
+                    cands = [
+                        k for k in range(2, len(ch) - 1)
+                        if str(ch[k - 1].get("text", "")).rstrip().endswith(",")
+                        and (float(ch[k]["start"]) - float(ch[k - 1]["end"])) >= float(split_comma_pause_s)
+                    ]
+                    if cands:
+                        best_k = min(cands, key=lambda idx: abs(idx - len(ch) / 2.0))
+                        comma_chunks.append(ch[:best_k])
+                        comma_chunks.append(ch[best_k:])
+                        fixes["splits_performed"] += 1
+                        fixes["comma_splits_performed"] += 1
+                        continue
+                comma_chunks.append(ch)
+            chunks = comma_chunks
+
+        for ch in chunks:
+            # Final strict monotonicity pass inside chunk
+            for k in range(len(ch)):
+                ch[k]["start"] = round(max(0.0, float(ch[k]["start"])), 4)
+                ch[k]["end"] = round(max(float(ch[k]["start"]) + 0.05, float(ch[k]["end"])), 4)
+                if k > 0:
+                    if ch[k]["start"] < ch[k - 1]["start"] + 0.04:
+                        ch[k]["start"] = round(ch[k - 1]["start"] + 0.04, 4)
+                        fixes["inversions_fixed"] += 1
+                    if ch[k - 1]["end"] > ch[k]["start"]:
+                        ch[k - 1]["end"] = ch[k]["start"]
+                    if ch[k]["end"] <= ch[k]["start"] + 0.04:
+                        ch[k]["end"] = round(ch[k]["start"] + 0.08, 4)
+            seg_o = dict(seg)
+            seg_o["text"] = " ".join(w["text"] for w in ch)
+            seg_o["start"] = ch[0]["start"]
+            seg_o["end"] = round(ch[-1]["end"] + 0.28, 4)
+            seg_o["words"] = ch
+            repaired.append(seg_o)
+
+    # Ensure consecutive segments never overlap
+    for i in range(len(repaired) - 1):
+        nxt_s = float(repaired[i + 1]["start"])
+        if float(repaired[i]["end"]) > nxt_s - 0.02:
+            repaired[i]["end"] = round(max(float(repaired[i]["words"][-1]["start"]) + 0.12, nxt_s - 0.02), 4)
+    return repaired, fixes
+
+
+def _run_anchored_ctc_over_emissions(
+    full_logp: np.ndarray,
+    ratio: float,
+    segments: list,
+    vocab: dict,
+    blank_id: int,
+    language: str = "es",
+    delim_id: int | None = None,
+    use_native_es: bool = False,
+) -> list:
+    """
+    V3.8.2 Anchored Window-Constrained CTC Alignment:
+    When segments already carry rough phrase timestamps (e.g. from .lrc/.json), runs exact 20ms
+    Viterbi CTC inside each phrase's padded acoustic slice `[seg_start - 1.4s, seg_end + 1.4s]`
+    (with anti-choir span cap on short phrases) so 1-letter words ('¿Y', 'a') can NEVER teleport
+    across 10-second instrumental breaks! Falls back to global alignment if timestamps are missing.
+    """
+    T_tot = full_logp.shape[0]
+    dur_tot = T_tot * ratio
+    has_rough_ts = (
+        len(segments) >= 2
+        and all(float(s.get("end", 0.0)) > float(s.get("start", 0.0)) for s in segments)
+        and (float(segments[-1]["end"]) - float(segments[0]["start"])) > 5.0
+    )
+
+    def _encode_words(toks):
+        c_words, tids = [], []
+        for wi, tok in enumerate(toks):
+            if use_native_es:
+                clean = _clean_letters(tok).replace("ch", "Ç").replace("h", "").replace("Ç", "ch")
+                chars = [c for c in clean if c in vocab]
+                if not chars:
+                    chars = [c for c in spanish_to_ctc_phonetic(tok, language) if c in vocab] or ["a"]
+                cw = "".join(chars)
+            else:
+                ph = spanish_to_ctc_phonetic(tok, language=language)
+                cw = "".join(c for c in ph if c in vocab) or "a"
+            c_words.append(cw)
+            tids.extend(int(vocab[c]) for c in cw)
+            if delim_id is not None and wi < len(toks) - 1:
+                tids.append(int(delim_id))
+        return c_words, tids
+
+    if not has_rough_ts:
+        all_orig, all_ctc, seg_counts, all_tids = [], [], [], []
+        for si, seg in enumerate(segments):
+            toks = str(seg.get("text", "")).strip().split()
+            seg_counts.append(len(toks))
+            cws, tids = _encode_words(toks)
+            all_orig.extend(toks)
+            all_ctc.extend(cws)
+            all_tids.extend(tids)
+            if delim_id is not None and si < len(segments) - 1 and toks:
+                all_tids.append(int(delim_id))
+        spans_all = viterbi_ctc_forced_align(full_logp, all_tids, blank_id=blank_id)
+        char_spans, cur = [], 0
+        for wi, cw in enumerate(all_ctc):
+            char_spans.extend(spans_all[cur:cur + len(cw)])
+            cur += len(cw) + (1 if (wi < len(all_ctc) - 1 and delim_id is not None) else 0)
+        aligned = _reconstruct_segments_from_global_spans(segments, all_orig, all_ctc, char_spans, ratio, seg_counts)
+        aligned, _ = repair_ctc_segments_cohesion(aligned)
+        return aligned
+
+    aligned_segs = []
+    prev_end_t = 0.0
+    for si, seg in enumerate(segments):
+        toks = str(seg.get("text", "")).strip().split()
+        if not toks:
+            continue
+        is_last = (si == len(segments) - 1)
+        st_ref = float(seg["start"])
+        en_ref = float(seg["end"])
+        nxt_ref = float(segments[si + 1]["start"]) if si + 1 < len(segments) else dur_tot
+
+        # Anti-choir-stretch cap for short phrases (e.g. '¿si hay final?' with 4s choir tail)
+        n_syl = sum(max(1, len(re.findall(r"[aeiouáéíóúü]+", _clean_letters(t)))) for t in toks)
+        max_nat = max(3.4, n_syl * 0.62 + 1.5)
+        w_start = max(0.0, prev_end_t - 0.15, st_ref - 1.35)
+        w_end = min(dur_tot, max(en_ref + 1.25, st_ref + 2.0), st_ref + max_nat + 1.4, nxt_ref + 0.65)
+        if is_last:
+            w_end = min(dur_tot, max(en_ref + 1.5, st_ref + 2.2))
+            if w_start >= w_end - 0.5:
+                w_start = max(0.0, prev_end_t, min(st_ref - 0.5, w_end - max(1.5, en_ref - st_ref + 0.5)))
+        elif w_end <= w_start + 0.25:
+            w_end = min(dur_tot, w_start + max(1.5, en_ref - st_ref + 1.0))
+
+        cws, tids = _encode_words(toks)
+        min_frames = max(2, len(tids) + 4) if is_last else 2
+        f0 = max(0, min(T_tot - min_frames, int(math.floor(w_start / ratio))))
+        f1 = max(f0 + min_frames, min(T_tot, int(math.ceil(w_end / ratio))))
+        sub_logp = full_logp[f0:f1]
+
+        spans_all = viterbi_ctc_forced_align(sub_logp, tids, blank_id=blank_id)
+        char_spans, cur = [], 0
+        for wi, cw in enumerate(cws):
+            char_spans.extend(spans_all[cur:cur + len(cw)])
+            cur += len(cw) + (1 if (wi < len(cws) - 1 and delim_id is not None) else 0)
+
+        # Shift local frame indices back to global timeline
+        shifted_spans = [(k, sf + f0, ef + f0, cf) for (k, sf, ef, cf) in char_spans]
+        seg_res = _reconstruct_segments_from_global_spans([seg], toks, cws, shifted_spans, ratio, [len(toks)])
+        if is_last:
+            need_fb = (not seg_res) or (not seg_res[0].get("words"))
+            if not need_fb and len(seg_res[0]["words"]) >= 2:
+                ws_chk = seg_res[0]["words"]
+                mean_cf = float(np.mean([w.get("conf", 0.0) for w in ws_chk]))
+                span_d = float(ws_chk[-1]["end"]) - float(ws_chk[0]["start"])
+                if mean_cf <= -4.2 or (span_d < 0.20 and (en_ref - st_ref) >= 0.45):
+                    need_fb = True
+            if need_fb:
+                fb_st = max(prev_end_t + 0.02, st_ref)
+                fb_dur = max(0.45, en_ref - st_ref)
+                fb_step = fb_dur / float(len(toks))
+                fb_words = [
+                    {
+                        "text": tok,
+                        "start": round(fb_st + wi * fb_step, 4),
+                        "end": round(fb_st + (wi + 1) * fb_step, 4),
+                        "conf": -2.0,
+                    }
+                    for wi, tok in enumerate(toks)
+                ]
+                fb_seg = dict(seg)
+                fb_seg["start"] = fb_words[0]["start"]
+                fb_seg["end"] = round(fb_words[-1]["end"] + 0.32, 4)
+                fb_seg["words"] = fb_words
+                seg_res = [fb_seg]
+        if seg_res:
+            aligned_segs.append(seg_res[0])
+            prev_end_t = float(seg_res[0]["words"][-1]["end"])
+
+    aligned_segs, _ = repair_ctc_segments_cohesion(aligned_segs)
+    return aligned_segs
+
+
 # ==============================================================================
 # TIER 1A (20ms GOLD): GLOBAL FULL-SONG META MMS_FA CTC (TORCHAUDIO)
 # ==============================================================================
@@ -350,20 +624,10 @@ def align_global_ctc_mms_fa(vocals_wav: str, segments: list, language: str = "es
 
     full_logp, ratio = _extract_full_song_ctc_emissions(y, sr, _fwd, chunk_sec=20.0, overlap_sec=2.0)
 
-    all_orig, all_ctc, seg_counts = [], [], []
-    for seg in segments:
-        toks = str(seg.get("text", "")).strip().split()
-        seg_counts.append(len(toks))
-        for tok in toks:
-            all_orig.append(tok)
-            ph = spanish_to_ctc_phonetic(tok, language=language)
-            ph_f = "".join(c for c in ph if c in vocab) or "a"
-            all_ctc.append(ph_f)
-
-    tok_ids = [int(vocab[c]) for cw in all_ctc for c in cw]
-    char_spans = viterbi_ctc_forced_align(full_logp, tok_ids, blank_id=blank_id)
-    aligned = _reconstruct_segments_from_global_spans(segments, all_orig, all_ctc, char_spans, ratio, seg_counts)
-    return aligned, "global_torchaudio_mms_fa_ctc_20ms"
+    aligned = _run_anchored_ctc_over_emissions(
+        full_logp, ratio, segments, vocab, blank_id=blank_id, language=language, delim_id=None, use_native_es=False
+    )
+    return aligned, "anchored_torchaudio_mms_fa_ctc_20ms"
 
 
 # ==============================================================================
@@ -396,35 +660,10 @@ def align_global_ctc_wav2vec2(vocals_wav: str, segments: list, language: str = "
 
     full_logp, ratio = _extract_full_song_ctc_emissions(y, sr, _fwd, chunk_sec=20.0, overlap_sec=2.0)
 
-    all_orig, all_ctc, seg_counts, tok_ids = [], [], [], []
-    for seg in segments:
-        toks = str(seg.get("text", "")).strip().split()
-        seg_counts.append(len(toks))
-        for tok in toks:
-            all_orig.append(tok)
-            # For Spanish Wav2Vec2, keep native lowercase letters (stripping only silent 'h' except 'ch')
-            clean = _clean_letters(tok)
-            clean = clean.replace("ch", "Ç").replace("h", "").replace("Ç", "ch")
-            chars = [c for c in clean if c in vocab]
-            if not chars:
-                chars = [c for c in spanish_to_ctc_phonetic(tok, language) if c in vocab] or ["a"]
-            cw = "".join(chars)
-            all_ctc.append(cw)
-            tok_ids.extend(int(vocab[c]) for c in cw)
-            if delim_id is not None:
-                tok_ids.append(int(delim_id))
-
-    if delim_id is not None and tok_ids and tok_ids[-1] == int(delim_id):
-        tok_ids.pop()
-
-    spans_all = viterbi_ctc_forced_align(full_logp, tok_ids, blank_id=blank_id)
-    char_spans, cur = [], 0
-    for wi, cw in enumerate(all_ctc):
-        char_spans.extend(spans_all[cur:cur + len(cw)])
-        cur += len(cw) + (1 if (wi < len(all_ctc) - 1 and delim_id is not None) else 0)
-
-    aligned = _reconstruct_segments_from_global_spans(segments, all_orig, all_ctc, char_spans, ratio, seg_counts)
-    return aligned, f"global_wav2vec2_ctc_20ms:{model_id}"
+    aligned = _run_anchored_ctc_over_emissions(
+        full_logp, ratio, segments, vocab, blank_id=blank_id, language=language, delim_id=delim_id, use_native_es=True
+    )
+    return aligned, f"anchored_wav2vec2_ctc_20ms:{model_id}"
 
 
 # ==============================================================================
@@ -464,6 +703,97 @@ def align_whisper_forced(vocals_wav: str, segments: list, language: str = "es", 
         else:
             aligned_segs.append(seg)
     return aligned_segs, f"stable_whisper_{model_size}_forced_align"
+
+
+
+# ==============================================================================
+# TIER 2B: FASTER-WHISPER WORD TIMESTAMPS + SEQUENCE ALIGNMENT TO OFFICIAL LYRICS
+# ==============================================================================
+def align_faster_whisper_words(vocals_wav: str, segments: list, language: str = "es") -> tuple:
+    import difflib
+    from faster_whisper import WhisperModel
+    import torch
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    ctype = "float16" if dev == "cuda" else "int8"
+    model = None
+    used_sz = "medium"
+    for sz in ("large-v3-turbo", "medium", "small"):
+        try:
+            model = WhisperModel(sz, device=dev, compute_type=ctype)
+            used_sz = sz
+            break
+        except Exception:
+            continue
+    if model is None:
+        raise RuntimeError("No se pudo inicializar ningun modelo faster-whisper")
+
+    segs_gen, _ = model.transcribe(vocals_wav, language=language, word_timestamps=True, vad_filter=False)
+    fw_words = []
+    for s in segs_gen:
+        for w in (s.words or []):
+            t_clean = _clean_letters(w.word)
+            if t_clean:
+                fw_words.append({"norm": t_clean, "start": float(w.start), "end": float(w.end)})
+    if len(fw_words) < 5:
+        raise RuntimeError("faster-whisper no devolvio suficientes palabras")
+
+    # Flatten official reference words
+    ref_flat = []
+    seg_counts = []
+    for seg in segments:
+        toks = str(seg.get("text", "")).strip().split()
+        seg_counts.append(len(toks))
+        for tok in toks:
+            ref_flat.append({"text": tok, "norm": _clean_letters(tok), "start": None, "end": None})
+
+    sm = difflib.SequenceMatcher(None, [r["norm"] for r in ref_flat], [f["norm"] for f in fw_words], autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                ref_flat[i1 + k]["start"] = fw_words[j1 + k]["start"]
+                ref_flat[i1 + k]["end"] = fw_words[j1 + k]["end"]
+        elif tag == "replace" and (j2 - j1) > 0:
+            t_a, t_b = fw_words[j1]["start"], fw_words[j2 - 1]["end"]
+            n_r = max(1, i2 - i1)
+            for k in range(n_r):
+                ref_flat[i1 + k]["start"] = t_a + (t_b - t_a) * (k / float(n_r))
+                ref_flat[i1 + k]["end"] = t_a + (t_b - t_a) * ((k + 1) / float(n_r))
+
+    # Interpolate any unmatched reference gaps cleanly between matched anchors
+    matched_idx = [i for i, r in enumerate(ref_flat) if r["start"] is not None]
+    if len(matched_idx) < max(3, int(len(ref_flat) * 0.25)):
+        raise RuntimeError(f"faster-whisper solo emparejo {len(matched_idx)}/{len(ref_flat)} palabras")
+    for i, r in enumerate(ref_flat):
+        if r["start"] is None:
+            prev_m = [m for m in matched_idx if m < i]
+            next_m = [m for m in matched_idx if m > i]
+            if prev_m and next_m:
+                p0, p1 = prev_m[-1], next_m[0]
+                frac = (i - p0) / float(p1 - p0)
+                t_a, t_b = ref_flat[p0]["end"], ref_flat[p1]["start"]
+                r["start"] = t_a + (t_b - t_a) * frac
+                r["end"] = r["start"] + max(0.10, (t_b - t_a) / float(p1 - p0))
+            elif prev_m:
+                r["start"] = ref_flat[prev_m[-1]]["end"] + 0.05
+                r["end"] = r["start"] + 0.22
+            else:
+                r["end"] = max(0.10, ref_flat[next_m[0]]["start"] - 0.05)
+                r["start"] = max(0.0, r["end"] - 0.22)
+
+    aligned_segs, cur = [], 0
+    for seg, cnt in zip(segments, seg_counts):
+        if cnt <= 0:
+            continue
+        chunk = ref_flat[cur:cur + cnt]
+        cur += cnt
+        new_w = [{"text": w["text"], "start": round(float(w["start"]), 4), "end": round(max(float(w["start"]) + 0.06, float(w["end"])), 4)} for w in chunk]
+        seg_o = dict(seg)
+        seg_o["start"] = new_w[0]["start"]
+        seg_o["end"] = round(new_w[-1]["end"] + 0.30, 4)
+        seg_o["words"] = new_w
+        aligned_segs.append(seg_o)
+    return aligned_segs, f"faster_whisper_{used_sz}_aligned"
 
 
 # ==============================================================================
@@ -597,6 +927,8 @@ def refine_word_onsets_acoustic(vocals_wav: str, segments: list, max_snap_ms: fl
             hi = min(N - 1, c_idx + rad)
             if i > 0:
                 lo = max(lo, int(round((float(ws[i - 1]["start"]) + 0.05) / dt)))
+            if i + 1 < len(ws):
+                hi = min(hi, int(round((float(ws[i + 1]["start"]) - 0.05) / dt)))
             if hi > lo:
                 sl = onset[lo:hi + 1]
                 pk_rel = int(np.argmax(sl))
@@ -640,16 +972,16 @@ def ensure_precision_word_timestamps(
     with open(lyrics_path, "rb") as f:
         h.update(f.read())
     st_v = os.stat(vocals_wav)
-    h.update(f"v36_global_ctc:{os.path.basename(vocals_wav)}:{st_v.st_size}:{int(st_v.st_mtime)}".encode("utf-8"))
+    h.update(f"v382_anchored_ctc:{os.path.basename(vocals_wav)}:{st_v.st_size}:{int(st_v.st_mtime)}".encode("utf-8"))
     sig = h.hexdigest()[:10]
 
     out_dir = cache_dir or os.path.dirname(os.path.abspath(lyrics_path))
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(lyrics_path))[0]
-    cache_json = os.path.join(out_dir, f"{stem}.global_ctc_v36_{sig}.json")
+    cache_json = os.path.join(out_dir, f"{stem}.anchored_ctc_v382_{sig}.json")
 
     if os.path.exists(cache_json) and not force_realign:
-        return cache_json, {"status": "cached_global_ctc_v36", "cache_path": cache_json, **fake_chk}
+        return cache_json, {"status": "cached_anchored_ctc_v382", "cache_path": cache_json, **fake_chk}
 
     aligned, backend = None, "none"
     tier_errors = []
@@ -668,15 +1000,22 @@ def ensure_precision_word_timestamps(
         except Exception as e1b:
             tier_errors.append(f"Wav2Vec2: {type(e1b).__name__}: {e1b}")
             print(f"  [!] Tier 1B omitido ({e1b})")
-            # Tier 2: stable_whisper forced align
+            # Tier 2A: stable_whisper forced align
             try:
-                print("[WordAligner V3.6] Ejecutando Tier 2: stable_whisper forced align...")
+                print("[WordAligner V3.8] Ejecutando Tier 2A: stable_whisper forced align...")
                 aligned, backend = align_whisper_forced(vocals_wav, segs, language=language, model_size="medium")
-            except Exception as e2:
-                tier_errors.append(f"stable_whisper: {type(e2).__name__}: {e2}")
-                print(f"  [!] Tier 2 omitido ({e2})")
-                print("[WordAligner V3.6] AVISO: Usando Tier 3 (fallback acustico DP). Para precision REAL de 20ms por fonema instala: pip install torchaudio  (o pip install transformers)")
-                aligned, backend = align_acoustic_dp(vocals_wav, segs)
+            except Exception as e2a:
+                tier_errors.append(f"stable_whisper: {type(e2a).__name__}: {e2a}")
+                print(f"  [!] Tier 2A omitido ({e2a})")
+                # Tier 2B: faster_whisper word_timestamps
+                try:
+                    print("[WordAligner V3.8] Ejecutando Tier 2B: faster_whisper word_timestamps...")
+                    aligned, backend = align_faster_whisper_words(vocals_wav, segs, language=language)
+                except Exception as e2b:
+                    tier_errors.append(f"faster_whisper: {type(e2b).__name__}: {e2b}")
+                    print(f"  [!] Tier 2B omitido ({e2b})")
+                    print("[WordAligner V3.8] AVISO: Usando Tier 3 (fallback acustico DP). Para precision REAL de 20ms por fonema instala: pip install torchaudio  (o pip install transformers)")
+                    aligned, backend = align_acoustic_dp(vocals_wav, segs)
 
     mean_snap_ms = 0.0
     if "ctc_20ms" in backend or "whisper" in backend:
@@ -685,6 +1024,7 @@ def ensure_precision_word_timestamps(
         except Exception:
             pass
 
+    aligned, coh_fixes = repair_ctc_segments_cohesion(aligned)
     post_chk = detect_linear_fake_timestamps(aligned)
     payload = {
         "version": "3.6-global-phonetic-ctc",
@@ -700,7 +1040,7 @@ def ensure_precision_word_timestamps(
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
     return cache_json, {
-        "status": "realigned_global_ctc_v36",
+        "status": "realigned_anchored_ctc_v382",
         "backend": backend,
         "mean_onset_snap_ms": mean_snap_ms,
         "tier_errors": tier_errors,

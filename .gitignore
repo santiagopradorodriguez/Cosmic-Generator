@@ -36,3 +36,4 @@ venv/
 # Sistema Operativo
 .DS_Store
 Thumbs.db
+/STUDIO_PROJECTS/

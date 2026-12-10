@@ -12,7 +12,11 @@ import time
 import cv2
 import numpy as np
 from scipy.signal import fftconvolve
-from tqdm import tqdm
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable=None, *args, **kwargs):
+        return iterable
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
@@ -306,11 +310,13 @@ class PhysicsMultiverseV4:
         th = t * 0.55
         rot = np.array([[np.cos(th), 0, np.sin(th)], [0, 1, 0], [-np.sin(th), 0, np.cos(th)]], dtype=np.float32)
         pr = xyz @ rot.T
-        fov = self.sh * 0.78
-        denom = np.maximum(pr[:, 2] + 3.6, 0.4)
-        px = ((pr[:, 0] * fov) / denom + self.sw * 0.5).astype(np.int32)
-        py = ((pr[:, 1] * fov) / denom + self.sh * 0.5).astype(np.int32)
-        valid = (px >= 0) & (px < self.sw) & (py >= 0) & (py < self.sh)
+        # V3.7 FIX: Project into TRUE centered HD buffer (self.hd_w x self.hd_h) instead of top-left (sw x sh)!
+        min_hd = float(min(self.hd_w, self.hd_h))
+        fov = min_hd * 0.92
+        denom = np.maximum(pr[:, 2] + 3.4, 0.5)
+        px = ((pr[:, 0] * fov) / denom + self.hd_w * 0.5).astype(np.int32)
+        py = ((pr[:, 1] * fov) / denom + self.hd_h * 0.5).astype(np.int32)
+        valid = (px >= 0) & (px < self.hd_w) & (py >= 0) & (py < self.hd_h)
 
         self.chaos_trail *= 0.90
         np.add.at(self.chaos_trail, (py[valid], px[valid]), 1.8)
@@ -569,13 +575,11 @@ class PhysicsMultiverseV4:
             nx_w = (xx_w / max(self.sw, 1.0)) * 2.0 - 1.0
             ny_w = (yy_w / max(self.sh, 1.0)) * 2.0 - 1.0
             # Gentle continuous planar cross-wave driving along borders & fluid interior -> silky ocean caustics!
-            # Fine multi-angle silky oceanic cross-waves -> shimmering liquid caustics with ZERO center square or bullseyes!
-            drive = (
-                np.sin(nx_w * 7.8 + ny_w * 4.2 - t * (2.6 + harm * 1.4)) * 0.36
-                + np.cos(nx_w * 4.0 - ny_w * 8.4 + t * (2.2 + kick * 1.5)) * 0.34
-                + np.sin((nx_w * 5.4 - ny_w * 5.8) + np.cos(nx_w * 3.1 + t * 1.1) * 1.3 - t * 1.9) * 0.30
-                + np.cos((nx_w * 3.2 + ny_w * 7.2) + np.sin(ny_w * 2.8 - t * 0.9) * 1.2 + t * 1.5) * 0.24
-            ) * (0.16 + kick * 0.22 + harm * 0.14)
+            # V3.7 High-detail multi-octave caustic interference web (crisp glowing liquid light threads!)
+            w1 = np.sin(nx_w * 11.5 + ny_w * 6.2 + np.cos(ny_w * 4.5 - t * 1.2) * 1.6 - t * (2.4 + harm * 1.2))
+            w2 = np.cos(nx_w * 6.4 - ny_w * 12.2 + np.sin(nx_w * 4.8 + t * 1.0) * 1.5 + t * (2.0 + kick * 1.3))
+            w3 = np.sin((nx_w * 9.2 - ny_w * 9.6) + np.cos((nx_w + ny_w) * 3.8 + t * 1.4) * 1.4 - t * 1.8)
+            drive = (w1 * 0.38 + w2 * 0.36 + w3 * 0.28) * (0.18 + kick * 0.22 + harm * 0.16)
             self.wave_u = self.wave_u * 0.92 + drive.astype(np.float32)
             if np.max(np.abs(self.wave_u)) > 12.0:
                 self.wave_u *= 0.6

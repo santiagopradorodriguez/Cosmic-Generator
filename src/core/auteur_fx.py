@@ -40,37 +40,60 @@ def _scale_sat_bgr(bgr: tuple, sat_mul: float, val_mul: float = 1.0) -> tuple:
     return (int(out[0]), int(out[1]), int(out[2]))
 
 
+def _bgr_luma(bgr: tuple) -> float:
+    return 0.114 * float(bgr[0]) + 0.587 * float(bgr[1]) + 0.299 * float(bgr[2])
+
+
+def _cap_luma_bgr(bgr: tuple, max_luma: float) -> tuple:
+    luma = _bgr_luma(bgr)
+    if luma <= max_luma or luma <= 1e-4:
+        return (int(bgr[0]), int(bgr[1]), int(bgr[2]))
+    scale = float(max_luma) / luma
+    return (
+        int(np.clip(round(bgr[0] * scale), 0, 255)),
+        int(np.clip(round(bgr[1] * scale), 0, 255)),
+        int(np.clip(round(bgr[2] * scale), 0, 255)),
+    )
+
+
 def _derive_singularity_contrast_palette(base_pal: dict) -> dict:
     """
-    Act III (Bridge / Singularity) creates genuine dramatic contrast from the main song palette:
-      - If the main palette is cool/electric (high Blue/Cyan), Act III shifts to Ice-Silver + Molten Gold/Amber
-        over deep obsidian void!
-      - If the main palette is warm/amber (high Red), Act III shifts to Electric Cyan + Abyssal Indigo!
+    Act III (Bridge / Singularity) creates genuine dramatic contrast from the main song palette
+    while keeping the background obsidian-dark and saturated (zero pale/beige washout):
+      - If the main palette is cool/electric (high Blue/Cyan), Act III shifts to Deep Velvet Violet
+        + Molten Amber over deep obsidian void.
+      - If the main palette is warm/amber (high Red), Act III shifts to Electric Cyan + Abyssal Indigo.
     """
     pri = base_pal.get("primary", (255, 240, 0))
     is_cool = (pri[0] >= pri[2])  # BGR: Blue >= Red
     if is_cool:
         return {
-            "base_bg": (10, 6, 8),
-            "primary": (235, 232, 245),   # Crisp lunar silver-ice
-            "secondary": (72, 42, 92),    # Deep plum shadow
-            "accent": (42, 188, 255),     # Molten amber-gold highlight (BGR)
+            "base_bg": (6, 4, 10),
+            "primary": (135, 62, 160),    # Deep velvet plum-violet (high contrast under white lyrics)
+            "secondary": (32, 14, 48),    # Abyssal plum shadow
+            "accent": (35, 138, 232),     # Rich molten amber-gold highlight (BGR)
         }
     else:
         return {
-            "base_bg": (16, 6, 4),
-            "primary": (255, 230, 30),    # Electric cyan contrast
-            "secondary": (130, 40, 72),   # Deep astral indigo
-            "accent": (210, 75, 255),     # Electric orchid highlight
+            "base_bg": (14, 5, 4),
+            "primary": (215, 175, 25),    # Electric cyan contrast
+            "secondary": (100, 30, 60),   # Deep astral indigo
+            "accent": (185, 58, 228),     # Electric orchid highlight
         }
 
 
-def compute_4act_palette(base_sec_pal: dict, act_name: str, act_blend: float = 1.0, energy: float = 0.5) -> dict:
+def compute_4act_palette(
+    base_sec_pal: dict,
+    act_name: str,
+    act_blend: float = 1.0,
+    energy: float = 0.5,
+    has_vocals: bool = False,
+) -> dict:
     """
     Modulates the locked section palette according to the song's 4-Act Dramatic Arc:
       - act_1_genesis:     Contained atmospheric mystery (deeper darks, restrained saturation)
       - act_2_eruption:    Full electric vibrancy (song's signature core identity)
-      - act_3_singularity: Extreme dramatic contrast shift in bridge/breakdown
+      - act_3_singularity: Extreme dramatic contrast shift in bridge/breakdown (legibility-locked)
       - act_4_apotheosis:  Climax spectral brilliance (+ warm incandescent energy lift)
     """
     pal = dict(base_sec_pal)
@@ -85,11 +108,15 @@ def compute_4act_palette(base_sec_pal: dict, act_name: str, act_blend: float = 1
         pal["atmosphere"] = float(pal.get("atmosphere", 0.14))
     elif act_name == "act_3_singularity":
         alt = _derive_singularity_contrast_palette(pal)
-        pal["base_bg"] = _lerp_bgr(pal["base_bg"], alt["base_bg"], b * 0.85)
-        pal["primary"] = _lerp_bgr(pal["primary"], alt["primary"], b * 0.82)
-        pal["secondary"] = _lerp_bgr(pal["secondary"], alt["secondary"], b * 0.82)
-        pal["accent"] = _lerp_bgr(pal["accent"], alt["accent"], b * 0.88)
-        pal["accent_mix"] = max(0.55, float(pal.get("accent_mix", 0.6)))
+        pal["base_bg"] = _cap_luma_bgr(_lerp_bgr(pal["base_bg"], alt["base_bg"], b * 0.90), 18.0)
+        pri_cap = 115.0 if has_vocals else 140.0
+        sec_cap = 65.0 if has_vocals else 80.0
+        acc_cap = 155.0 if has_vocals else 180.0
+        pal["primary"] = _cap_luma_bgr(_lerp_bgr(pal["primary"], alt["primary"], b * 0.85), pri_cap)
+        pal["secondary"] = _cap_luma_bgr(_lerp_bgr(pal["secondary"], alt["secondary"], b * 0.85), sec_cap)
+        pal["accent"] = _cap_luma_bgr(_lerp_bgr(pal["accent"], alt["accent"], b * 0.88), acc_cap)
+        pal["accent_mix"] = min(0.68, max(0.48, float(pal.get("accent_mix", 0.58))))
+        pal["atmosphere"] = min(0.15, float(pal.get("atmosphere", 0.12)))
     elif act_name == "act_4_apotheosis":
         pal["primary"] = _lerp_bgr(pal["primary"], _scale_sat_bgr(pal["primary"], 1.14, 1.08), b)
         pal["accent"] = _lerp_bgr(pal["accent"], _scale_sat_bgr(pal["accent"], 1.16, 1.08), b)
@@ -257,9 +284,24 @@ def apply_analog_cel_70s(
     ink_a = edge_full * float(np.clip(ink_weight, 0.0, 0.90))
     cel_inked = cel_bgr * (1.0 - ink_a) + ink_col * ink_a
 
-    # Subtle warm 16mm paper wash tint
-    out = frame_bgr.astype(np.float32) * (1.0 - st) + cel_inked * st
-    return np.clip(out, 0, 255).astype(np.uint8)
+    # Soft warm 16mm film halation on high-brightness edges/highlights (orange-red emulsion scatter)
+    luma_hi = cv2.cvtColor(np.clip(cel_inked, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+    hi_mask = np.clip((luma_hi - 0.58) / 0.42, 0.0, 1.0)
+    hi_edge = hi_mask * (0.65 + 0.35 * np.clip(edge_full[:, :, 0] * 1.4, 0.0, 1.0))
+    hi_small = cv2.resize(hi_edge, (max(8, w // 4), max(8, h // 4)), interpolation=cv2.INTER_AREA)
+    hi_blur = cv2.GaussianBlur(hi_small, (0, 0), sigmaX=max(1.4, min(w, h) * 0.008))
+    halation_glow = cv2.resize(hi_blur, (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
+    halation_bgr = np.array([0.18, 0.42, 1.00], dtype=np.float32).reshape(1, 1, 3)
+    cel_inked = cel_inked + halation_glow * halation_bgr * (28.0 * st)
+
+    # Blend original with 70s cel + subtle 16mm projector gate weave (+-1.2 px, BORDER_REFLECT_101)
+    out = np.clip(frame_bgr.astype(np.float32) * (1.0 - st) + cel_inked * st, 0, 255).astype(np.uint8)
+    dx = (0.75 * math.sin(float(t) * 7.3 + 0.4) + 0.45 * math.sin(float(t) * 17.9 + 1.7)) * st
+    dy = (0.75 * math.cos(float(t) * 6.1 + 1.1) + 0.45 * math.sin(float(t) * 14.7 + 2.5)) * st
+    if abs(dx) > 1e-4 or abs(dy) > 1e-4:
+        m_weave = np.float32([[1.0, 0.0, dx], [0.0, 1.0, dy]])
+        out = cv2.warpAffine(out, m_weave, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    return out
 
 
 # ==============================================================================

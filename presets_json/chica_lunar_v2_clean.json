@@ -808,15 +808,15 @@
     {
       "start": 56.45,
       "end": 57.9,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
-          "text": "¿y",
+          "text": "¿Y",
           "start": 56.45,
           "end": 56.75
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 56.75,
           "end": 57.050000000000004
         },
@@ -1055,15 +1055,15 @@
     {
       "start": 65.76,
       "end": 67.9,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
-          "text": "¿y",
+          "text": "¿Y",
           "start": 65.76,
           "end": 66.06
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 66.06,
           "end": 66.36
         },
@@ -1870,15 +1870,15 @@
     {
       "start": 128.26,
       "end": 129.6,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
-          "text": "¿y",
+          "text": "¿Y",
           "start": 128.26,
           "end": 128.56
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 128.56,
           "end": 128.85999999999999
         },
@@ -2117,15 +2117,15 @@
     {
       "start": 137.78,
       "end": 138.9,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
-          "text": "¿y",
+          "text": "¿Y",
           "start": 137.78,
           "end": 138.08
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 138.08,
           "end": 138.38
         },
@@ -2931,8 +2931,8 @@
     },
     {
       "start": 183.06,
-      "end": 186.96,
-      "text": "Solo espero encontrar, solo espero encontrar",
+      "end": 185.01,
+      "text": "Solo espero encontrar",
       "words": [
         {
           "text": "Solo",
@@ -2974,7 +2974,7 @@
           ]
         },
         {
-          "text": "encontrar,",
+          "text": "encontrar",
           "start": 184.086,
           "end": 185.01,
           "syllables": [
@@ -2994,7 +2994,14 @@
               "end": 185.01
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "start": 185.01,
+      "end": 186.96,
+      "text": "solo espero encontrar",
+      "words": [
         {
           "text": "solo",
           "start": 185.01,
@@ -3159,8 +3166,8 @@
     },
     {
       "start": 191.14,
-      "end": 195.8,
-      "text": "Solo espero encontrar, solo espero encontrar",
+      "end": 193.47,
+      "text": "Solo espero encontrar",
       "words": [
         {
           "text": "Solo",
@@ -3202,7 +3209,7 @@
           ]
         },
         {
-          "text": "encontrar,",
+          "text": "encontrar",
           "start": 192.366,
           "end": 193.47,
           "syllables": [
@@ -3222,7 +3229,14 @@
               "end": 193.47
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "start": 193.47,
+      "end": 195.8,
+      "text": "solo espero encontrar",
+      "words": [
         {
           "text": "solo",
           "start": 193.47,

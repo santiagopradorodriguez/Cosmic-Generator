@@ -269,7 +269,7 @@ class KineticLyricsV3:
             # La Formula signature: crisp pure white sans + ONE vivid luminous palette color on the Serif Hero!
             if is_hero:
                 # Bright vivid primary-cyan or electric-accent (boosted cleanly for dark cosmos legibility!)
-                hc = tuple(int(np.clip(pri_rgb[k] * 0.85 + 48, 0, 255)) for k in range(3))
+                hc = tuple(int(np.clip(pri_rgb[k] * 0.78 + 76, 0, 255)) for k in range(3))
                 core_fill = (*hc, 255)
             else:
                 core_fill = (250, 251, 255, 255)
@@ -502,17 +502,35 @@ class KineticLyricsV3:
         canvas_f32[y0:y1, x0:x1] = fg + roi * (1.0 - a)
 
     def _active_phrases(self, t: float) -> list:
-        """STRICT ZERO-OVERLAP gating."""
-        cands = [p for p in self._enriched if p["start"] - 0.10 <= t <= p["hard_end"]]
+        """V3.7 Zero-Amputation Gating:
+        Keeps current active phrase plus (if in final <=0.36s handoff) the previous phrase
+        marked with `_exiting_handoff=True` so its final word finishes cleanly while lifting out of the way!"""
+        cands = [p for p in self._enriched if p["start"] - 0.08 <= t <= p["hard_end"]]
         if len(cands) <= 1:
+            for c in cands:
+                c["_exiting_handoff"] = False
             return cands
         non_echo = [p for p in cands if not p["is_echo"]]
         echoes = [p for p in cands if p["is_echo"]]
         out = []
-        if non_echo:
-            out.append(non_echo[-1])
+        if len(non_echo) >= 2:
+            prev_p = dict(non_echo[-2])
+            cur_p = dict(non_echo[-1])
+            cur_p["_exiting_handoff"] = False
+            # Only keep outgoing phrase during a brief <=0.24s opposite-side handoff; otherwise cut cleanly!
+            if (t - float(cur_p["start"])) <= 0.24:
+                prev_p["_exiting_handoff"] = True
+                out.extend([prev_p, cur_p])
+            else:
+                out.append(cur_p)
+        elif non_echo:
+            cur_p = dict(non_echo[-1])
+            cur_p["_exiting_handoff"] = False
+            out.append(cur_p)
         if echoes:
-            out.append(echoes[-1])
+            ec = dict(echoes[-1])
+            ec["_exiting_handoff"] = False
+            out.append(ec)
         return out
 
 
@@ -593,10 +611,21 @@ class KineticLyricsV3:
             motion = ph["motion"]
             exit_fx = ph["exit_fx"]
 
-            # Live Computer-Vision Negative-Space Lock (computed ONCE at phrase entry -> rock-solid stability!)
+            # Live Computer-Vision Negative-Space Lock + STRICT ZERO-COLLISION AGAINST PREVIOUS PHRASE!
             z_info = self._phrase_zone_lock.get(p_idx)
             if z_info is None:
-                z_info = analyze_frame_negative_space(frame_bgr, is_portrait=is_portrait, prefer_side=ph.get("prefer_side"))
+                pref_s = ph.get("prefer_side")
+                prev_z = self._phrase_zone_lock.get(p_idx - 1)
+                if prev_z is not None and not is_portrait:
+                    # Force opposite horizontal side when previous phrase was on left/right so handoffs NEVER collide!
+                    if "left" in prev_z["zone"]:
+                        pref_s = "right"
+                    elif "right" in prev_z["zone"]:
+                        pref_s = "left"
+                z_info = analyze_frame_negative_space(frame_bgr, is_portrait=is_portrait, prefer_side=pref_s)
+                if prev_z is not None and not is_portrait and z_info["zone"] == prev_z["zone"]:
+                    z_info = dict(z_info)
+                    z_info["zone"] = "right_editorial" if "left" in prev_z["zone"] else "left_editorial"
                 self._phrase_zone_lock[p_idx] = z_info
 
             # Resolve phrase archetype from Lyric Brain (or auto-switch to frosted_editorial_plate if frame is too bright!)
@@ -633,7 +662,8 @@ class KineticLyricsV3:
             # Subtle camera-coupled drift (living inside the shot, zero jitter!)
             drift_x = float(cam_pan[0]) * 0.16 + math.sin(t * 0.45 + p_idx) * (w * 0.003)
             drift_y = float(cam_pan[1]) * 0.16 + math.cos(t * 0.38 + p_idx) * (h * 0.003)
-            exit_lift = -(1.0 - e_out) * 12.0
+            is_handoff = bool(ph.get("_exiting_handoff", False))
+            exit_lift = -(1.0 - e_out) * (46.0 if is_handoff else 14.0) - (28.0 if is_handoff else 0.0)
 
             if is_echo:
                 ax_mode = "right" if ("left" in zone) else "left"
@@ -728,13 +758,14 @@ class KineticLyricsV3:
                 if sy1 > sy0 + 4 and sx1 > sx0 + 4:
                     yy_s = np.linspace(-1.0, 1.0, sy1 - sy0, dtype=np.float32)[:, None]
                     xx_s = np.linspace(-1.0, 1.0, sx1 - sx0, dtype=np.float32)[None, :]
-                    env_s = np.exp(-(yy_s * yy_s * 2.0 + xx_s * xx_s * 1.4))[..., None]
+                    # Exact 0.000 raised-cosine feather at boundaries -> NEVER shows rectangular edges on white flashes!
+                    env_s = (np.cos(yy_s * (math.pi * 0.5)) ** 2 * np.cos(xx_s * (math.pi * 0.5)) ** 2)[..., None]
                     roi_s = canvas[sy0:sy1, sx0:sx1]
-                    scrim_str = float(np.clip(0.24 + (float(np.mean(roi_s)) / 255.0) * 0.44, 0.22, 0.62)) * block_vis_alpha
+                    scrim_str = float(np.clip(0.32 + (float(np.mean(roi_s)) / 255.0) * 0.54, 0.30, 0.76)) * block_vis_alpha
                     canvas[sy0:sy1, sx0:sx1] = roi_s * (1.0 - env_s * scrim_str)
 
             # Minimalist La Formula rhythmic corner mark (+) ONLY on recurring chorus/hook blocks!
-            if ph.get("hook_id") and not is_echo and active_arch in ("editorial_formula", "sobremesa_gradient") and block_vis_alpha > 0.15:
+            if ph.get("hook_id") and not is_echo and not is_handoff and active_arch in ("editorial_formula", "sobremesa_gradient") and block_vis_alpha > 0.72:
                 mx_c = int(block_x0 - 22) if ax_mode == "left" else int(block_x1 + 18)
                 my_c = int(y_start + 12)
                 if 10 <= mx_c < w - 10 and 10 <= my_c < h - 10:

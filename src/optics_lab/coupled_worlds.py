@@ -54,8 +54,12 @@ class OilSlickLBMGrayScottWorld:
             ry = np.random.randint(10, self.ny - 10)
             rx = np.random.randint(10, self.nx - 10)
             sz = np.random.randint(5, 13)
-            self.V[ry - sz:ry + sz, rx - sz:rx + sz] = np.random.uniform(0.55, 0.90)
-            self.U[ry - sz:ry + sz, rx - sz:rx + sz] = 0.20
+            # Smooth circular Gaussian seed (ZERO square box artifacts!)
+            _yy, _xx = np.ogrid[-sz:sz, -sz:sz]
+            _g = np.exp(-(_xx * _xx + _yy * _yy) / max(1.0, (sz * 0.55) ** 2)).astype(np.float32)
+            _amp = float(np.random.uniform(0.55, 0.90))
+            self.V[ry - sz:ry + sz, rx - sz:rx + sz] = np.clip(np.maximum(self.V[ry - sz:ry + sz, rx - sz:rx + sz], _g * _amp), 0.0, 1.0)
+            self.U[ry - sz:ry + sz, rx - sz:rx + sz] = np.clip(self.U[ry - sz:ry + sz, rx - sz:rx + sz] * (1.0 - _g * 0.78), 0.15, 1.0)
 
     @staticmethod
     def _laplacian_periodic(arr: np.ndarray) -> np.ndarray:
@@ -77,13 +81,15 @@ class OilSlickLBMGrayScottWorld:
             r = 7
             y0, y1 = max(1, cy - r), min(self.ny - 1, cy + r)
             x0, x1 = max(1, cx - r), min(self.nx - 1, cx + r)
+            _jy, _jx = np.ogrid[y0 - cy:y1 - cy, x0 - cx:x1 - cx]
+            _jg = np.exp(-(_jx * _jx + _jy * _jy) / max(1.0, (r * 0.55) ** 2)).astype(np.float32)
             force = (0.020 + bass * 0.055 + drums * 0.060 + drums_hit * 0.11) * sgn
             ang = t * 1.7 * sgn + idx_j * 1.2
-            self.F[1, y0:y1, x0:x1] += force * np.cos(ang)
-            self.F[3, y0:y1, x0:x1] -= force * np.cos(ang)
-            self.F[2, y0:y1, x0:x1] += force * np.sin(ang)
-            self.F[4, y0:y1, x0:x1] -= force * np.sin(ang)
-            self.oil_dye[y0:y1, x0:x1] = np.clip(self.oil_dye[y0:y1, x0:x1] + 0.14 + drums * 0.18 + drums_hit * 0.28, 0.0, 1.0)
+            self.F[1, y0:y1, x0:x1] += force * np.cos(ang) * _jg
+            self.F[3, y0:y1, x0:x1] -= force * np.cos(ang) * _jg
+            self.F[2, y0:y1, x0:x1] += force * np.sin(ang) * _jg
+            self.F[4, y0:y1, x0:x1] -= force * np.sin(ang) * _jg
+            self.oil_dye[y0:y1, x0:x1] = np.clip(self.oil_dye[y0:y1, x0:x1] + (0.14 + drums * 0.18 + drums_hit * 0.28) * _jg, 0.0, 1.0)
 
         tau = float(np.clip(0.90 - tension * 0.22, 0.64, 0.95))
         omega = 1.0 / tau
@@ -178,12 +184,12 @@ class CausticsWaveCliffordWorld:
         self.optics = OpticalRenderer(width, height)
         np.random.seed(seed)
 
-        self.sw, self.sh = 320, 180
+        self.sw, self.sh = 480, 270
         self.wave_u = np.zeros((self.sh, self.sw), dtype=np.float32)
         self.wave_prev = np.zeros_like(self.wave_u)
         self.cliff_grid = np.zeros((self.sh, self.sw), dtype=np.float32)
 
-        self.n_pts = 12000
+        self.n_pts = 24000
         self.px = np.random.uniform(-2.0, 2.0, self.n_pts).astype(np.float32)
         self.py = np.random.uniform(-2.0, 2.0, self.n_pts).astype(np.float32)
 
@@ -202,7 +208,9 @@ class CausticsWaveCliffordWorld:
             for sgn in (-1.0, 1.0):
                 px = int(np.clip(self.sw * 0.5 + sgn * np.cos(angle) * rad_x, 4, self.sw - 5))
                 py = int(np.clip(self.sh * 0.5 + sgn * np.sin(angle) * rad_y, 4, self.sh - 5))
-                self.wave_u[py - 4:py + 5, px - 4:px + 5] += (0.38 + drums * 0.95 + drums_hit * 1.65) * sgn
+                _wy, _wx = np.ogrid[-4:5, -4:5]
+                _wg = np.exp(-(_wx * _wx + _wy * _wy) / 5.5).astype(np.float32)
+                self.wave_u[py - 4:py + 5, px - 4:px + 5] += _wg * (0.42 + drums * 0.95 + drums_hit * 1.65) * sgn
 
         if obstacle_mask is not None:
             om = cv2.resize(obstacle_mask, (self.sw, self.sh), interpolation=cv2.INTER_AREA)
@@ -244,7 +252,7 @@ class CausticsWaveCliffordWorld:
         cliff_norm = cliff_log / (float(np.percentile(cliff_log, 99.5)) + 1e-6)
         cliff_norm = np.clip(cliff_norm, 0.0, 1.0)
 
-        cliff_smooth = cv2.GaussianBlur(cliff_norm, (3, 3), 0)
+        cliff_smooth = cv2.GaussianBlur(cliff_norm, (5, 5), 1.1)
         cliff_bgr = self.optics.thin_film_interference(
             cliff_smooth, energy_mask=np.power(cliff_smooth, 0.60), palette_key=self.palette,
             phase_shift_nm=t * 55.0, spec_strength=0.75,

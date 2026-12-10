@@ -284,7 +284,7 @@ class TransitionEngine:
 
         if mode == "metamorphic_morph":
             from core.auteur_fx import blend_metamorphic_match_cut
-            return blend_metamorphic_match_cut(frame_old, frame_new, progress, accent_bgr=accent_bgr)
+            return blend_metamorphic_match_cut(frame_a, frame_b, progress, accent_bgr=accent_bgr)
 
         if mode == "particle_dissolve":
             # Delicate celestial stardust dissolve (smooth radial base + pin-sharp star glitter, zero blotches)

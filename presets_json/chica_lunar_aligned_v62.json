@@ -866,7 +866,7 @@
     {
       "start": 56.448,
       "end": 57.76,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
           "text": "¿Y",
@@ -881,12 +881,12 @@
           ]
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 56.554,
           "end": 56.66,
           "syllables": [
             {
-              "text": "a",
+              "text": "ya",
               "start": 56.554,
               "end": 56.66
             }
@@ -1151,7 +1151,7 @@
     {
       "start": 65.76,
       "end": 67.82,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
           "text": "¿Y",
@@ -1166,12 +1166,12 @@
           ]
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 65.89,
           "end": 66.02,
           "syllables": [
             {
-              "text": "a",
+              "text": "ya",
               "start": 65.89,
               "end": 66.02
             }
@@ -2004,7 +2004,7 @@
     {
       "start": 137.78,
       "end": 138.62,
-      "text": "¿Y a dónde estás?",
+      "text": "¿Y ya dónde estás?",
       "words": [
         {
           "text": "¿Y",
@@ -2019,12 +2019,12 @@
           ]
         },
         {
-          "text": "a",
+          "text": "ya",
           "start": 137.855,
           "end": 137.935,
           "syllables": [
             {
-              "text": "a",
+              "text": "ya",
               "start": 137.855,
               "end": 137.935
             }

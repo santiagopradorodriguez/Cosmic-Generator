@@ -94,17 +94,17 @@ def shade_ks_plasma_filaments(
     f = cv2.GaussianBlur(np.clip(f, 0.0, 1.0), (0, 0), max(1.3, min(out_w, out_h) * 0.0024))
 
     # Extract thin ridge filaments at zero-crossings of the chaotic wavefield (f ~ 0.5) AND steep fronts!
-    zero_veins = np.exp(-(((f - 0.50) / (0.068 + tension * 0.022)) ** 2))
-    crest_veins = np.power(np.clip((f - 0.62) / 0.38, 0.0, 1.0), 2.4)
+    zero_veins = np.exp(-(((f - 0.50) / (0.042 + tension * 0.014)) ** 2))
+    crest_veins = np.power(np.clip((f - 0.72) / 0.28, 0.0, 1.0), 3.0)
 
     gx = cv2.Sobel(f, cv2.CV_32F, 1, 0, ksize=3)
     gy = cv2.Sobel(f, cv2.CV_32F, 0, 1, ksize=3)
     grad = np.sqrt(gx * gx + gy * gy)
     p98 = float(np.percentile(grad, 98.5)) + 1e-5
-    sharp_front = np.power(np.clip(grad / p98, 0.0, 1.0), 1.75)
+    sharp_front = np.power(np.clip(grad / p98, 0.0, 1.0), 2.35)
 
-    # Dark ink underlayer keeps 65-70% of canvas cleanly dark for cinematic breathing & legibility
-    ink = np.power(f, 2.2) * 0.16
+    # Deep abyssal negative space (75% obsidian dark + crisp glowing neon plasma veins)
+    ink = np.power(f, 2.8) * 0.10
     img = (
         c_bg * 0.72
         + c_sec * ink[..., None]
@@ -168,29 +168,32 @@ def shade_wave_caustic_ripples(
     sec_pal: dict,
     drums_hit: float = 0.0,
 ) -> np.ndarray:
-    """V3.6.1 Vivid Electric Neon Ocean Caustics (silky dual-tone cyan/magenta light filaments, zero dark circles!)."""
+    """V3.7 Razor-Sharp Bioluminescent Water-Caustic Filaments over Deep Obsidian Ocean (ZERO blurry stripes!)."""
     c_bg, c_sec, c_pri, c_acc, c_hot, acc_mix = _pal_vecs(sec_pal)
     f = cv2.resize(field_01.astype(np.float32), (out_w, out_h), interpolation=cv2.INTER_CUBIC)
-    f = cv2.GaussianBlur(np.clip(f, 0.0, 1.0), (0, 0), max(2.4, min(out_w, out_h) * 0.0040))
-    gx = cv2.Sobel(f, cv2.CV_32F, 1, 0, ksize=5)
-    gy = cv2.Sobel(f, cv2.CV_32F, 0, 1, ksize=5)
+    f = cv2.GaussianBlur(np.clip(f, 0.0, 1.0), (0, 0), max(1.1, min(out_w, out_h) * 0.0016))
+
+    # Extract fine razor caustic ridges where wave curvature focuses light (zero-crossing + steep ridge!)
+    ridge = np.exp(-(((f - 0.50) / 0.055) ** 2))
+    gx = cv2.Sobel(f, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(f, cv2.CV_32F, 0, 1, ksize=3)
     slope = np.sqrt(gx * gx + gy * gy)
     p99 = float(np.percentile(slope, 99.0)) + 1e-5
-    caustic = np.power(np.clip(slope / p99, 0.0, 1.0), 1.35)
-    crest = np.power(np.clip(np.abs(f - 0.5) * 2.0, 0.0, 1.0), 1.45)
+    caustic = np.power(np.clip(slope / p99, 0.0, 1.0), 2.15)
+    spark = np.power(ridge * caustic, 0.65)
 
-    split = np.clip(f, 0.0, 1.0)[..., None]
+    split = np.clip((f - 0.30) * 2.0, 0.0, 1.0)[..., None]
     neon_col = c_pri * (1.0 - split * acc_mix) + c_acc * (split * acc_mix)
     img = (
-        c_bg * 0.72
-        + c_sec * (crest[..., None] * 0.45)
-        + neon_col * (caustic[..., None] * (1.18 + drums_hit * 0.45))
-        + c_hot * (np.power(caustic, 2.2)[..., None] * 0.55)
+        c_bg * 0.80
+        + c_sec * (np.power(f, 2.4)[..., None] * 0.18)
+        + neon_col * ((caustic * 0.82 + ridge * 0.52)[..., None] * (1.05 + drums_hit * 0.42))
+        + c_hot * (spark[..., None] * (0.65 + drums_hit * 0.30))
     )
-    small = cv2.resize(np.maximum(img - 0.30, 0.0), (max(8, out_w // 4), max(8, out_h // 4)), interpolation=cv2.INTER_AREA)
-    aura = cv2.resize(cv2.GaussianBlur(small, (0, 0), 4.2), (out_w, out_h), interpolation=cv2.INTER_LINEAR)
-    img = img + aura * 0.58
-    img = img / (1.0 + np.maximum(img - 0.86, 0.0) * 0.55)
+    small = cv2.resize(np.maximum(img - 0.32, 0.0), (max(8, out_w // 4), max(8, out_h // 4)), interpolation=cv2.INTER_AREA)
+    aura = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.2), (out_w, out_h), interpolation=cv2.INTER_LINEAR)
+    img = img + aura * 0.52
+    img = img / (1.0 + np.maximum(img - 0.86, 0.0) * 0.58)
     return np.clip(img * 255.0, 0, 255).astype(np.uint8)
 
 

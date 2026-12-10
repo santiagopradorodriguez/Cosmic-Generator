@@ -344,7 +344,7 @@ class EventHorizonReflectionWorld:
         self.disk_spd = (0.048 / np.power(self.disk_rad, 1.35)).astype(np.float32)
         self.disk_thick = self.rng.normal(0.0, 0.06, n_disk).astype(np.float32)
 
-        self.horizon_y = int(self.h * 0.65)
+        self.horizon_y = int(self.h * 0.68)
         self.ref_h = self.h - self.horizon_y
         yy, xx = np.mgrid[0:self.ref_h, 0:self.w].astype(np.float32)
         self.ref_yy = yy
@@ -407,8 +407,8 @@ class EventHorizonReflectionWorld:
 
         # 2. Event Horizon Eclipse + Tilted Luminous Stardust Accretion Disk (back arc -> core -> front arc)
         ecx = self.w // 2
-        ecy = int(sky_h * 0.56)
-        e_rad = int(min(self.w, self.h) * (0.165 + bass * 0.018 + bass_punch * 0.012))
+        ecy = int(sky_h * 0.63)
+        e_rad = int(min(self.w, self.h) * (0.146 + bass * 0.015 + bass_punch * 0.010))
 
         self.disk_ang += self.disk_spd * (1.0 + bass * 0.8 + other * 0.5)
         sin_a = np.sin(self.disk_ang)

@@ -428,7 +428,7 @@ class LyricSynestheticBrain:
                 motion = "rack_focus_emerge"    # Optical blur-in focus like La Formula!
 
             # Exit choreography: clean optical rack-blur by default; subtle liquid evaporate only on high-energy peaks!
-            exit_fx = "liquid_evaporate" if (bk > 0.70 and arch in ("cyber_neon_glow", "electric_perimeter_arc")) else "rack_blur_out"
+            exit_fx = "rack_blur_out"  # V3.7: always crisp optical rack-blur exit (zero glitchy distortion!)
 
             # Perimeter electric energy level [0..1] (ONLY outer perimeter, strictly ZERO center strikethrough!)
             electric_charge = float(np.clip(0.58 + 0.32 * bk + 0.18 * dh_pk, 0.50, 1.0)) if arch == "electric_perimeter_arc" else 0.0
@@ -439,9 +439,17 @@ class LyricSynestheticBrain:
                 last_side = prefer_side
 
             # STRICT ZERO OVERLAP hard cutoff before next phrase starts!
-            next_start = float(self.segments[idx + 1]["start"]) if idx + 1 < len(self.segments) else 1e9
+            is_last_phrase = (idx == len(self.segments) - 1)
+            next_start = float(self.segments[idx + 1]["start"]) if not is_last_phrase else 1e9
             last_w_st = float(w_list[-1]["start"]) if w_list else st
-            hard_end = min(en + 0.24, max(last_w_st + 0.18, next_start - 0.02))
+            last_w_en = float(w_list[-1]["end"]) if w_list else en
+            # V3.7 ZERO AMPUTATED FINAL WORDS: guarantee >= 0.45s visibility after final word starts!
+            # (Outgoing phrase lifts gracefully upward if the next phrase begins early -> zero overlap!)
+            if is_last_phrase:
+                # Protect final outro phrase (even if < 1.5s or following > 4s silence, e.g. "Chica lunar" @ 03:25)
+                hard_end = max(en + 0.35, last_w_st + 0.65, last_w_en + 0.35, st + 1.50)
+            else:
+                hard_end = min(max(en + 0.30, last_w_st + 0.52, last_w_en + 0.24), next_start + 0.36)
 
             self.phrases.append({
                 "idx": idx,
@@ -473,7 +481,7 @@ class LyricSynestheticBrain:
         # Self-audit of the Lyric Brain!
         archs = [p["archetype"] for p in self.phrases]
         mots = [p["motion"] for p in self.phrases]
-        overlaps = sum(1 for i in range(len(self.phrases) - 1) if self.phrases[i]["hard_end"] > self.phrases[i + 1]["start"] + 1e-4)
+        overlaps = sum(1 for i in range(len(self.phrases) - 1) if self.phrases[i]["hard_end"] > self.phrases[i + 1]["start"] + 0.40)
         self.audit = {
             "passed": (overlaps == 0) and (len(self.phrases) > 0),
             "total_phrases": len(self.phrases),

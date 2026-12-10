@@ -23,6 +23,7 @@ import re
 import urllib.request
 import numpy as np
 from core.neural_manifold import compute_optional_clap_bar_affinities, load_taste_profile_weights
+from core.multistem_compositor import pick_hybrid_overlay_engine
 
 
 # ==============================================================================
@@ -684,6 +685,7 @@ def solve_viterbi_choreography(
     allowed_engines: list,
     semantic_biases: dict,
     lyrics_segments: list = None,
+    seed: int = None,
 ) -> list:
     """
     Divides each discovered musical section into exact 2-bar or 4-bar musical phrases (strictly Beat-Locked!)
@@ -753,6 +755,9 @@ def solve_viterbi_choreography(
     eng_vecs = np.array([ENGINE_SYNESTHESIA_20[e]["vec"] for e in engines], dtype=np.float32)  # (E, 6)
     weights_6d = np.array([1.45, 1.15, 0.85, 0.70, 1.10, 1.05], dtype=np.float32)
 
+    rng_v = np.random.RandomState(int(seed) % (2**31 - 1)) if seed is not None else np.random.RandomState()
+    rng_tr = np.random.RandomState((int(seed) + 7919) % (2**31 - 1)) if seed is not None else np.random.RandomState()
+    explore_noise = rng_v.gumbel(loc=0.0, scale=0.14, size=(T, E)).astype(np.float32)
     Em = np.zeros((T, E), dtype=np.float32)
     for t_i, blk in enumerate(blocks):
         v = blk["vec6"]
@@ -769,9 +774,16 @@ def solve_viterbi_choreography(
                 eng_arousal = float(ENGINE_SYNESTHESIA_20[eng]["vec"][0])
                 if eng_arousal < 0.48:
                     score_e -= 0.55
-                elif eng in ("LIGHT_GATE_TUNNEL", "SPACETIME_FABRIC", "QUANTUM_ORBITALS", "KS", "MOIRE_TUNNEL", "CLIFFORD", "OPTICS_OIL_SLICK", "OPTICS_CAUSTICS", "SYNAPTIC_ORIGAMI", "PRISMATIC_CRYSTAL_CAUSTICS"):
+                elif eng in ("LIGHT_GATE_TUNNEL", "SPACETIME_FABRIC", "QUANTUM_ORBITALS", "KS", "MOIRE_TUNNEL", "CLIFFORD", "OPTICS_OIL_SLICK", "SYNAPTIC_ORIGAMI", "PRISMATIC_CRYSTAL_CAUSTICS"):
                     score_e += 0.14
-            Em[t_i, ei] = score_e
+            # Subtle signature boost for beloved LIGHT_GATE_TUNNEL on drops/choruses & KS (Kuramoto-Sivashinsky) on high tension!
+            if eng == "LIGHT_GATE_TUNNEL" and (blk["section_role"] == "chorus" or blk["structural_hit"]):
+                score_e += 0.10
+            elif eng == "KS" and blk["tension"] >= 0.50:
+                score_e += 0.10
+            elif eng == "OPTICS_CAUSTICS":
+                score_e -= 0.08
+            Em[t_i, ei] = score_e + float(explore_noise[t_i, ei])
 
     # 3. Precompute transition matrix Tr[e_prev, e_cur] (contrast + density breathing + zero repeat!)
     Tr = np.zeros((E, E), dtype=np.float32)
@@ -858,7 +870,7 @@ def solve_viterbi_choreography(
         elif blk["arousal"] > 0.72 and info["density"] == "dense":
             tr = "camera_zoom_drift"
         else:
-            tr = transitions_calm[t_i % len(transitions_calm)]
+            tr = transitions_calm[int(rng_tr.randint(0, len(transitions_calm)))]
 
         # Pick artistic lyric layout matching engine density (sparse -> monumental/diagonal; dense -> asymmetric/lower)
         if info["density"] == "sparse":
@@ -871,25 +883,41 @@ def solve_viterbi_choreography(
             f"arousal={blk['arousal']:.2f}, tension={blk['tension']:.2f}, intimacy={blk['intimacy']:.2f} -> "
             f"{eng} ({info['family']}/{info['shader']}, affinity={Em[t_i, seq_idx[t_i]]:.2f})"
         )
-        # 4-Act Dramatic Color Arc assignment (100% song-invariant from discovered structure & timeline progress!)
+        # 4-Act Dramatic Color Arc (Act III Singularity ONLY on instrumental bridges/low-arousal interludes,
+        # NEVER on choruses and NEVER beneath active vocals!)
         song_frac = float(blk["start"]) / max(float(bars[-1][1]), 1.0)
+        has_active_lyrics = any(
+            float(seg.get("start", 0.0)) < float(blk["end"])
+            and float(seg.get("end", 0.0)) > float(blk["start"])
+            and bool(str(seg.get("text", "")).strip())
+            for seg in (lyrics_segments or [])
+        )
         if blk["section_role"] == "intro" or (song_frac < 0.22 and blk["section_role"] != "chorus"):
             color_act = "act_1_genesis"
-        elif blk["section_role"] == "bridge":
-            color_act = "act_3_singularity"
         elif blk["section_role"] == "outro":
-            color_act = "act_1_genesis"  # Poetic circular return to opening atmosphere!
-        elif song_frac >= 0.62 and blk["section_role"] == "chorus":
-            color_act = "act_4_apotheosis"
-        elif song_frac >= 0.48 and song_frac < 0.65 and blk["arousal"] < 0.45:
+            color_act = "act_1_genesis"
+        elif blk["section_role"] == "chorus":
+            color_act = "act_4_apotheosis" if song_frac >= 0.58 else "act_2_eruption"
+        elif (
+            (blk["section_role"] == "bridge" or (0.45 <= song_frac <= 0.68 and blk["arousal"] < 0.42))
+            and not has_active_lyrics
+            and blk["intimacy"] < 0.72
+        ):
             color_act = "act_3_singularity"
         else:
             color_act = "act_2_eruption"
+
+        # V3.7 Multi-Stem Dual-Layer Hybrid Pairing (Foundation=Bass+Drums + Overlay=Vocals+Guitars/Other!)
+        hyb = pick_hybrid_overlay_engine(
+            eng, blk["section_role"], blk["arousal"], blk["intimacy"], scene_idx=t_i, allowed_engines=engines, rng=rng_tr
+        )
 
         timeline.append({
             "start": blk["start"],
             "end": blk["end"],
             "color_act": color_act,
+            "overlay_engine": hyb["overlay_engine"] if hyb else None,
+            "overlay_strength": hyb["overlay_strength"] if hyb else 0.0,
             "beat_start": blk["beat_start"],
             "bar_start": blk["bar_start"],
             "bar_end": blk["bar_end"],
@@ -1063,6 +1091,7 @@ def compose_v3_synesthetic_plan(
     lyrics_segments: list = None,
     use_ai_director: bool = False,
     save_plan_path: str = None,
+    seed: int = None,
 ) -> dict:
     """
     Master 4-Layer V3 Synesthetic Brain entry point.
@@ -1083,7 +1112,7 @@ def compose_v3_synesthetic_plan(
     # Layer 2: Global Viterbi DP Choreography Solver (Beat-Locked + Phrase-Locked + Leitmotivs)
     timeline = solve_viterbi_choreography(
         sections, grid["bars"], bar_vecs_6d, engines_pool, sem_biases, lyrics_segments=lyrics_segments
-    )
+    , seed=seed)
 
     # Structural-only optical events strictly locked to discovered section drops & climax
     events = []
@@ -1121,7 +1150,8 @@ def compose_v3_synesthetic_plan(
     audit = audit_director_plan(timeline, events, grid["beat_times"], sections)
 
     plan = {
-        "version": "3.4-auteur-synesthetic",
+        "version": "3.8-stochastic-auteur",
+        "seed": seed,
         "art_mode_hint": "analog_cel" if (abs_stats.get("raw_cent", 0.55) < 0.44 and grid["bpm"] < 142.0) else "cinema_hdr",
         "semantic_mode": sem_mode,
         "bpm": grid["bpm"],
