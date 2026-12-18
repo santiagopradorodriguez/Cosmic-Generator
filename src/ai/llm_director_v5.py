@@ -12,8 +12,8 @@ import os
 import re
 from typing import Any
 
-DEFAULT_PRIMARY_MODEL = "gemini-4-neon"
-DEFAULT_FALLBACK_MODEL = "gemini-4-hydrogen"
+DEFAULT_PRIMARY_MODEL = "gemini-4-hydrogen"
+DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
 FORBIDDEN_HYBRID_PAIRS = {
     ("LIGHT_GATE_TUNNEL", "QUANTUM_ORBITALS"),
@@ -252,7 +252,7 @@ def direct_song_with_llm(
     )
     valid_ids = {int(s["id"]) for s in sections if "id" in s}
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"timeout": 20000})
     for model_name in models_to_try:
         try:
             interaction = client.interactions.create(

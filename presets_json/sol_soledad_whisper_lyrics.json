@@ -1,0 +1,1214 @@
+{
+  "source": "faster_whisper_small_es_vocals",
+  "language": "es",
+  "segments": [
+    {
+      "start": 14.72,
+      "end": 23.98,
+      "text": "Son las doleras donde te vas a cargar de mí",
+      "words": [
+        {
+          "text": "Son",
+          "start": 14.72,
+          "end": 16.12,
+          "conf": 0.005
+        },
+        {
+          "text": "las",
+          "start": 16.12,
+          "end": 16.66,
+          "conf": 0.671
+        },
+        {
+          "text": "doleras",
+          "start": 16.66,
+          "end": 19.58,
+          "conf": 0.406
+        },
+        {
+          "text": "donde",
+          "start": 19.58,
+          "end": 20.36,
+          "conf": 0.383
+        },
+        {
+          "text": "te",
+          "start": 20.36,
+          "end": 20.62,
+          "conf": 0.482
+        },
+        {
+          "text": "vas",
+          "start": 20.62,
+          "end": 20.9,
+          "conf": 0.725
+        },
+        {
+          "text": "a",
+          "start": 20.9,
+          "end": 21.46,
+          "conf": 0.987
+        },
+        {
+          "text": "cargar",
+          "start": 21.46,
+          "end": 22.08,
+          "conf": 0.652
+        },
+        {
+          "text": "de",
+          "start": 22.08,
+          "end": 22.88,
+          "conf": 0.843
+        },
+        {
+          "text": "mí",
+          "start": 22.88,
+          "end": 24.0,
+          "conf": 0.808
+        }
+      ]
+    },
+    {
+      "start": 24.0,
+      "end": 30.98,
+      "text": "En este valle de la Oeste Unidad nunca te plantarás",
+      "words": [
+        {
+          "text": "En",
+          "start": 24.0,
+          "end": 24.48,
+          "conf": 0.149
+        },
+        {
+          "text": "este",
+          "start": 24.48,
+          "end": 24.86,
+          "conf": 0.943
+        },
+        {
+          "text": "valle",
+          "start": 24.86,
+          "end": 25.32,
+          "conf": 0.785
+        },
+        {
+          "text": "de",
+          "start": 25.32,
+          "end": 25.94,
+          "conf": 0.785
+        },
+        {
+          "text": "la",
+          "start": 25.94,
+          "end": 26.16,
+          "conf": 0.941
+        },
+        {
+          "text": "Oeste",
+          "start": 26.16,
+          "end": 26.6,
+          "conf": 0.138
+        },
+        {
+          "text": "Unidad",
+          "start": 26.6,
+          "end": 27.32,
+          "conf": 0.806
+        },
+        {
+          "text": "nunca",
+          "start": 27.32,
+          "end": 28.42,
+          "conf": 0.635
+        },
+        {
+          "text": "te",
+          "start": 28.42,
+          "end": 28.82,
+          "conf": 0.961
+        },
+        {
+          "text": "plantarás",
+          "start": 28.82,
+          "end": 31.0,
+          "conf": 0.829
+        }
+      ]
+    },
+    {
+      "start": 31.0,
+      "end": 38.7,
+      "text": "Un destino a cobraré y a los de que cuerdas la lima",
+      "words": [
+        {
+          "text": "Un",
+          "start": 31.0,
+          "end": 32.26,
+          "conf": 0.122
+        },
+        {
+          "text": "destino",
+          "start": 32.26,
+          "end": 33.08,
+          "conf": 0.614
+        },
+        {
+          "text": "a",
+          "start": 33.08,
+          "end": 33.62,
+          "conf": 0.676
+        },
+        {
+          "text": "cobraré",
+          "start": 33.62,
+          "end": 35.38,
+          "conf": 0.323
+        },
+        {
+          "text": "y",
+          "start": 35.38,
+          "end": 36.42,
+          "conf": 0.162
+        },
+        {
+          "text": "a",
+          "start": 36.42,
+          "end": 36.54,
+          "conf": 0.591
+        },
+        {
+          "text": "los",
+          "start": 36.54,
+          "end": 36.68,
+          "conf": 0.722
+        },
+        {
+          "text": "de",
+          "start": 36.68,
+          "end": 36.84,
+          "conf": 0.156
+        },
+        {
+          "text": "que",
+          "start": 36.84,
+          "end": 36.96,
+          "conf": 0.115
+        },
+        {
+          "text": "cuerdas",
+          "start": 36.96,
+          "end": 37.42,
+          "conf": 0.596
+        },
+        {
+          "text": "la",
+          "start": 37.42,
+          "end": 37.7,
+          "conf": 0.328
+        },
+        {
+          "text": "lima",
+          "start": 37.7,
+          "end": 38.42,
+          "conf": 0.363
+        }
+      ]
+    },
+    {
+      "start": 39.54,
+      "end": 43.92,
+      "text": "Si que me pego te amarecer,",
+      "words": [
+        {
+          "text": "Si",
+          "start": 39.54,
+          "end": 40.46,
+          "conf": 0.128
+        },
+        {
+          "text": "que",
+          "start": 40.46,
+          "end": 40.72,
+          "conf": 0.147
+        },
+        {
+          "text": "me",
+          "start": 40.72,
+          "end": 40.9,
+          "conf": 0.99
+        },
+        {
+          "text": "pego",
+          "start": 40.9,
+          "end": 41.58,
+          "conf": 0.664
+        },
+        {
+          "text": "te",
+          "start": 41.58,
+          "end": 42.04,
+          "conf": 0.635
+        },
+        {
+          "text": "amarecer,",
+          "start": 42.04,
+          "end": 43.64,
+          "conf": 0.654
+        }
+      ]
+    },
+    {
+      "start": 44.28,
+      "end": 46.12,
+      "text": "no me quede para final",
+      "words": [
+        {
+          "text": "no",
+          "start": 44.28,
+          "end": 44.64,
+          "conf": 0.847
+        },
+        {
+          "text": "me",
+          "start": 44.64,
+          "end": 44.92,
+          "conf": 0.993
+        },
+        {
+          "text": "quede",
+          "start": 44.92,
+          "end": 45.2,
+          "conf": 0.258
+        },
+        {
+          "text": "para",
+          "start": 45.2,
+          "end": 45.66,
+          "conf": 0.5
+        },
+        {
+          "text": "final",
+          "start": 45.66,
+          "end": 46.14,
+          "conf": 0.502
+        }
+      ]
+    },
+    {
+      "start": 46.14,
+      "end": 56.44,
+      "text": "Y la sola raja puede controlar mi capacidad para poder volar",
+      "words": [
+        {
+          "text": "Y",
+          "start": 46.14,
+          "end": 48.22,
+          "conf": 0.022
+        },
+        {
+          "text": "la",
+          "start": 48.22,
+          "end": 48.44,
+          "conf": 0.238
+        },
+        {
+          "text": "sola",
+          "start": 48.44,
+          "end": 48.78,
+          "conf": 0.11
+        },
+        {
+          "text": "raja",
+          "start": 48.78,
+          "end": 49.46,
+          "conf": 0.238
+        },
+        {
+          "text": "puede",
+          "start": 49.46,
+          "end": 50.4,
+          "conf": 0.755
+        },
+        {
+          "text": "controlar",
+          "start": 50.4,
+          "end": 51.2,
+          "conf": 0.965
+        },
+        {
+          "text": "mi",
+          "start": 51.2,
+          "end": 52.2,
+          "conf": 0.757
+        },
+        {
+          "text": "capacidad",
+          "start": 52.2,
+          "end": 52.82,
+          "conf": 0.514
+        },
+        {
+          "text": "para",
+          "start": 52.82,
+          "end": 53.56,
+          "conf": 0.956
+        },
+        {
+          "text": "poder",
+          "start": 53.56,
+          "end": 54.66,
+          "conf": 0.991
+        },
+        {
+          "text": "volar",
+          "start": 54.66,
+          "end": 56.46,
+          "conf": 0.953
+        }
+      ]
+    },
+    {
+      "start": 56.46,
+      "end": 64.02,
+      "text": "Y aunque no seas muy real ni de mi mezcla tan particular",
+      "words": [
+        {
+          "text": "Y",
+          "start": 56.46,
+          "end": 56.98,
+          "conf": 0.137
+        },
+        {
+          "text": "aunque",
+          "start": 56.98,
+          "end": 57.34,
+          "conf": 0.95
+        },
+        {
+          "text": "no",
+          "start": 57.34,
+          "end": 57.8,
+          "conf": 0.59
+        },
+        {
+          "text": "seas",
+          "start": 57.8,
+          "end": 58.32,
+          "conf": 0.079
+        },
+        {
+          "text": "muy",
+          "start": 58.32,
+          "end": 58.84,
+          "conf": 0.432
+        },
+        {
+          "text": "real",
+          "start": 58.84,
+          "end": 59.28,
+          "conf": 0.884
+        },
+        {
+          "text": "ni",
+          "start": 59.28,
+          "end": 60.02,
+          "conf": 0.162
+        },
+        {
+          "text": "de",
+          "start": 60.02,
+          "end": 60.26,
+          "conf": 0.54
+        },
+        {
+          "text": "mi",
+          "start": 60.26,
+          "end": 60.42,
+          "conf": 0.612
+        },
+        {
+          "text": "mezcla",
+          "start": 60.42,
+          "end": 61.16,
+          "conf": 0.504
+        },
+        {
+          "text": "tan",
+          "start": 61.16,
+          "end": 62.3,
+          "conf": 0.237
+        },
+        {
+          "text": "particular",
+          "start": 62.3,
+          "end": 63.74,
+          "conf": 0.426
+        }
+      ]
+    },
+    {
+      "start": 93.84,
+      "end": 95.68,
+      "text": "Última vez,",
+      "words": [
+        {
+          "text": "Última",
+          "start": 93.84,
+          "end": 94.9,
+          "conf": 0.623
+        },
+        {
+          "text": "vez,",
+          "start": 94.9,
+          "end": 95.44,
+          "conf": 0.991
+        }
+      ]
+    },
+    {
+      "start": 95.7,
+      "end": 98.92,
+      "text": "mi ándigo me he venido",
+      "words": [
+        {
+          "text": "mi",
+          "start": 95.7,
+          "end": 96.04,
+          "conf": 0.329
+        },
+        {
+          "text": "ándigo",
+          "start": 96.04,
+          "end": 96.58,
+          "conf": 0.266
+        },
+        {
+          "text": "me",
+          "start": 96.58,
+          "end": 97.04,
+          "conf": 0.277
+        },
+        {
+          "text": "he",
+          "start": 97.04,
+          "end": 97.5,
+          "conf": 0.435
+        },
+        {
+          "text": "venido",
+          "start": 97.5,
+          "end": 98.64,
+          "conf": 0.674
+        }
+      ]
+    },
+    {
+      "start": 115.26,
+      "end": 119.4,
+      "text": "Una paleta, pues un lar",
+      "words": [
+        {
+          "text": "Una",
+          "start": 115.26,
+          "end": 116.32,
+          "conf": 0.178
+        },
+        {
+          "text": "paleta,",
+          "start": 116.32,
+          "end": 117.38,
+          "conf": 0.409
+        },
+        {
+          "text": "pues",
+          "start": 117.98,
+          "end": 118.4,
+          "conf": 0.218
+        },
+        {
+          "text": "un",
+          "start": 118.4,
+          "end": 118.9,
+          "conf": 0.834
+        },
+        {
+          "text": "lar",
+          "start": 118.9,
+          "end": 119.42,
+          "conf": 0.189
+        }
+      ]
+    },
+    {
+      "start": 119.42,
+      "end": 124.48,
+      "text": "Y se va a tirar para morir vueltas",
+      "words": [
+        {
+          "text": "Y",
+          "start": 119.42,
+          "end": 120.12,
+          "conf": 0.01
+        },
+        {
+          "text": "se",
+          "start": 120.12,
+          "end": 120.46,
+          "conf": 0.053
+        },
+        {
+          "text": "va",
+          "start": 120.46,
+          "end": 120.62,
+          "conf": 0.443
+        },
+        {
+          "text": "a",
+          "start": 120.62,
+          "end": 121.02,
+          "conf": 0.816
+        },
+        {
+          "text": "tirar",
+          "start": 121.02,
+          "end": 121.06,
+          "conf": 0.523
+        },
+        {
+          "text": "para",
+          "start": 121.06,
+          "end": 121.58,
+          "conf": 0.894
+        },
+        {
+          "text": "morir",
+          "start": 121.58,
+          "end": 122.54,
+          "conf": 0.659
+        },
+        {
+          "text": "vueltas",
+          "start": 122.54,
+          "end": 124.5,
+          "conf": 0.41
+        }
+      ]
+    },
+    {
+      "start": 124.5,
+      "end": 127.6,
+      "text": "Si no quiero que me murieras",
+      "words": [
+        {
+          "text": "Si",
+          "start": 124.5,
+          "end": 125.02,
+          "conf": 0.275
+        },
+        {
+          "text": "no",
+          "start": 125.02,
+          "end": 125.22,
+          "conf": 0.574
+        },
+        {
+          "text": "quiero",
+          "start": 125.22,
+          "end": 125.64,
+          "conf": 0.191
+        },
+        {
+          "text": "que",
+          "start": 125.64,
+          "end": 126.14,
+          "conf": 0.479
+        },
+        {
+          "text": "me",
+          "start": 126.14,
+          "end": 126.56,
+          "conf": 0.288
+        },
+        {
+          "text": "murieras",
+          "start": 126.56,
+          "end": 127.62,
+          "conf": 0.457
+        }
+      ]
+    },
+    {
+      "start": 127.62,
+      "end": 132.02,
+      "text": "Si no quiero que me sentas tan particular",
+      "words": [
+        {
+          "text": "Si",
+          "start": 127.62,
+          "end": 128.06,
+          "conf": 0.364
+        },
+        {
+          "text": "no",
+          "start": 128.06,
+          "end": 128.26,
+          "conf": 0.143
+        },
+        {
+          "text": "quiero",
+          "start": 128.26,
+          "end": 128.46,
+          "conf": 0.638
+        },
+        {
+          "text": "que",
+          "start": 128.46,
+          "end": 128.5,
+          "conf": 0.622
+        },
+        {
+          "text": "me",
+          "start": 128.5,
+          "end": 128.64,
+          "conf": 0.732
+        },
+        {
+          "text": "sentas",
+          "start": 128.64,
+          "end": 129.4,
+          "conf": 0.374
+        },
+        {
+          "text": "tan",
+          "start": 129.4,
+          "end": 130.3,
+          "conf": 0.222
+        },
+        {
+          "text": "particular",
+          "start": 130.3,
+          "end": 131.74,
+          "conf": 0.34
+        }
+      ]
+    },
+    {
+      "start": 133.28,
+      "end": 137.06,
+      "text": "Con miedo ella creo que lo mire",
+      "words": [
+        {
+          "text": "Con",
+          "start": 133.28,
+          "end": 134.28,
+          "conf": 0.124
+        },
+        {
+          "text": "miedo",
+          "start": 134.28,
+          "end": 134.8,
+          "conf": 0.234
+        },
+        {
+          "text": "ella",
+          "start": 134.8,
+          "end": 135.58,
+          "conf": 0.097
+        },
+        {
+          "text": "creo",
+          "start": 135.58,
+          "end": 136.28,
+          "conf": 0.263
+        },
+        {
+          "text": "que",
+          "start": 136.28,
+          "end": 136.52,
+          "conf": 0.988
+        },
+        {
+          "text": "lo",
+          "start": 136.52,
+          "end": 136.78,
+          "conf": 0.803
+        },
+        {
+          "text": "mire",
+          "start": 136.78,
+          "end": 137.08,
+          "conf": 0.82
+        }
+      ]
+    },
+    {
+      "start": 137.08,
+      "end": 140.4,
+      "text": "Y a mí me preocupo ya",
+      "words": [
+        {
+          "text": "Y",
+          "start": 137.08,
+          "end": 138.26,
+          "conf": 0.125
+        },
+        {
+          "text": "a",
+          "start": 138.26,
+          "end": 138.5,
+          "conf": 0.475
+        },
+        {
+          "text": "mí",
+          "start": 138.5,
+          "end": 138.72,
+          "conf": 0.695
+        },
+        {
+          "text": "me",
+          "start": 138.72,
+          "end": 138.94,
+          "conf": 0.424
+        },
+        {
+          "text": "preocupo",
+          "start": 138.94,
+          "end": 139.76,
+          "conf": 0.469
+        },
+        {
+          "text": "ya",
+          "start": 139.76,
+          "end": 140.42,
+          "conf": 0.499
+        }
+      ]
+    },
+    {
+      "start": 140.42,
+      "end": 142.68,
+      "text": "Eh, pues,",
+      "words": [
+        {
+          "text": "Eh,",
+          "start": 140.42,
+          "end": 141.44,
+          "conf": 0.035
+        },
+        {
+          "text": "pues,",
+          "start": 141.8,
+          "end": 142.4,
+          "conf": 0.795
+        }
+      ]
+    },
+    {
+      "start": 142.96,
+      "end": 145.12,
+      "text": "no voy capaz de vender",
+      "words": [
+        {
+          "text": "no",
+          "start": 142.96,
+          "end": 143.28,
+          "conf": 0.436
+        },
+        {
+          "text": "voy",
+          "start": 143.28,
+          "end": 143.6,
+          "conf": 0.416
+        },
+        {
+          "text": "capaz",
+          "start": 143.6,
+          "end": 144.0,
+          "conf": 0.591
+        },
+        {
+          "text": "de",
+          "start": 144.0,
+          "end": 144.5,
+          "conf": 0.933
+        },
+        {
+          "text": "vender",
+          "start": 144.5,
+          "end": 145.14,
+          "conf": 0.214
+        }
+      ]
+    },
+    {
+      "start": 145.14,
+      "end": 147.7,
+      "text": "Que se despeda,",
+      "words": [
+        {
+          "text": "Que",
+          "start": 145.14,
+          "end": 145.38,
+          "conf": 0.021
+        },
+        {
+          "text": "se",
+          "start": 145.38,
+          "end": 146.52,
+          "conf": 0.082
+        },
+        {
+          "text": "despeda,",
+          "start": 146.52,
+          "end": 147.42,
+          "conf": 0.24
+        }
+      ]
+    },
+    {
+      "start": 148.1,
+      "end": 152.8,
+      "text": "que se amece en vuestro dono.",
+      "words": [
+        {
+          "text": "que",
+          "start": 148.1,
+          "end": 148.3,
+          "conf": 0.476
+        },
+        {
+          "text": "se",
+          "start": 148.3,
+          "end": 148.56,
+          "conf": 0.269
+        },
+        {
+          "text": "amece",
+          "start": 148.56,
+          "end": 149.66,
+          "conf": 0.332
+        },
+        {
+          "text": "en",
+          "start": 149.66,
+          "end": 150.26,
+          "conf": 0.223
+        },
+        {
+          "text": "vuestro",
+          "start": 150.26,
+          "end": 151.12,
+          "conf": 0.415
+        },
+        {
+          "text": "dono.",
+          "start": 151.12,
+          "end": 152.52,
+          "conf": 0.319
+        }
+      ]
+    },
+    {
+      "start": 235.14,
+      "end": 241.34,
+      "text": "y a mí me está en las partidas con ganas",
+      "words": [
+        {
+          "text": "y",
+          "start": 235.14,
+          "end": 236.0,
+          "conf": 0.041
+        },
+        {
+          "text": "a",
+          "start": 236.0,
+          "end": 236.2,
+          "conf": 0.097
+        },
+        {
+          "text": "mí",
+          "start": 236.2,
+          "end": 236.4,
+          "conf": 0.28
+        },
+        {
+          "text": "me",
+          "start": 236.4,
+          "end": 236.7,
+          "conf": 0.752
+        },
+        {
+          "text": "está",
+          "start": 236.7,
+          "end": 237.3,
+          "conf": 0.401
+        },
+        {
+          "text": "en",
+          "start": 237.3,
+          "end": 237.98,
+          "conf": 0.284
+        },
+        {
+          "text": "las",
+          "start": 237.98,
+          "end": 238.38,
+          "conf": 0.137
+        },
+        {
+          "text": "partidas",
+          "start": 238.38,
+          "end": 239.48,
+          "conf": 0.336
+        },
+        {
+          "text": "con",
+          "start": 239.48,
+          "end": 239.98,
+          "conf": 0.222
+        },
+        {
+          "text": "ganas",
+          "start": 239.98,
+          "end": 241.36,
+          "conf": 0.522
+        }
+      ]
+    },
+    {
+      "start": 241.36,
+      "end": 245.16,
+      "text": "con el vea que me olvide",
+      "words": [
+        {
+          "text": "con",
+          "start": 241.36,
+          "end": 242.3,
+          "conf": 0.169
+        },
+        {
+          "text": "el",
+          "start": 242.3,
+          "end": 242.84,
+          "conf": 0.214
+        },
+        {
+          "text": "vea",
+          "start": 242.84,
+          "end": 243.7,
+          "conf": 0.285
+        },
+        {
+          "text": "que",
+          "start": 243.7,
+          "end": 244.2,
+          "conf": 0.749
+        },
+        {
+          "text": "me",
+          "start": 244.2,
+          "end": 244.6,
+          "conf": 0.236
+        },
+        {
+          "text": "olvide",
+          "start": 244.6,
+          "end": 245.18,
+          "conf": 0.615
+        }
+      ]
+    },
+    {
+      "start": 245.18,
+      "end": 250.26,
+      "text": "y a mí me vuelvo ya se fue",
+      "words": [
+        {
+          "text": "y",
+          "start": 245.18,
+          "end": 246.34,
+          "conf": 0.777
+        },
+        {
+          "text": "a",
+          "start": 246.34,
+          "end": 246.58,
+          "conf": 0.923
+        },
+        {
+          "text": "mí",
+          "start": 246.58,
+          "end": 246.78,
+          "conf": 0.84
+        },
+        {
+          "text": "me",
+          "start": 246.78,
+          "end": 246.96,
+          "conf": 0.78
+        },
+        {
+          "text": "vuelvo",
+          "start": 246.96,
+          "end": 247.54,
+          "conf": 0.675
+        },
+        {
+          "text": "ya",
+          "start": 247.54,
+          "end": 248.52,
+          "conf": 0.243
+        },
+        {
+          "text": "se",
+          "start": 248.52,
+          "end": 249.46,
+          "conf": 0.067
+        },
+        {
+          "text": "fue",
+          "start": 249.46,
+          "end": 250.28,
+          "conf": 0.518
+        }
+      ]
+    },
+    {
+      "start": 250.28,
+      "end": 253.18,
+      "text": "solo capaz de ver",
+      "words": [
+        {
+          "text": "solo",
+          "start": 250.28,
+          "end": 251.36,
+          "conf": 0.167
+        },
+        {
+          "text": "capaz",
+          "start": 251.36,
+          "end": 252.04,
+          "conf": 0.492
+        },
+        {
+          "text": "de",
+          "start": 252.04,
+          "end": 252.72,
+          "conf": 0.98
+        },
+        {
+          "text": "ver",
+          "start": 252.72,
+          "end": 253.2,
+          "conf": 0.186
+        }
+      ]
+    },
+    {
+      "start": 253.2,
+      "end": 255.22,
+      "text": "tu cuerpo reto",
+      "words": [
+        {
+          "text": "tu",
+          "start": 253.2,
+          "end": 253.96,
+          "conf": 0.129
+        },
+        {
+          "text": "cuerpo",
+          "start": 253.96,
+          "end": 254.38,
+          "conf": 0.395
+        },
+        {
+          "text": "reto",
+          "start": 254.38,
+          "end": 255.24,
+          "conf": 0.527
+        }
+      ]
+    },
+    {
+      "start": 255.24,
+      "end": 258.5,
+      "text": "que también se fue",
+      "words": [
+        {
+          "text": "que",
+          "start": 255.24,
+          "end": 256.26,
+          "conf": 0.095
+        },
+        {
+          "text": "también",
+          "start": 256.26,
+          "end": 257.08,
+          "conf": 0.471
+        },
+        {
+          "text": "se",
+          "start": 257.08,
+          "end": 257.78,
+          "conf": 0.406
+        },
+        {
+          "text": "fue",
+          "start": 257.78,
+          "end": 258.52,
+          "conf": 0.399
+        }
+      ]
+    },
+    {
+      "start": 258.52,
+      "end": 262.8,
+      "text": "Y eso no es lo que hay.",
+      "words": [
+        {
+          "text": "Y",
+          "start": 258.52,
+          "end": 258.76,
+          "conf": 0.018
+        },
+        {
+          "text": "eso",
+          "start": 258.76,
+          "end": 259.32,
+          "conf": 0.051
+        },
+        {
+          "text": "no",
+          "start": 259.32,
+          "end": 260.0,
+          "conf": 0.318
+        },
+        {
+          "text": "es",
+          "start": 260.0,
+          "end": 260.06,
+          "conf": 0.194
+        },
+        {
+          "text": "lo",
+          "start": 260.06,
+          "end": 260.1,
+          "conf": 0.155
+        },
+        {
+          "text": "que",
+          "start": 260.1,
+          "end": 260.92,
+          "conf": 0.618
+        },
+        {
+          "text": "hay.",
+          "start": 260.92,
+          "end": 262.52,
+          "conf": 0.066
+        }
+      ]
+    }
+  ]
+}

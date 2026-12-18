@@ -6,7 +6,7 @@
     "title": "Sol Soledad",
     "audio_path": "/home/santiago/Música/EP Te va a llevar a Marte oficial/Sol Soledad - Master.flac",
     "cover_art_path": "assets/branding/rebeldia_cosmica_logo_clean.png",
-    "lyrics_path": "presets_json/sol_soledad_pilot_lyrics.json",
+    "lyrics_path": "presets_json/sol_soledad_whisper_lyrics.json",
     "output_dir": "RENDERS/sol_soledad_v5",
     "seed": 108
   },
