@@ -573,7 +573,140 @@ body {
   margin-top: 20px;
 }
 
-/* Pilot Showcase */
+/* Pilot Showcase & EP Trilogy */
+.ep-hero-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.ep-cover-img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neon-line-strong);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.7), 0 0 28px rgba(57, 255, 20, 0.14);
+  display: block;
+}
+
+.trilogy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.reel-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-line);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reel-card img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.swatch-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Interactive Colab Storyboarder Form */
+.builder-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-line-strong);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(57, 255, 20, 0.08);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.70rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: #030704;
+  color: var(--text-main);
+  border: 1px solid var(--neon-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.22);
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.builder-status {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--neon-alt);
+  margin-top: 12px;
+  min-height: 1.2em;
+}
+
 .pilot-preview-img {
   width: 100%;
   max-width: 310px;
@@ -629,7 +762,8 @@ body {
 }
 
 @media (max-width: 920px) {
-  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-3, .trilogy-grid, .form-grid { grid-template-columns: 1fr 1fr; }
+  .ep-hero-grid { grid-template-columns: 1fr; }
   .flow-grid { grid-template-columns: 1fr 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .stats-strip { grid-template-columns: repeat(2, 1fr); }
@@ -637,6 +771,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .grid-3, .flow-grid { grid-template-columns: 1fr; }
+  .grid-3, .flow-grid, .trilogy-grid, .form-grid { grid-template-columns: 1fr; }
   .section { padding: 58px 0; }
 }

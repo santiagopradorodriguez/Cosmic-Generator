@@ -565,6 +565,9 @@ def discover_structure_ssm(bar_vecs_6d: np.ndarray, bar_ssm_feats: np.ndarray, b
 # ==============================================================================
 # LAYER 4 (OPTIONAL): HYBRID SEMANTIC CO-DIRECTOR (GEMINI / OLLAMA / OFFLINE LEXICAL)
 # ==============================================================================
+_LAST_LLM_DIRECTION_META = None
+
+
 def compute_semantic_engine_biases(
     sections: list,
     lyrics_segments: list,
@@ -572,25 +575,27 @@ def compute_semantic_engine_biases(
     use_llm: bool = False,
 ) -> tuple:
     """
-    Computes soft semantic affinity biases [0.0 .. 0.26] per section over `allowed_engines`.
+    Computes soft semantic affinity biases [0.0 .. 0.55] per section over `allowed_engines`.
     - Works 100% offline via multilingual lexical mood/imagery matching if `use_llm=False` or no API/Ollama available.
-    - If `use_llm=True`, attempts Gemini API (GEMINI_API_KEY/GOOGLE_API_KEY) or local Ollama, falling back silently.
+    - If `use_llm=True`, attempts Gemini 4 Helium / LLM Director V5 or local Ollama, falling back silently.
     """
+    global _LAST_LLM_DIRECTION_META
+    _LAST_LLM_DIRECTION_META = None
     biases = {sec["id"]: {} for sec in sections}
     mode_used = "local_mir_lexical"
-    if not lyrics_segments:
+    if not lyrics_segments and not use_llm:
         return biases, "pure_audio_mir"
 
     # Group lyric text per discovered section
     sec_texts = {}
     for sec in sections:
         s0, s1 = sec["start"], sec["end"]
-        txts = [str(seg.get("text", "")) for seg in lyrics_segments if s0 - 0.5 <= 0.5 * (seg["start"] + seg["end"]) <= s1 + 0.5]
+        txts = [str(seg.get("text", "")) for seg in (lyrics_segments or []) if s0 - 0.5 <= 0.5 * (seg["start"] + seg["end"]) <= s1 + 0.5]
         sec_texts[sec["id"]] = " ".join(txts).strip()
 
-    # Optional LLM Co-Director V5 pass (google-genai Gemini 4 Neon/Hydrogen, or local Ollama fallback)
+    # Optional LLM Co-Director V5 pass (google-genai Gemini 4 Helium/Neon/Hydrogen, or local Ollama fallback)
     llm_direction_meta = None
-    if use_llm and any(sec_texts.values()):
+    if use_llm:
         llm_json = None
         try:
             from ai.llm_director_v5 import direct_song_with_llm
@@ -603,15 +608,16 @@ def compute_semantic_engine_biases(
             )
             if llm_v5 is not None:
                 llm_direction_meta = llm_v5
+                _LAST_LLM_DIRECTION_META = llm_v5
                 mode_used = f"hybrid_llm_v5_{llm_v5.get('model', 'gemini')}"
                 for sid, spec in (llm_v5.get("section_direction") or {}).items():
                     if sid in biases:
                         pri = str(spec.get("primary_engine", "")).upper()
                         ov = str(spec.get("overlay_engine") or "").upper()
                         if pri in allowed_engines:
-                            biases[sid][pri] = 0.26
+                            biases[sid][pri] = 0.55
                         if ov in allowed_engines and ov != pri:
-                            biases[sid][ov] = 0.14
+                            biases[sid][ov] = 0.22
         except Exception:
             llm_direction_meta = None
 
@@ -1157,8 +1163,24 @@ def compose_v3_synesthetic_plan(
     # Layer 4: Self-Audit before rendering
     audit = audit_director_plan(timeline, events, grid["beat_times"], sections)
 
-    # Derive default non-overlapping Reel 9:16 hooks from MIR sections
+    # Derive non-overlapping Reel 9:16 hooks (preferring LLM Director V5 hooks first!)
     reel_hooks = []
+    llm_dir = _LAST_LLM_DIRECTION_META if use_ai_director else None
+    if isinstance(llm_dir, dict) and llm_dir.get("reel_hooks"):
+        for hk in llm_dir["reel_hooks"]:
+            try:
+                st_h = max(0.0, min(float(duration) - 8.0, float(hk["start"])))
+                en_h = max(st_h + 8.0, min(float(duration), float(hk["end"])))
+                reel_hooks.append({
+                    "start": round(st_h, 2),
+                    "end": round(en_h, 2),
+                    "duration": round(en_h - st_h, 2),
+                    "label": str(hk.get("label") or "LLM Hook"),
+                    "reason": str(hk.get("reason") or f"Directed by {llm_dir.get('model', 'LLM')}"),
+                })
+            except Exception:
+                continue
+
     chorus_sorted = sorted(
         sections,
         key=lambda s: float(s.get("arousal", 0.5)) + (0.6 if s.get("role") == "chorus" else 0.0) + (0.45 if s.get("structural_hit") else 0.0),
@@ -1166,6 +1188,8 @@ def compose_v3_synesthetic_plan(
     )
     clip_d = min(float(duration), 20.0)
     for s in chorus_sorted:
+        if len(reel_hooks) >= 3:
+            break
         st_h = max(0.0, min(max(0.0, float(duration) - clip_d), float(s["start"])))
         en_h = min(float(duration), st_h + clip_d)
         if not any(st_h < h["end"] - 1.5 and en_h > h["start"] + 1.5 for h in reel_hooks):
@@ -1176,13 +1200,11 @@ def compose_v3_synesthetic_plan(
                 "label": f"{str(s.get('role', 'peak')).title()} Hook",
                 "reason": f"MIR peak ({s.get('name', 'section')})",
             })
-        if len(reel_hooks) >= 3:
-            break
 
     plan = {
-        "version": "5.0-reel-director",
+        "version": "5.2-helium-synesthesia",
         "seed": seed,
-        "art_mode_hint": "analog_cel" if (abs_stats.get("raw_cent", 0.55) < 0.44 and grid["bpm"] < 142.0) else "cinema_hdr",
+        "art_mode_hint": (llm_dir.get("art_mode") if isinstance(llm_dir, dict) and llm_dir.get("art_mode") else ("analog_cel" if (abs_stats.get("raw_cent", 0.55) < 0.44 and grid["bpm"] < 142.0) else "cinema_hdr")),
         "semantic_mode": sem_mode,
         "bpm": grid["bpm"],
         "duration": round(float(duration), 3),
@@ -1193,6 +1215,7 @@ def compose_v3_synesthetic_plan(
         "timeline": timeline,
         "events": events,
         "reel_hooks": reel_hooks,
+        "llm_direction": llm_dir,
         "audit": audit,
     }
 

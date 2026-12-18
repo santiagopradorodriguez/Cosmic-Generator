@@ -13,16 +13,17 @@ import re
 import time
 from typing import Any
 
-DEFAULT_PRIMARY_MODEL = "gemini-4-neon"
+DEFAULT_PRIMARY_MODEL = "gemini-4-helium"
 DEFAULT_FALLBACK_MODEL = "gemini-4-hydrogen"
 DEFAULT_MODEL_CASCADE = (
+    "gemini-4-helium",
     "gemini-4-neon",
     "gemini-4-hydrogen",
     "gemma-4-31b-it",
     "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
 )
-RETRY_ON_503_MODELS = {"gemini-4-hydrogen", "gemma-4-31b-it"}
+RETRY_ON_503_MODELS = {"gemini-4-helium", "gemini-4-hydrogen", "gemma-4-31b-it"}
 
 FORBIDDEN_HYBRID_PAIRS = {
     ("LIGHT_GATE_TUNNEL", "QUANTUM_ORBITALS"),
@@ -206,7 +207,8 @@ def _build_director_prompt(
         "Constraints:\n"
         "- Never pair LIGHT_GATE_TUNNEL or MOIRE_TUNNEL with QUANTUM_ORBITALS or PRISMATIC_CRYSTAL.\n"
         "- KS must always have overlay_engine=null.\n"
-        "- Select up to 3 non-overlapping reel_hooks (each 15-28 seconds) prioritizing emotional climax, choruses, and complete lyric phrases.\n"
+        "- Select up to 3 non-overlapping reel_hooks (each 15-24 seconds) picking the MOST REPRESENTATIVE vocal/chorus/climax moments where the lyrics and energy define the song's identity.\n"
+        "- Choose distinct, synesthetic engines tailored specifically to the song's mood and lyrical imagery (avoid generic repetition).\n"
         "- Reply ONLY with a single valid JSON object matching this schema:\n"
         "{\n"
         '  "concept": "short visual thesis",\n'
@@ -264,7 +266,7 @@ def direct_song_with_llm(
     )
     valid_ids = {int(s["id"]) for s in sections if "id" in s}
 
-    client = genai.Client(api_key=api_key, http_options={"timeout": 35000})
+    client = genai.Client(api_key=api_key)
     for model_name in models_to_try:
         max_attempts = 2 if model_name in RETRY_ON_503_MODELS else 1
         for attempt in range(max_attempts):
@@ -272,6 +274,7 @@ def direct_song_with_llm(
                 interaction = client.interactions.create(
                     model=model_name,
                     input=prompt,
+                    timeout=35.0,
                 )
                 out_txt = getattr(interaction, "output_text", None) or ""
                 parsed = _extract_json_object(out_txt)

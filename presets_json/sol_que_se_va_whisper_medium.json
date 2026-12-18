@@ -1,0 +1,591 @@
+{
+  "source": "faster_whisper_medium_es",
+  "track": "Sol que se va",
+  "stems_method": "dsp_fallback",
+  "segments": [
+    {
+      "start": 30.0,
+      "end": 39.84,
+      "text": "Sábamos un domen con maravilloso y por un buen día, un buen día,",
+      "words": [
+        {
+          "text": "Sábamos",
+          "start": 30.0,
+          "end": 31.2,
+          "conf": 0.452
+        },
+        {
+          "text": "un",
+          "start": 31.2,
+          "end": 31.48,
+          "conf": 0.178
+        },
+        {
+          "text": "domen",
+          "start": 31.48,
+          "end": 32.12,
+          "conf": 0.501
+        },
+        {
+          "text": "con",
+          "start": 32.12,
+          "end": 32.58,
+          "conf": 0.159
+        },
+        {
+          "text": "maravilloso",
+          "start": 32.58,
+          "end": 34.22,
+          "conf": 0.262
+        },
+        {
+          "text": "y",
+          "start": 34.22,
+          "end": 34.94,
+          "conf": 0.231
+        },
+        {
+          "text": "por",
+          "start": 34.94,
+          "end": 35.66,
+          "conf": 0.118
+        },
+        {
+          "text": "un",
+          "start": 35.66,
+          "end": 35.96,
+          "conf": 0.131
+        },
+        {
+          "text": "buen",
+          "start": 35.96,
+          "end": 36.46,
+          "conf": 0.059
+        },
+        {
+          "text": "día,",
+          "start": 36.46,
+          "end": 37.16,
+          "conf": 0.526
+        },
+        {
+          "text": "un",
+          "start": 38.04,
+          "end": 38.36,
+          "conf": 0.26
+        },
+        {
+          "text": "buen",
+          "start": 38.36,
+          "end": 38.7,
+          "conf": 0.997
+        },
+        {
+          "text": "día,",
+          "start": 38.7,
+          "end": 39.56,
+          "conf": 0.981
+        }
+      ]
+    },
+    {
+      "start": 39.9,
+      "end": 53.14,
+      "text": "un buen día, un buen día, un buen día, nada, un buen día, nada.",
+      "words": [
+        {
+          "text": "un",
+          "start": 39.9,
+          "end": 40.4,
+          "conf": 0.981
+        },
+        {
+          "text": "buen",
+          "start": 40.4,
+          "end": 40.96,
+          "conf": 0.998
+        },
+        {
+          "text": "día,",
+          "start": 40.96,
+          "end": 41.86,
+          "conf": 0.985
+        },
+        {
+          "text": "un",
+          "start": 42.3,
+          "end": 42.64,
+          "conf": 0.982
+        },
+        {
+          "text": "buen",
+          "start": 42.64,
+          "end": 43.16,
+          "conf": 0.997
+        },
+        {
+          "text": "día,",
+          "start": 43.16,
+          "end": 44.02,
+          "conf": 0.966
+        },
+        {
+          "text": "un",
+          "start": 44.34,
+          "end": 44.82,
+          "conf": 0.817
+        },
+        {
+          "text": "buen",
+          "start": 44.82,
+          "end": 45.5,
+          "conf": 0.995
+        },
+        {
+          "text": "día,",
+          "start": 45.5,
+          "end": 46.8,
+          "conf": 0.786
+        },
+        {
+          "text": "nada,",
+          "start": 46.96,
+          "end": 48.46,
+          "conf": 0.847
+        },
+        {
+          "text": "un",
+          "start": 48.96,
+          "end": 49.5,
+          "conf": 0.988
+        },
+        {
+          "text": "buen",
+          "start": 49.5,
+          "end": 49.78,
+          "conf": 0.998
+        },
+        {
+          "text": "día,",
+          "start": 49.78,
+          "end": 51.0,
+          "conf": 0.965
+        },
+        {
+          "text": "nada.",
+          "start": 51.34,
+          "end": 52.86,
+          "conf": 0.998
+        }
+      ]
+    },
+    {
+      "start": 70.32,
+      "end": 79.02,
+      "text": "No un comienzo al cual no queda nada más, las maquinas piden ver a un rey humanidad,",
+      "words": [
+        {
+          "text": "No",
+          "start": 70.32,
+          "end": 71.28,
+          "conf": 0.084
+        },
+        {
+          "text": "un",
+          "start": 71.28,
+          "end": 71.84,
+          "conf": 0.261
+        },
+        {
+          "text": "comienzo",
+          "start": 71.84,
+          "end": 72.32,
+          "conf": 0.809
+        },
+        {
+          "text": "al",
+          "start": 72.32,
+          "end": 72.52,
+          "conf": 0.436
+        },
+        {
+          "text": "cual",
+          "start": 72.52,
+          "end": 72.76,
+          "conf": 0.949
+        },
+        {
+          "text": "no",
+          "start": 72.76,
+          "end": 73.0,
+          "conf": 0.786
+        },
+        {
+          "text": "queda",
+          "start": 73.0,
+          "end": 73.42,
+          "conf": 0.818
+        },
+        {
+          "text": "nada",
+          "start": 73.42,
+          "end": 74.04,
+          "conf": 0.995
+        },
+        {
+          "text": "más,",
+          "start": 74.04,
+          "end": 74.54,
+          "conf": 0.951
+        },
+        {
+          "text": "las",
+          "start": 74.74,
+          "end": 75.5,
+          "conf": 0.703
+        },
+        {
+          "text": "maquinas",
+          "start": 75.5,
+          "end": 76.12,
+          "conf": 0.706
+        },
+        {
+          "text": "piden",
+          "start": 76.12,
+          "end": 76.7,
+          "conf": 0.303
+        },
+        {
+          "text": "ver",
+          "start": 76.7,
+          "end": 77.12,
+          "conf": 0.903
+        },
+        {
+          "text": "a",
+          "start": 77.12,
+          "end": 77.32,
+          "conf": 0.668
+        },
+        {
+          "text": "un",
+          "start": 77.32,
+          "end": 77.36,
+          "conf": 0.75
+        },
+        {
+          "text": "rey",
+          "start": 77.36,
+          "end": 77.8,
+          "conf": 0.745
+        },
+        {
+          "text": "humanidad,",
+          "start": 77.8,
+          "end": 79.04,
+          "conf": 0.866
+        }
+      ]
+    },
+    {
+      "start": 79.04,
+      "end": 87.98,
+      "text": "y a las horas que pasan, que se me pido a mí, que suena como el mar, como mirar y mirar,",
+      "words": [
+        {
+          "text": "y",
+          "start": 79.04,
+          "end": 79.44,
+          "conf": 0.094
+        },
+        {
+          "text": "a",
+          "start": 79.44,
+          "end": 79.72,
+          "conf": 0.142
+        },
+        {
+          "text": "las",
+          "start": 79.72,
+          "end": 80.0,
+          "conf": 0.85
+        },
+        {
+          "text": "horas",
+          "start": 80.0,
+          "end": 80.22,
+          "conf": 0.965
+        },
+        {
+          "text": "que",
+          "start": 80.22,
+          "end": 80.62,
+          "conf": 0.984
+        },
+        {
+          "text": "pasan,",
+          "start": 80.62,
+          "end": 81.66,
+          "conf": 0.984
+        },
+        {
+          "text": "que",
+          "start": 81.72,
+          "end": 82.04,
+          "conf": 0.732
+        },
+        {
+          "text": "se",
+          "start": 82.04,
+          "end": 82.2,
+          "conf": 0.385
+        },
+        {
+          "text": "me",
+          "start": 82.2,
+          "end": 82.4,
+          "conf": 0.193
+        },
+        {
+          "text": "pido",
+          "start": 82.4,
+          "end": 82.7,
+          "conf": 0.285
+        },
+        {
+          "text": "a",
+          "start": 82.7,
+          "end": 83.22,
+          "conf": 0.123
+        },
+        {
+          "text": "mí,",
+          "start": 83.22,
+          "end": 83.5,
+          "conf": 0.708
+        },
+        {
+          "text": "que",
+          "start": 83.74,
+          "end": 84.1,
+          "conf": 0.636
+        },
+        {
+          "text": "suena",
+          "start": 84.1,
+          "end": 84.54,
+          "conf": 0.563
+        },
+        {
+          "text": "como",
+          "start": 84.54,
+          "end": 84.96,
+          "conf": 0.1
+        },
+        {
+          "text": "el",
+          "start": 84.96,
+          "end": 85.2,
+          "conf": 0.737
+        },
+        {
+          "text": "mar,",
+          "start": 85.2,
+          "end": 85.66,
+          "conf": 0.888
+        },
+        {
+          "text": "como",
+          "start": 85.9,
+          "end": 86.08,
+          "conf": 0.571
+        },
+        {
+          "text": "mirar",
+          "start": 86.08,
+          "end": 86.88,
+          "conf": 0.669
+        },
+        {
+          "text": "y",
+          "start": 86.88,
+          "end": 87.1,
+          "conf": 0.215
+        },
+        {
+          "text": "mirar,",
+          "start": 87.1,
+          "end": 87.84,
+          "conf": 0.948
+        }
+      ]
+    },
+    {
+      "start": 88.0,
+      "end": 92.86,
+      "text": "que se me haga con el bello asustador que iba a costar.",
+      "words": [
+        {
+          "text": "que",
+          "start": 88.0,
+          "end": 88.24,
+          "conf": 0.26
+        },
+        {
+          "text": "se",
+          "start": 88.24,
+          "end": 88.5,
+          "conf": 0.256
+        },
+        {
+          "text": "me",
+          "start": 88.5,
+          "end": 88.56,
+          "conf": 0.104
+        },
+        {
+          "text": "haga",
+          "start": 88.56,
+          "end": 88.8,
+          "conf": 0.131
+        },
+        {
+          "text": "con",
+          "start": 88.8,
+          "end": 89.16,
+          "conf": 0.412
+        },
+        {
+          "text": "el",
+          "start": 89.16,
+          "end": 89.54,
+          "conf": 0.957
+        },
+        {
+          "text": "bello",
+          "start": 89.54,
+          "end": 89.82,
+          "conf": 0.576
+        },
+        {
+          "text": "asustador",
+          "start": 89.82,
+          "end": 90.74,
+          "conf": 0.672
+        },
+        {
+          "text": "que",
+          "start": 90.74,
+          "end": 90.88,
+          "conf": 0.91
+        },
+        {
+          "text": "iba",
+          "start": 90.88,
+          "end": 91.14,
+          "conf": 0.479
+        },
+        {
+          "text": "a",
+          "start": 91.14,
+          "end": 91.28,
+          "conf": 0.917
+        },
+        {
+          "text": "costar.",
+          "start": 91.28,
+          "end": 92.64,
+          "conf": 0.627
+        }
+      ]
+    },
+    {
+      "start": 92.88,
+      "end": 94.48,
+      "text": "¡A ver, a ver!",
+      "words": [
+        {
+          "text": "¡A",
+          "start": 92.88,
+          "end": 93.3,
+          "conf": 0.277
+        },
+        {
+          "text": "ver,",
+          "start": 93.3,
+          "end": 93.6,
+          "conf": 0.211
+        },
+        {
+          "text": "a",
+          "start": 94.32,
+          "end": 94.36,
+          "conf": 0.875
+        },
+        {
+          "text": "ver!",
+          "start": 94.36,
+          "end": 94.46,
+          "conf": 0.999
+        }
+      ]
+    },
+    {
+      "start": 94.32,
+      "end": 107.62,
+      "text": "Soñéseme, soñéseme...",
+      "words": [
+        {
+          "text": "Soñéseme,",
+          "start": 94.32,
+          "end": 96.34,
+          "conf": 0.321
+        },
+        {
+          "text": "soñéseme...",
+          "start": 96.66,
+          "end": 107.34,
+          "conf": 0.85
+        }
+      ]
+    },
+    {
+      "start": 215.86,
+      "end": 216.7,
+      "text": "¡Gracias por ver el vídeo!",
+      "words": [
+        {
+          "text": "¡Gracias",
+          "start": 215.86,
+          "end": 216.18,
+          "conf": 0.526
+        },
+        {
+          "text": "por",
+          "start": 216.18,
+          "end": 216.24,
+          "conf": 0.633
+        },
+        {
+          "text": "ver",
+          "start": 216.24,
+          "end": 216.28,
+          "conf": 0.542
+        },
+        {
+          "text": "el",
+          "start": 216.28,
+          "end": 216.32,
+          "conf": 0.345
+        },
+        {
+          "text": "vídeo!",
+          "start": 216.32,
+          "end": 216.42,
+          "conf": 0.593
+        }
+      ]
+    }
+  ]
+}

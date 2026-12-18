@@ -89,6 +89,15 @@ export const StudioAPI = {
     if (!res.ok) throw new Error(await res.text());
     return res.blob();
   },
+  async exportColabNotebook(projectId, opts = {}) {
+    const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/export-colab-notebook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(opts),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    return res.blob();
+  },
   mediaUrl(projectId, kind, filename = null) {
     const base = `/api/projects/${encodeURIComponent(projectId)}/media/${encodeURIComponent(kind)}`;
     return filename ? `${base}?filename=${encodeURIComponent(filename)}` : base;

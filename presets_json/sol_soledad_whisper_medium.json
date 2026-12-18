@@ -1,0 +1,1287 @@
+{
+  "source": "faster_whisper_medium_es",
+  "track": "Sol Soledad",
+  "stems_method": "cache",
+  "segments": [
+    {
+      "start": 27.14,
+      "end": 31.42,
+      "text": "Nunca te plantarás",
+      "words": [
+        {
+          "text": "Nunca",
+          "start": 27.14,
+          "end": 28.58,
+          "conf": 0.501
+        },
+        {
+          "text": "te",
+          "start": 28.58,
+          "end": 28.98,
+          "conf": 0.839
+        },
+        {
+          "text": "plantarás",
+          "start": 28.98,
+          "end": 31.14,
+          "conf": 0.67
+        }
+      ]
+    },
+    {
+      "start": 31.8,
+      "end": 35.42,
+      "text": "Como un besito bajo el rey",
+      "words": [
+        {
+          "text": "Como",
+          "start": 31.8,
+          "end": 32.34,
+          "conf": 0.11
+        },
+        {
+          "text": "un",
+          "start": 32.34,
+          "end": 32.62,
+          "conf": 0.858
+        },
+        {
+          "text": "besito",
+          "start": 32.62,
+          "end": 33.32,
+          "conf": 0.192
+        },
+        {
+          "text": "bajo",
+          "start": 33.32,
+          "end": 34.02,
+          "conf": 0.181
+        },
+        {
+          "text": "el",
+          "start": 34.02,
+          "end": 34.48,
+          "conf": 0.603
+        },
+        {
+          "text": "rey",
+          "start": 34.48,
+          "end": 35.14,
+          "conf": 0.573
+        }
+      ]
+    },
+    {
+      "start": 36.1,
+      "end": 39.42,
+      "text": "Y no te recuerdas a nadie más",
+      "words": [
+        {
+          "text": "Y",
+          "start": 36.1,
+          "end": 36.52,
+          "conf": 0.12
+        },
+        {
+          "text": "no",
+          "start": 36.52,
+          "end": 36.64,
+          "conf": 0.127
+        },
+        {
+          "text": "te",
+          "start": 36.64,
+          "end": 36.84,
+          "conf": 0.456
+        },
+        {
+          "text": "recuerdas",
+          "start": 36.84,
+          "end": 37.56,
+          "conf": 0.566
+        },
+        {
+          "text": "a",
+          "start": 37.56,
+          "end": 37.8,
+          "conf": 0.289
+        },
+        {
+          "text": "nadie",
+          "start": 37.8,
+          "end": 38.12,
+          "conf": 0.953
+        },
+        {
+          "text": "más",
+          "start": 38.12,
+          "end": 39.14,
+          "conf": 0.961
+        }
+      ]
+    },
+    {
+      "start": 39.98,
+      "end": 44.18,
+      "text": "Y si bien me veo, te voy a amanecer",
+      "words": [
+        {
+          "text": "Y",
+          "start": 39.98,
+          "end": 40.58,
+          "conf": 0.485
+        },
+        {
+          "text": "si",
+          "start": 40.58,
+          "end": 40.66,
+          "conf": 0.347
+        },
+        {
+          "text": "bien",
+          "start": 40.66,
+          "end": 40.9,
+          "conf": 0.411
+        },
+        {
+          "text": "me",
+          "start": 40.9,
+          "end": 41.28,
+          "conf": 0.942
+        },
+        {
+          "text": "veo,",
+          "start": 41.28,
+          "end": 41.84,
+          "conf": 0.938
+        },
+        {
+          "text": "te",
+          "start": 42.0,
+          "end": 42.24,
+          "conf": 0.705
+        },
+        {
+          "text": "voy",
+          "start": 42.24,
+          "end": 42.54,
+          "conf": 0.225
+        },
+        {
+          "text": "a",
+          "start": 42.54,
+          "end": 42.66,
+          "conf": 0.991
+        },
+        {
+          "text": "amanecer",
+          "start": 42.66,
+          "end": 44.2,
+          "conf": 0.542
+        }
+      ]
+    },
+    {
+      "start": 44.2,
+      "end": 47.62,
+      "text": "No me empieces a mirar",
+      "words": [
+        {
+          "text": "No",
+          "start": 44.2,
+          "end": 44.72,
+          "conf": 0.128
+        },
+        {
+          "text": "me",
+          "start": 44.72,
+          "end": 45.04,
+          "conf": 0.782
+        },
+        {
+          "text": "empieces",
+          "start": 45.04,
+          "end": 45.48,
+          "conf": 0.618
+        },
+        {
+          "text": "a",
+          "start": 45.48,
+          "end": 45.76,
+          "conf": 0.93
+        },
+        {
+          "text": "mirar",
+          "start": 45.76,
+          "end": 47.64,
+          "conf": 0.646
+        }
+      ]
+    },
+    {
+      "start": 47.64,
+      "end": 51.42,
+      "text": "Ni la soledad puedes controlar",
+      "words": [
+        {
+          "text": "Ni",
+          "start": 47.64,
+          "end": 48.34,
+          "conf": 0.132
+        },
+        {
+          "text": "la",
+          "start": 48.34,
+          "end": 48.6,
+          "conf": 0.334
+        },
+        {
+          "text": "soledad",
+          "start": 48.6,
+          "end": 49.64,
+          "conf": 0.668
+        },
+        {
+          "text": "puedes",
+          "start": 49.64,
+          "end": 50.54,
+          "conf": 0.365
+        },
+        {
+          "text": "controlar",
+          "start": 50.54,
+          "end": 51.14,
+          "conf": 0.996
+        }
+      ]
+    },
+    {
+      "start": 51.66,
+      "end": 56.56,
+      "text": "Ni tu capacidad para poder volar",
+      "words": [
+        {
+          "text": "Ni",
+          "start": 51.66,
+          "end": 52.38,
+          "conf": 0.875
+        },
+        {
+          "text": "tu",
+          "start": 52.38,
+          "end": 52.58,
+          "conf": 0.537
+        },
+        {
+          "text": "capacidad",
+          "start": 52.58,
+          "end": 53.22,
+          "conf": 0.375
+        },
+        {
+          "text": "para",
+          "start": 53.22,
+          "end": 53.78,
+          "conf": 0.986
+        },
+        {
+          "text": "poder",
+          "start": 53.78,
+          "end": 55.18,
+          "conf": 0.997
+        },
+        {
+          "text": "volar",
+          "start": 55.18,
+          "end": 56.58,
+          "conf": 0.979
+        }
+      ]
+    },
+    {
+      "start": 56.58,
+      "end": 59.9,
+      "text": "Yo que no sea tan real,",
+      "words": [
+        {
+          "text": "Yo",
+          "start": 56.58,
+          "end": 57.26,
+          "conf": 0.258
+        },
+        {
+          "text": "que",
+          "start": 57.26,
+          "end": 57.7,
+          "conf": 0.433
+        },
+        {
+          "text": "no",
+          "start": 57.7,
+          "end": 58.14,
+          "conf": 0.775
+        },
+        {
+          "text": "sea",
+          "start": 58.14,
+          "end": 58.5,
+          "conf": 0.644
+        },
+        {
+          "text": "tan",
+          "start": 58.5,
+          "end": 58.92,
+          "conf": 0.415
+        },
+        {
+          "text": "real,",
+          "start": 58.92,
+          "end": 59.62,
+          "conf": 0.986
+        }
+      ]
+    },
+    {
+      "start": 60.12,
+      "end": 64.98,
+      "text": "ni de mí me senta tan particular.",
+      "words": [
+        {
+          "text": "ni",
+          "start": 60.12,
+          "end": 60.16,
+          "conf": 0.169
+        },
+        {
+          "text": "de",
+          "start": 60.16,
+          "end": 60.34,
+          "conf": 0.543
+        },
+        {
+          "text": "mí",
+          "start": 60.34,
+          "end": 60.66,
+          "conf": 0.307
+        },
+        {
+          "text": "me",
+          "start": 60.66,
+          "end": 60.86,
+          "conf": 0.712
+        },
+        {
+          "text": "senta",
+          "start": 60.86,
+          "end": 61.88,
+          "conf": 0.327
+        },
+        {
+          "text": "tan",
+          "start": 61.88,
+          "end": 62.54,
+          "conf": 0.981
+        },
+        {
+          "text": "particular.",
+          "start": 62.54,
+          "end": 64.7,
+          "conf": 0.99
+        }
+      ]
+    },
+    {
+      "start": 65.96,
+      "end": 70.22,
+      "text": "Como si lo era, yo quiero que él,",
+      "words": [
+        {
+          "text": "Como",
+          "start": 65.96,
+          "end": 66.64,
+          "conf": 0.745
+        },
+        {
+          "text": "si",
+          "start": 66.64,
+          "end": 66.94,
+          "conf": 0.707
+        },
+        {
+          "text": "lo",
+          "start": 66.94,
+          "end": 67.26,
+          "conf": 0.576
+        },
+        {
+          "text": "era,",
+          "start": 67.26,
+          "end": 67.96,
+          "conf": 0.65
+        },
+        {
+          "text": "yo",
+          "start": 68.18,
+          "end": 68.54,
+          "conf": 0.323
+        },
+        {
+          "text": "quiero",
+          "start": 68.54,
+          "end": 68.84,
+          "conf": 0.749
+        },
+        {
+          "text": "que",
+          "start": 68.84,
+          "end": 69.28,
+          "conf": 0.147
+        },
+        {
+          "text": "él,",
+          "start": 69.28,
+          "end": 69.96,
+          "conf": 0.376
+        }
+      ]
+    },
+    {
+      "start": 70.24,
+      "end": 72.4,
+      "text": "y de mí que él no sea.",
+      "words": [
+        {
+          "text": "y",
+          "start": 70.24,
+          "end": 70.46,
+          "conf": 0.601
+        },
+        {
+          "text": "de",
+          "start": 70.46,
+          "end": 70.74,
+          "conf": 0.535
+        },
+        {
+          "text": "mí",
+          "start": 70.74,
+          "end": 71.0,
+          "conf": 0.907
+        },
+        {
+          "text": "que",
+          "start": 71.0,
+          "end": 71.3,
+          "conf": 0.12
+        },
+        {
+          "text": "él",
+          "start": 71.3,
+          "end": 71.56,
+          "conf": 0.411
+        },
+        {
+          "text": "no",
+          "start": 71.56,
+          "end": 71.8,
+          "conf": 0.258
+        },
+        {
+          "text": "sea.",
+          "start": 71.8,
+          "end": 72.12,
+          "conf": 0.148
+        }
+      ]
+    },
+    {
+      "start": 73.18,
+      "end": 77.9,
+      "text": "Él está en su última parte de un mes,",
+      "words": [
+        {
+          "text": "Él",
+          "start": 73.18,
+          "end": 74.02,
+          "conf": 0.208
+        },
+        {
+          "text": "está",
+          "start": 74.02,
+          "end": 74.5,
+          "conf": 0.189
+        },
+        {
+          "text": "en",
+          "start": 74.5,
+          "end": 75.08,
+          "conf": 0.352
+        },
+        {
+          "text": "su",
+          "start": 75.08,
+          "end": 75.52,
+          "conf": 0.158
+        },
+        {
+          "text": "última",
+          "start": 75.52,
+          "end": 76.02,
+          "conf": 0.423
+        },
+        {
+          "text": "parte",
+          "start": 76.02,
+          "end": 76.62,
+          "conf": 0.54
+        },
+        {
+          "text": "de",
+          "start": 76.62,
+          "end": 77.0,
+          "conf": 0.533
+        },
+        {
+          "text": "un",
+          "start": 77.0,
+          "end": 77.3,
+          "conf": 0.413
+        },
+        {
+          "text": "mes,",
+          "start": 77.3,
+          "end": 77.92,
+          "conf": 0.526
+        }
+      ]
+    },
+    {
+      "start": 77.92,
+      "end": 92.1,
+      "text": "Si yo pudiera elegir,",
+      "words": [
+        {
+          "text": "Si",
+          "start": 77.92,
+          "end": 78.9,
+          "conf": 0.151
+        },
+        {
+          "text": "yo",
+          "start": 78.9,
+          "end": 79.48,
+          "conf": 0.308
+        },
+        {
+          "text": "pudiera",
+          "start": 79.48,
+          "end": 89.46,
+          "conf": 0.857
+        },
+        {
+          "text": "elegir,",
+          "start": 89.46,
+          "end": 91.82,
+          "conf": 0.985
+        }
+      ]
+    },
+    {
+      "start": 92.14,
+      "end": 98.9,
+      "text": "si esto es la última vez, la última vez de partir.",
+      "words": [
+        {
+          "text": "si",
+          "start": 92.14,
+          "end": 92.66,
+          "conf": 0.502
+        },
+        {
+          "text": "esto",
+          "start": 92.66,
+          "end": 93.24,
+          "conf": 0.034
+        },
+        {
+          "text": "es",
+          "start": 93.24,
+          "end": 93.8,
+          "conf": 0.273
+        },
+        {
+          "text": "la",
+          "start": 93.8,
+          "end": 94.16,
+          "conf": 0.908
+        },
+        {
+          "text": "última",
+          "start": 94.16,
+          "end": 95.02,
+          "conf": 0.956
+        },
+        {
+          "text": "vez,",
+          "start": 95.02,
+          "end": 95.74,
+          "conf": 0.987
+        },
+        {
+          "text": "la",
+          "start": 95.78,
+          "end": 96.18,
+          "conf": 0.629
+        },
+        {
+          "text": "última",
+          "start": 96.18,
+          "end": 96.72,
+          "conf": 0.908
+        },
+        {
+          "text": "vez",
+          "start": 96.72,
+          "end": 97.36,
+          "conf": 0.989
+        },
+        {
+          "text": "de",
+          "start": 97.36,
+          "end": 97.9,
+          "conf": 0.378
+        },
+        {
+          "text": "partir.",
+          "start": 97.9,
+          "end": 98.62,
+          "conf": 0.513
+        }
+      ]
+    },
+    {
+      "start": 113.38,
+      "end": 114.76,
+      "text": "Música",
+      "words": [
+        {
+          "text": "Música",
+          "start": 113.38,
+          "end": 114.78,
+          "conf": 0.361
+        }
+      ]
+    },
+    {
+      "start": 114.78,
+      "end": 117.28,
+      "text": "Música",
+      "words": [
+        {
+          "text": "Música",
+          "start": 114.78,
+          "end": 117.3,
+          "conf": 0.497
+        }
+      ]
+    },
+    {
+      "start": 117.3,
+      "end": 117.5,
+      "text": "Música",
+      "words": [
+        {
+          "text": "Música",
+          "start": 117.3,
+          "end": 117.52,
+          "conf": 0.694
+        }
+      ]
+    },
+    {
+      "start": 117.52,
+      "end": 120.58,
+      "text": "Música",
+      "words": [
+        {
+          "text": "Música",
+          "start": 117.52,
+          "end": 120.3,
+          "conf": 0.835
+        }
+      ]
+    },
+    {
+      "start": 136.5,
+      "end": 137.88,
+      "text": "Música",
+      "words": [
+        {
+          "text": "Música",
+          "start": 136.5,
+          "end": 137.9,
+          "conf": 0.924
+        }
+      ]
+    },
+    {
+      "start": 137.9,
+      "end": 141.2,
+      "text": "y a mí recuerdo como ya,",
+      "words": [
+        {
+          "text": "y",
+          "start": 137.9,
+          "end": 138.46,
+          "conf": 0.448
+        },
+        {
+          "text": "a",
+          "start": 138.46,
+          "end": 138.68,
+          "conf": 0.381
+        },
+        {
+          "text": "mí",
+          "start": 138.68,
+          "end": 138.86,
+          "conf": 0.731
+        },
+        {
+          "text": "recuerdo",
+          "start": 138.86,
+          "end": 139.52,
+          "conf": 0.728
+        },
+        {
+          "text": "como",
+          "start": 139.52,
+          "end": 140.1,
+          "conf": 0.35
+        },
+        {
+          "text": "ya,",
+          "start": 140.1,
+          "end": 140.92,
+          "conf": 0.865
+        }
+      ]
+    },
+    {
+      "start": 141.34,
+      "end": 143.12,
+      "text": "él fue,",
+      "words": [
+        {
+          "text": "él",
+          "start": 141.34,
+          "end": 142.16,
+          "conf": 0.059
+        },
+        {
+          "text": "fue,",
+          "start": 142.16,
+          "end": 142.84,
+          "conf": 0.826
+        }
+      ]
+    },
+    {
+      "start": 143.32,
+      "end": 145.92,
+      "text": "como capaz de tenerle,",
+      "words": [
+        {
+          "text": "como",
+          "start": 143.32,
+          "end": 143.64,
+          "conf": 0.657
+        },
+        {
+          "text": "capaz",
+          "start": 143.64,
+          "end": 144.44,
+          "conf": 0.215
+        },
+        {
+          "text": "de",
+          "start": 144.44,
+          "end": 145.04,
+          "conf": 0.821
+        },
+        {
+          "text": "tenerle,",
+          "start": 145.04,
+          "end": 145.94,
+          "conf": 0.185
+        }
+      ]
+    },
+    {
+      "start": 145.94,
+      "end": 148.24,
+      "text": "de tenerlo a,",
+      "words": [
+        {
+          "text": "de",
+          "start": 145.94,
+          "end": 146.52,
+          "conf": 0.046
+        },
+        {
+          "text": "tenerlo",
+          "start": 146.52,
+          "end": 147.36,
+          "conf": 0.554
+        },
+        {
+          "text": "a,",
+          "start": 147.36,
+          "end": 147.96,
+          "conf": 0.407
+        }
+      ]
+    },
+    {
+      "start": 148.3,
+      "end": 150.0,
+      "text": "nuestra mente,",
+      "words": [
+        {
+          "text": "nuestra",
+          "start": 148.3,
+          "end": 148.98,
+          "conf": 0.213
+        },
+        {
+          "text": "mente,",
+          "start": 148.98,
+          "end": 149.96,
+          "conf": 0.988
+        }
+      ]
+    },
+    {
+      "start": 150.02,
+      "end": 153.1,
+      "text": "tu y todo el mundo.",
+      "words": [
+        {
+          "text": "tu",
+          "start": 150.02,
+          "end": 150.78,
+          "conf": 0.34
+        },
+        {
+          "text": "y",
+          "start": 150.78,
+          "end": 151.32,
+          "conf": 0.127
+        },
+        {
+          "text": "todo",
+          "start": 151.32,
+          "end": 151.98,
+          "conf": 0.323
+        },
+        {
+          "text": "el",
+          "start": 151.98,
+          "end": 152.76,
+          "conf": 0.232
+        },
+        {
+          "text": "mundo.",
+          "start": 152.76,
+          "end": 152.82,
+          "conf": 0.396
+        }
+      ]
+    },
+    {
+      "start": 227.9,
+      "end": 232.98,
+      "text": "y una capacidad para poder volar.",
+      "words": [
+        {
+          "text": "y",
+          "start": 227.9,
+          "end": 228.1,
+          "conf": 0.077
+        },
+        {
+          "text": "una",
+          "start": 228.1,
+          "end": 228.5,
+          "conf": 0.143
+        },
+        {
+          "text": "capacidad",
+          "start": 228.5,
+          "end": 229.2,
+          "conf": 0.909
+        },
+        {
+          "text": "para",
+          "start": 229.2,
+          "end": 229.9,
+          "conf": 0.987
+        },
+        {
+          "text": "poder",
+          "start": 229.9,
+          "end": 231.2,
+          "conf": 0.981
+        },
+        {
+          "text": "volar.",
+          "start": 231.2,
+          "end": 232.7,
+          "conf": 0.929
+        }
+      ]
+    },
+    {
+      "start": 233.28,
+      "end": 237.74,
+      "text": "Quiero que no seas real y que el tiempo te da",
+      "words": [
+        {
+          "text": "Quiero",
+          "start": 233.28,
+          "end": 233.32,
+          "conf": 0.525
+        },
+        {
+          "text": "que",
+          "start": 233.32,
+          "end": 233.68,
+          "conf": 0.752
+        },
+        {
+          "text": "no",
+          "start": 233.68,
+          "end": 234.14,
+          "conf": 0.178
+        },
+        {
+          "text": "seas",
+          "start": 234.14,
+          "end": 234.78,
+          "conf": 0.101
+        },
+        {
+          "text": "real",
+          "start": 234.78,
+          "end": 235.5,
+          "conf": 0.672
+        },
+        {
+          "text": "y",
+          "start": 235.5,
+          "end": 235.94,
+          "conf": 0.324
+        },
+        {
+          "text": "que",
+          "start": 235.94,
+          "end": 236.12,
+          "conf": 0.313
+        },
+        {
+          "text": "el",
+          "start": 236.12,
+          "end": 236.28,
+          "conf": 0.168
+        },
+        {
+          "text": "tiempo",
+          "start": 236.28,
+          "end": 236.82,
+          "conf": 0.137
+        },
+        {
+          "text": "te",
+          "start": 236.82,
+          "end": 237.16,
+          "conf": 0.223
+        },
+        {
+          "text": "da",
+          "start": 237.16,
+          "end": 237.76,
+          "conf": 0.354
+        }
+      ]
+    },
+    {
+      "start": 237.76,
+      "end": 242.14,
+      "text": "que nada más para ti volará nada más.",
+      "words": [
+        {
+          "text": "que",
+          "start": 237.76,
+          "end": 238.16,
+          "conf": 0.396
+        },
+        {
+          "text": "nada",
+          "start": 238.16,
+          "end": 238.42,
+          "conf": 0.292
+        },
+        {
+          "text": "más",
+          "start": 238.42,
+          "end": 238.76,
+          "conf": 0.55
+        },
+        {
+          "text": "para",
+          "start": 238.76,
+          "end": 238.98,
+          "conf": 0.386
+        },
+        {
+          "text": "ti",
+          "start": 238.98,
+          "end": 239.58,
+          "conf": 0.851
+        },
+        {
+          "text": "volará",
+          "start": 239.58,
+          "end": 241.08,
+          "conf": 0.393
+        },
+        {
+          "text": "nada",
+          "start": 241.08,
+          "end": 241.54,
+          "conf": 0.132
+        },
+        {
+          "text": "más.",
+          "start": 241.54,
+          "end": 241.86,
+          "conf": 0.936
+        }
+      ]
+    },
+    {
+      "start": 242.26,
+      "end": 245.56,
+      "text": "Como que yo verá que el miedo vive",
+      "words": [
+        {
+          "text": "Como",
+          "start": 242.26,
+          "end": 242.6,
+          "conf": 0.764
+        },
+        {
+          "text": "que",
+          "start": 242.6,
+          "end": 242.98,
+          "conf": 0.205
+        },
+        {
+          "text": "yo",
+          "start": 242.98,
+          "end": 243.32,
+          "conf": 0.444
+        },
+        {
+          "text": "verá",
+          "start": 243.32,
+          "end": 244.08,
+          "conf": 0.424
+        },
+        {
+          "text": "que",
+          "start": 244.08,
+          "end": 244.3,
+          "conf": 0.72
+        },
+        {
+          "text": "el",
+          "start": 244.3,
+          "end": 244.54,
+          "conf": 0.232
+        },
+        {
+          "text": "miedo",
+          "start": 244.54,
+          "end": 244.84,
+          "conf": 0.235
+        },
+        {
+          "text": "vive",
+          "start": 244.84,
+          "end": 245.58,
+          "conf": 0.143
+        }
+      ]
+    },
+    {
+      "start": 245.58,
+      "end": 250.92,
+      "text": "y a mí te cuento como ya se fue.",
+      "words": [
+        {
+          "text": "y",
+          "start": 245.58,
+          "end": 246.42,
+          "conf": 0.612
+        },
+        {
+          "text": "a",
+          "start": 246.42,
+          "end": 246.72,
+          "conf": 0.335
+        },
+        {
+          "text": "mí",
+          "start": 246.72,
+          "end": 246.9,
+          "conf": 0.601
+        },
+        {
+          "text": "te",
+          "start": 246.9,
+          "end": 247.2,
+          "conf": 0.253
+        },
+        {
+          "text": "cuento",
+          "start": 247.2,
+          "end": 247.54,
+          "conf": 0.482
+        },
+        {
+          "text": "como",
+          "start": 247.54,
+          "end": 248.14,
+          "conf": 0.453
+        },
+        {
+          "text": "ya",
+          "start": 248.14,
+          "end": 249.04,
+          "conf": 0.542
+        },
+        {
+          "text": "se",
+          "start": 249.04,
+          "end": 250.02,
+          "conf": 0.404
+        },
+        {
+          "text": "fue.",
+          "start": 250.02,
+          "end": 250.64,
+          "conf": 0.703
+        }
+      ]
+    },
+    {
+      "start": 251.34,
+      "end": 255.6,
+      "text": "Somos capazes de tener su propio reto",
+      "words": [
+        {
+          "text": "Somos",
+          "start": 251.34,
+          "end": 251.82,
+          "conf": 0.586
+        },
+        {
+          "text": "capazes",
+          "start": 251.82,
+          "end": 252.8,
+          "conf": 0.591
+        },
+        {
+          "text": "de",
+          "start": 252.8,
+          "end": 253.32,
+          "conf": 0.991
+        },
+        {
+          "text": "tener",
+          "start": 253.32,
+          "end": 253.64,
+          "conf": 0.38
+        },
+        {
+          "text": "su",
+          "start": 253.64,
+          "end": 254.2,
+          "conf": 0.075
+        },
+        {
+          "text": "propio",
+          "start": 254.2,
+          "end": 254.54,
+          "conf": 0.109
+        },
+        {
+          "text": "reto",
+          "start": 254.54,
+          "end": 255.62,
+          "conf": 0.628
+        }
+      ]
+    },
+    {
+      "start": 255.62,
+      "end": 260.1,
+      "text": "¡Se cae el hielo en tu hueso!",
+      "words": [
+        {
+          "text": "¡Se",
+          "start": 255.62,
+          "end": 256.64,
+          "conf": 0.03
+        },
+        {
+          "text": "cae",
+          "start": 256.64,
+          "end": 257.0,
+          "conf": 0.336
+        },
+        {
+          "text": "el",
+          "start": 257.0,
+          "end": 257.46,
+          "conf": 0.131
+        },
+        {
+          "text": "hielo",
+          "start": 257.46,
+          "end": 257.96,
+          "conf": 0.589
+        },
+        {
+          "text": "en",
+          "start": 257.96,
+          "end": 258.4,
+          "conf": 0.433
+        },
+        {
+          "text": "tu",
+          "start": 258.4,
+          "end": 258.72,
+          "conf": 0.482
+        },
+        {
+          "text": "hueso!",
+          "start": 258.72,
+          "end": 259.82,
+          "conf": 0.699
+        }
+      ]
+    }
+  ]
+}

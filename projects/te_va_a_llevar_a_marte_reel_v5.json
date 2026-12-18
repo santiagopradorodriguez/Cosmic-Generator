@@ -1,0 +1,57 @@
+{
+  "schema_version": "5.2",
+  "preset": "martian_dusk",
+  "project": {
+    "artist": "Rebeldia Cosmica",
+    "title": "Te va a llevar a Marte",
+    "audio_path": "/home/santiago/Música/EP Te va a llevar a Marte oficial/Te va a llevar a Marte - Master.flac",
+    "cover_art_path": "assets/ep_marte/portada_ep_te_va_a_llevar_a_marte.jpg",
+    "lyrics_path": "presets_json/te_va_a_llevar_a_marte_whisper_medium.json",
+    "output_dir": "RENDERS/ep_marte_te_va_a_llevar_a_marte",
+    "seed": 324
+  },
+  "palette": {
+    "mode": "explicit",
+    "base_bg": "#0B0402",
+    "primary": "#FF5A1F",
+    "secondary": "#C43E14",
+    "accent": "#2EC4B6",
+    "text_color": "#FFF5EB"
+  },
+  "typography": {
+    "enabled": true,
+    "mode": "kinetic",
+    "primary_font": "geometric_bold",
+    "hero_font": "editorial_italic",
+    "light_font": "editorial_clean",
+    "case": "upper",
+    "tracking": 0.11,
+    "max_lines": 3
+  },
+  "direction": {
+    "autonomous": true
+  },
+  "exports": {
+    "reel_9x16": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "lyrics": true,
+      "outro_card": true,
+      "crf": 18,
+      "maxrate": "12M",
+      "audio": true
+    },
+    "reel_preview": {
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "duration": 16.0,
+      "lyrics": true,
+      "outro_card": true,
+      "crf": 21,
+      "maxrate": "5M",
+      "audio": true
+    }
+  }
+}

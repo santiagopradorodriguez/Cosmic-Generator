@@ -167,35 +167,123 @@ def draw_outro_card_overlay(
 
     if has_cover:
         try:
-            cov = Image.open(cover_path).convert("RGBA").resize((cover_sz, cover_sz), Image.Resampling.LANCZOS)
+            raw_cov = Image.open(cover_path).convert("RGBA")
+            rw, rh = raw_cov.size
+            if is_portrait:
+                max_cw = int(w * 0.72)
+                max_ch = int(h * 0.28)
+            else:
+                max_cw = int(w * 0.36)
+                max_ch = int(h * 0.42)
+            scale_c = min(max_cw / float(max(1, rw)), max_ch / float(max(1, rh)))
+            cw_px = max(32, int(round(rw * scale_c)))
+            ch_px = max(32, int(round(rh * scale_c)))
+            cov = raw_cov.resize((cw_px, ch_px), Image.Resampling.LANCZOS)
             if a < 1.0:
                 r, g, b, ca = cov.split()
                 ca = ca.point(lambda p: int(round(p * a)))
                 cov = Image.merge("RGBA", (r, g, b, ca))
-            cx = card_cx - cover_sz // 2
+            total_h = ch_px + gap_cover + th + gap_text + ah
+            cur_y = max(safe_top, min(safe_bottom - total_h, (safe_top + safe_bottom - total_h) // 2))
+            cx = card_cx - cw_px // 2
             overlay.paste(cov, (cx, cur_y), cov)
             draw.rectangle(
-                (cx - 2, cur_y - 2, cx + cover_sz + 2, cur_y + cover_sz + 2),
-                outline=(57, 255, 20, int(round(170 * a))),
+                (cx - 2, cur_y - 2, cx + cw_px + 2, cur_y + ch_px + 2),
+                outline=(240, 235, 225, int(round(135 * a))),
                 width=2,
             )
-            cur_y += cover_sz + gap_cover
+            cur_y += ch_px + gap_cover
         except Exception:
             pass
 
     tx = card_cx - tw // 2
-    draw.text((tx, cur_y), title_str, font=f_title, fill=(242, 255, 244, int(round(255 * a))))
+    draw.text((tx, cur_y), title_str, font=f_title, fill=(248, 248, 250, int(round(255 * a))))
     cur_y += th + gap_text
 
     if artist_str:
         ax = card_cx - aw // 2
-        draw.text((ax, cur_y), artist_str, font=f_artist, fill=(108, 255, 130, int(round(225 * a))))
+        draw.text((ax, cur_y), artist_str, font=f_artist, fill=(215, 218, 226, int(round(225 * a))))
 
     ov_np = np.array(overlay, dtype=np.float32)
     ov_a = ov_np[:, :, 3:4] / 255.0
     ov_bgr = ov_np[:, :, [2, 1, 0]]
     out = frame_bgr.astype(np.float32) * (1.0 - ov_a) + ov_bgr * ov_a
     return np.clip(out, 0, 255).astype(np.uint8)
+
+
+_EYE_STING_CACHE: dict[tuple[str, int, int], list[np.ndarray]] = {}
+
+
+def draw_black_eye_sting_frame(
+    width: int,
+    height: int,
+    sting_t: float,
+    sting_duration: float = 2.4,
+    video_path: str | None = None,
+    fallback_logo_path: str | None = None,
+) -> np.ndarray:
+    """Renders a pure black (#000000) studio end-slate with the animated rotating-hypercube
+    Rebeldia Cosmica eye watermark (no borders, smooth fade-in and fade-out)."""
+    import os
+    import cv2
+
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    vid_p = video_path or os.path.join(repo_root, "assets", "branding", "rebeldia_cosmica_eye_sting.mp4")
+    logo_p = fallback_logo_path or os.path.join(repo_root, "assets", "branding", "rebeldia_cosmica_logo_clean.png")
+
+    t_clamped = max(0.0, float(sting_t))
+    dur = max(0.5, float(sting_duration))
+    fade_in = min(1.0, t_clamped / 0.45)
+    fade_out = min(1.0, max(0.0, (dur - t_clamped) / 0.35))
+    env = float(np.clip(min(fade_in, fade_out), 0.0, 1.0))
+
+    canvas = np.zeros((height, width, 3), dtype=np.uint8)
+    if env <= 0.005:
+        return canvas
+
+    frame_raw = None
+    if vid_p and os.path.isfile(vid_p):
+        key = (vid_p, width, height)
+        frames = _EYE_STING_CACHE.get(key)
+        if frames is None:
+            frames = []
+            cap = cv2.VideoCapture(vid_p)
+            while True:
+                ok, fr = cap.read()
+                if not ok:
+                    break
+                fh, fw = fr.shape[:2]
+                # Fit cleanly onto pure black canvas preserving aspect ratio
+                sc = min(width / float(fw), height / float(fh))
+                nw, nh = max(2, int(round(fw * sc))), max(2, int(round(fh * sc)))
+                resized = cv2.resize(fr, (nw, nh), interpolation=cv2.INTER_AREA)
+                blk = np.zeros((height, width, 3), dtype=np.uint8)
+                ox, oy = (width - nw) // 2, (height - nh) // 2
+                blk[oy:oy + nh, ox:ox + nw] = resized
+                # Clamp near-black compression noise strictly to pure #000000
+                blk[blk.max(axis=2) < 10] = 0
+                frames.append(blk)
+            cap.release()
+            if frames:
+                _EYE_STING_CACHE[key] = frames
+        if frames:
+            idx = int(round(t_clamped * 24.0)) % len(frames)
+            frame_raw = frames[idx]
+
+    if frame_raw is None and logo_p and os.path.isfile(logo_p):
+        im = cv2.imread(logo_p)
+        if im is not None:
+            sz = int(min(width, height) * 0.62)
+            rs = cv2.resize(im, (sz, sz), interpolation=cv2.INTER_AREA)
+            blk = np.zeros((height, width, 3), dtype=np.uint8)
+            ox, oy = (width - sz) // 2, (height - sz) // 2
+            blk[oy:oy + sz, ox:ox + sz] = rs
+            frame_raw = blk
+
+    if frame_raw is None:
+        return canvas
+
+    return np.clip(frame_raw.astype(np.float32) * env, 0, 255).astype(np.uint8)
 
 
 def render_single_engine_layer(

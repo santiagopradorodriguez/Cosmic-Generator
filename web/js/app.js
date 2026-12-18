@@ -88,6 +88,7 @@ function updateProjectUI() {
   $('btnRenderMaster').disabled = !hasProj || appState.busy;
   $('btnRenderPack').disabled = !hasProj || appState.busy;
   $('btnExportConfig').disabled = !hasProj || appState.busy;
+  $('btnExportColab').disabled = !hasProj || appState.busy;
 
   if (!p) {
     $('activeProjectTitle').textContent = 'Ningun proyecto activo';
@@ -298,6 +299,37 @@ async function runRender(targetName) {
   }
 }
 
+async function exportColabNotebook() {
+  if (!appState.current) return;
+  try {
+    const seedVal = $('inputSeed').value.trim();
+    const opts = {
+      target: 'reel_9x16',
+      art_mode: $('selectArtMode').value,
+      neon: $('selectNeon').value,
+      preset: $('selectPreset').value,
+      enable_hybrids: $('toggleHybrids').checked,
+      lyrics_mode: $('selectLyricsMode').value,
+      no_lyrics: $('toggleNoLyrics').checked,
+      outro_card: $('toggleOutroCard').checked,
+      seed: seedVal ? parseInt(seedVal, 10) : null,
+      workers: parseInt($('inputWorkers').value, 10) || 4,
+    };
+    const blob = await StudioAPI.exportColabNotebook(appState.current.id, opts);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${appState.current.id}_colab_gpu.ipynb`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Cuaderno Colab GPU (.ipynb) generado con tus parametros!', 'success');
+  } catch (err) {
+    showToast(`Error generando cuaderno Colab: ${err.message}`, 'error');
+  }
+}
+
 async function exportProjectConfig() {
   if (!appState.current) return;
   try {
@@ -410,6 +442,7 @@ async function boot() {
   $('btnRenderMaster').onclick = () => runRender('master_16x9');
   $('btnRenderPack').onclick = () => runRender('all');
   $('btnExportConfig').onclick = exportProjectConfig;
+  $('btnExportColab').onclick = exportColabNotebook;
   $('inputWorkers').oninput = (e) => { $('lblWorkers').textContent = `${e.target.value} workers`; };
 }
 

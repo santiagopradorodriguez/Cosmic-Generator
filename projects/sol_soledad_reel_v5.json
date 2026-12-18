@@ -1,22 +1,22 @@
 {
-  "schema_version": "5.0",
-  "preset": "auto",
+  "schema_version": "5.2",
+  "preset": "solar_emerald",
   "project": {
     "artist": "Rebeldia Cosmica",
     "title": "Sol Soledad",
     "audio_path": "/home/santiago/Música/EP Te va a llevar a Marte oficial/Sol Soledad - Master.flac",
-    "cover_art_path": "assets/branding/rebeldia_cosmica_logo_clean.png",
-    "lyrics_path": "presets_json/sol_soledad_whisper_lyrics.json",
-    "output_dir": "RENDERS/sol_soledad_v5",
+    "cover_art_path": "assets/ep_marte/portada_ep_te_va_a_llevar_a_marte.jpg",
+    "lyrics_path": "presets_json/sol_soledad_whisper_medium.json",
+    "output_dir": "RENDERS/ep_marte_sol_soledad",
     "seed": 108
   },
   "palette": {
     "mode": "explicit",
-    "base_bg": "#030503",
-    "primary": "#39FF14",
-    "secondary": "#0C6B2E",
-    "accent": "#00FF9D",
-    "text_color": "#F2FFF4"
+    "base_bg": "#030804",
+    "primary": "#2EE86C",
+    "secondary": "#0C6639",
+    "accent": "#F4C430",
+    "text_color": "#F0FFF4"
   },
   "typography": {
     "enabled": true,
@@ -30,14 +30,6 @@
   },
   "direction": {
     "autonomous": true
-  },
-  "postfx": {
-    "film_grain": 0.032,
-    "vignette": 0.28,
-    "bloom_strength": 0.56,
-    "atmosphere_glow": 0.16,
-    "chromatic_aberration": 0.12,
-    "neon_vibrancy": 1.44
   },
   "exports": {
     "reel_9x16": {
@@ -54,7 +46,7 @@
       "width": 540,
       "height": 960,
       "fps": 24,
-      "duration": 15.0,
+      "duration": 16.0,
       "lyrics": true,
       "outro_card": true,
       "crf": 21,

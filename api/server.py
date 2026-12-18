@@ -303,6 +303,53 @@ def api_patch_scene(project_id: str, scene_idx: int, req: ScenePatchRequest):
         raise HTTPException(status_code=404, detail=str(exc))
 
 
+@app.post("/api/projects/{project_id}/export-colab-notebook")
+def api_export_colab_notebook(project_id: str, req: RenderRequest = RenderRequest()):
+    try:
+        meta = service.get_project(project_id)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Proyecto no encontrado")
+
+    from pipeline.colab_bridge import build_colab_notebook_dict
+    from pipeline.config_presets import slugify
+
+    segs = []
+    lrc_p = meta.get("active_lyrics_path") or meta.get("lyrics_path")
+    if lrc_p and os.path.isfile(lrc_p):
+        try:
+            raw_l = json.load(open(lrc_p, "r", encoding="utf-8"))
+            segs = raw_l.get("segments", raw_l) if isinstance(raw_l, dict) else (raw_l if isinstance(raw_l, list) else [])
+        except Exception:
+            segs = []
+
+    nb = build_colab_notebook_dict(
+        title=str(meta.get("title") or "Untitled"),
+        artist=str(meta.get("artist") or "Rebeldia Cosmica"),
+        preset=req.preset,
+        target=req.target,
+        art_mode=req.art_mode,
+        neon=req.neon,
+        outro_card=req.outro_card,
+        use_ai_director=True,
+        director_model="gemini-4-helium",
+        whisper_model="large-v3-turbo",
+        lyrics_segments=segs,
+        audio_filename=os.path.basename(meta.get("audio_path") or ""),
+        start_sec=req.start_sec,
+        duration=req.duration,
+        seed=req.seed if req.seed is not None else meta.get("seed"),
+        enable_hybrids=req.enable_hybrids,
+        no_lyrics=req.no_lyrics,
+    )
+    slug = slugify(meta.get("title") or project_id)
+    body = json.dumps(nb, indent=2, ensure_ascii=False)
+    return Response(
+        content=body,
+        media_type="application/x-ipynb+json",
+        headers={"Content-Disposition": f'attachment; filename="{slug}_colab_gpu.ipynb"'},
+    )
+
+
 @app.post("/api/projects/{project_id}/scenes/{scene_idx}/snapshot")
 def api_scene_snapshot(project_id: str, scene_idx: int, req: SnapshotRequest = SnapshotRequest()):
     try:

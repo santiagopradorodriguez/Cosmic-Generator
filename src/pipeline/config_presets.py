@@ -53,10 +53,18 @@ def resolve_palette_and_postfx(
     postfx_cfg = dict(cfg.get("postfx", {}))
     has_cover = bool(cover_path and os.path.exists(cover_path))
 
+    has_explicit_pal = bool(
+        pal_cfg.get("mode") == "explicit"
+        or (pal_cfg.get("primary") and pal_cfg.get("base_bg"))
+    )
+
     if p_choice in COMMERCIAL_PRESETS:
         p_def = COMMERCIAL_PRESETS[p_choice]
         pal_cfg = {**p_def["palette"], **pal_cfg}
         postfx_cfg = {**p_def["postfx"], **postfx_cfg}
+    elif has_explicit_pal:
+        # Preserve explicit song palette (never overwrite with auto_color!)
+        pal_cfg = dict(pal_cfg)
     elif has_cover and (pal_cfg.get("extract_from_cover") or pal_cfg.get("mode") == "cover_auto"):
         pal_cfg = {**extract_palette_from_cover(cover_path), **pal_cfg}
     else:

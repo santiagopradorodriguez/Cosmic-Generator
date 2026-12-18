@@ -28,6 +28,7 @@ from core.palette_engine import LockedPaletteEngine
 from core.video_utils import FFmpegPipeWriter, get_ffmpeg_executable
 from pipeline.config_presets import resolve_target_spec, slugify
 from pipeline.frame_engine import (
+    draw_black_eye_sting_frame,
     draw_discreet_watermark,
     draw_outro_card_overlay,
     render_frame_v3,
@@ -308,14 +309,40 @@ def _render_frame_range_internal(
                 frame = draw_discreet_watermark(frame, watermark)
 
             if outro_card and not is_canvas_loop and t_sec >= outro_start_sec:
-                outro_alpha = min(1.0, max(0.0, (t_sec - outro_start_sec) / 0.6))
-                frame = draw_outro_card_overlay(
-                    frame,
-                    title=outro_title,
-                    artist=outro_artist,
-                    cover_path=cover_art_path,
-                    alpha=outro_alpha,
-                )
+                dt_o = float(t_sec - outro_start_sec)
+                if H > W:
+                    # 2-Beat Vertical Reel Outro (4.2s total):
+                    # Beat 1 [0.0s .. 1.8s]: EP Cover Card -> fades cleanly to black
+                    # Beat 2 [1.8s .. 4.2s]: Pure #000000 black screen + animated Rebeldia Cosmica eye watermark sting
+                    if dt_o < 1.8:
+                        in_a = min(1.0, max(0.0, dt_o / 0.45))
+                        card_fr = draw_outro_card_overlay(
+                            frame,
+                            title=outro_title,
+                            artist=outro_artist,
+                            cover_path=cover_art_path,
+                            alpha=in_a,
+                        )
+                        if dt_o > 1.40:
+                            fade_blk = min(1.0, max(0.0, (dt_o - 1.40) / 0.40))
+                            frame = np.clip(card_fr.astype(np.float32) * (1.0 - fade_blk), 0, 255).astype(np.uint8)
+                        else:
+                            frame = card_fr
+                    else:
+                        frame = draw_black_eye_sting_frame(
+                            W, H,
+                            sting_t=dt_o - 1.8,
+                            sting_duration=2.4,
+                        )
+                else:
+                    outro_alpha = min(1.0, max(0.0, dt_o / 0.6))
+                    frame = draw_outro_card_overlay(
+                        frame,
+                        title=outro_title,
+                        artist=outro_artist,
+                        cover_path=cover_art_path,
+                        alpha=outro_alpha,
+                    )
 
             prev_engine = eng
 
@@ -465,7 +492,8 @@ def render_target_modular(
         resolved_art_mode = str(plan.get("art_mode_hint", "cinema_hdr"))
     en_hyb = bool(overrides.get("enable_hybrids", True))
     outro_card = bool(overrides.get("outro_card", False))
-    outro_start_sec = max(start_sec, (start_sec + dur_sec) - 3.0)
+    outro_dur = 4.2 if (H > W and dur_sec >= 8.0) else 3.0
+    outro_start_sec = max(start_sec, (start_sec + dur_sec) - outro_dur)
     outro_title = str(proj_meta.get("title", "") or "")
     outro_artist = str(proj_meta.get("artist", "") or "")
 

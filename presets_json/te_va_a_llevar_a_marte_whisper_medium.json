@@ -1,0 +1,1170 @@
+{
+  "source": "faster_whisper_medium_es",
+  "track": "Te va a llevar a Marte",
+  "stems_method": "dsp_fallback",
+  "segments": [
+    {
+      "start": 4.72,
+      "end": 13.82,
+      "text": "Y quiero contarte, una historia que te va a llevar a Marte,",
+      "words": [
+        {
+          "text": "Y",
+          "start": 4.72,
+          "end": 5.48,
+          "conf": 0.045
+        },
+        {
+          "text": "quiero",
+          "start": 5.48,
+          "end": 6.24,
+          "conf": 0.037
+        },
+        {
+          "text": "contarte,",
+          "start": 6.24,
+          "end": 8.12,
+          "conf": 0.787
+        },
+        {
+          "text": "una",
+          "start": 9.1,
+          "end": 9.14,
+          "conf": 0.68
+        },
+        {
+          "text": "historia",
+          "start": 9.14,
+          "end": 9.64,
+          "conf": 0.993
+        },
+        {
+          "text": "que",
+          "start": 9.64,
+          "end": 9.94,
+          "conf": 0.982
+        },
+        {
+          "text": "te",
+          "start": 9.94,
+          "end": 10.3,
+          "conf": 0.979
+        },
+        {
+          "text": "va",
+          "start": 10.3,
+          "end": 10.66,
+          "conf": 0.578
+        },
+        {
+          "text": "a",
+          "start": 10.66,
+          "end": 10.72,
+          "conf": 0.925
+        },
+        {
+          "text": "llevar",
+          "start": 10.72,
+          "end": 11.12,
+          "conf": 0.044
+        },
+        {
+          "text": "a",
+          "start": 11.12,
+          "end": 11.4,
+          "conf": 0.891
+        },
+        {
+          "text": "Marte,",
+          "start": 11.4,
+          "end": 13.54,
+          "conf": 0.493
+        }
+      ]
+    },
+    {
+      "start": 13.9,
+      "end": 20.34,
+      "text": "y para seguir, no vas a estar aquí.",
+      "words": [
+        {
+          "text": "y",
+          "start": 13.9,
+          "end": 14.04,
+          "conf": 0.72
+        },
+        {
+          "text": "para",
+          "start": 14.04,
+          "end": 14.38,
+          "conf": 0.97
+        },
+        {
+          "text": "seguir,",
+          "start": 14.38,
+          "end": 16.7,
+          "conf": 0.894
+        },
+        {
+          "text": "no",
+          "start": 18.48,
+          "end": 18.64,
+          "conf": 0.153
+        },
+        {
+          "text": "vas",
+          "start": 18.64,
+          "end": 19.12,
+          "conf": 0.231
+        },
+        {
+          "text": "a",
+          "start": 19.12,
+          "end": 19.46,
+          "conf": 0.952
+        },
+        {
+          "text": "estar",
+          "start": 19.46,
+          "end": 19.68,
+          "conf": 0.76
+        },
+        {
+          "text": "aquí.",
+          "start": 19.68,
+          "end": 20.06,
+          "conf": 0.963
+        }
+      ]
+    },
+    {
+      "start": 25.28,
+      "end": 37.4,
+      "text": "Mira lo que se hace, se acarabe de invierno,",
+      "words": [
+        {
+          "text": "Mira",
+          "start": 25.28,
+          "end": 26.28,
+          "conf": 0.021
+        },
+        {
+          "text": "lo",
+          "start": 26.28,
+          "end": 26.68,
+          "conf": 0.441
+        },
+        {
+          "text": "que",
+          "start": 26.68,
+          "end": 27.04,
+          "conf": 0.969
+        },
+        {
+          "text": "se",
+          "start": 27.04,
+          "end": 27.14,
+          "conf": 0.131
+        },
+        {
+          "text": "hace,",
+          "start": 27.14,
+          "end": 32.48,
+          "conf": 0.397
+        },
+        {
+          "text": "se",
+          "start": 34.26,
+          "end": 34.46,
+          "conf": 0.415
+        },
+        {
+          "text": "acarabe",
+          "start": 34.46,
+          "end": 35.06,
+          "conf": 0.464
+        },
+        {
+          "text": "de",
+          "start": 35.06,
+          "end": 35.42,
+          "conf": 0.627
+        },
+        {
+          "text": "invierno,",
+          "start": 35.42,
+          "end": 37.12,
+          "conf": 0.629
+        }
+      ]
+    },
+    {
+      "start": 38.64,
+      "end": 44.32,
+      "text": "que ellos lo llaman planeta muerto,",
+      "words": [
+        {
+          "text": "que",
+          "start": 38.64,
+          "end": 38.84,
+          "conf": 0.442
+        },
+        {
+          "text": "ellos",
+          "start": 38.84,
+          "end": 39.1,
+          "conf": 0.852
+        },
+        {
+          "text": "lo",
+          "start": 39.1,
+          "end": 39.42,
+          "conf": 0.582
+        },
+        {
+          "text": "llaman",
+          "start": 39.42,
+          "end": 39.78,
+          "conf": 0.991
+        },
+        {
+          "text": "planeta",
+          "start": 39.78,
+          "end": 40.52,
+          "conf": 0.811
+        },
+        {
+          "text": "muerto,",
+          "start": 40.52,
+          "end": 44.04,
+          "conf": 0.531
+        }
+      ]
+    },
+    {
+      "start": 47.36,
+      "end": 54.32,
+      "text": "de todas las estrellas en la ventana",
+      "words": [
+        {
+          "text": "de",
+          "start": 47.36,
+          "end": 48.76,
+          "conf": 0.069
+        },
+        {
+          "text": "todas",
+          "start": 48.76,
+          "end": 49.38,
+          "conf": 0.914
+        },
+        {
+          "text": "las",
+          "start": 49.38,
+          "end": 49.72,
+          "conf": 0.962
+        },
+        {
+          "text": "estrellas",
+          "start": 49.72,
+          "end": 51.26,
+          "conf": 0.95
+        },
+        {
+          "text": "en",
+          "start": 51.26,
+          "end": 51.74,
+          "conf": 0.211
+        },
+        {
+          "text": "la",
+          "start": 51.74,
+          "end": 51.98,
+          "conf": 0.566
+        },
+        {
+          "text": "ventana",
+          "start": 51.98,
+          "end": 54.04,
+          "conf": 0.326
+        }
+      ]
+    },
+    {
+      "start": 56.86,
+      "end": 64.04,
+      "text": "y el orden ya no podrá hacerlo",
+      "words": [
+        {
+          "text": "y",
+          "start": 56.86,
+          "end": 58.26,
+          "conf": 0.288
+        },
+        {
+          "text": "el",
+          "start": 58.26,
+          "end": 58.84,
+          "conf": 0.889
+        },
+        {
+          "text": "orden",
+          "start": 58.84,
+          "end": 60.64,
+          "conf": 0.053
+        },
+        {
+          "text": "ya",
+          "start": 60.64,
+          "end": 61.5,
+          "conf": 0.573
+        },
+        {
+          "text": "no",
+          "start": 61.5,
+          "end": 61.82,
+          "conf": 0.991
+        },
+        {
+          "text": "podrá",
+          "start": 61.82,
+          "end": 62.5,
+          "conf": 0.721
+        },
+        {
+          "text": "hacerlo",
+          "start": 62.5,
+          "end": 64.06,
+          "conf": 0.745
+        }
+      ]
+    },
+    {
+      "start": 64.06,
+      "end": 70.94,
+      "text": "por esta historia todo es infierno",
+      "words": [
+        {
+          "text": "por",
+          "start": 64.06,
+          "end": 65.06,
+          "conf": 0.497
+        },
+        {
+          "text": "esta",
+          "start": 65.06,
+          "end": 65.52,
+          "conf": 0.433
+        },
+        {
+          "text": "historia",
+          "start": 65.52,
+          "end": 67.34,
+          "conf": 0.996
+        },
+        {
+          "text": "todo",
+          "start": 67.34,
+          "end": 68.22,
+          "conf": 0.681
+        },
+        {
+          "text": "es",
+          "start": 68.22,
+          "end": 68.52,
+          "conf": 0.434
+        },
+        {
+          "text": "infierno",
+          "start": 68.52,
+          "end": 70.96,
+          "conf": 0.899
+        }
+      ]
+    },
+    {
+      "start": 70.96,
+      "end": 78.48,
+      "text": "Mira a ti se sale el mar,",
+      "words": [
+        {
+          "text": "Mira",
+          "start": 70.96,
+          "end": 73.28,
+          "conf": 0.038
+        },
+        {
+          "text": "a",
+          "start": 73.28,
+          "end": 73.42,
+          "conf": 0.225
+        },
+        {
+          "text": "ti",
+          "start": 73.42,
+          "end": 73.68,
+          "conf": 0.963
+        },
+        {
+          "text": "se",
+          "start": 73.68,
+          "end": 74.04,
+          "conf": 0.22
+        },
+        {
+          "text": "sale",
+          "start": 74.04,
+          "end": 75.22,
+          "conf": 0.113
+        },
+        {
+          "text": "el",
+          "start": 75.22,
+          "end": 76.14,
+          "conf": 0.586
+        },
+        {
+          "text": "mar,",
+          "start": 76.14,
+          "end": 78.2,
+          "conf": 0.962
+        }
+      ]
+    },
+    {
+      "start": 79.54,
+      "end": 84.98,
+      "text": "tú no la puedes soltar,",
+      "words": [
+        {
+          "text": "tú",
+          "start": 79.54,
+          "end": 79.58,
+          "conf": 0.182
+        },
+        {
+          "text": "no",
+          "start": 79.58,
+          "end": 79.86,
+          "conf": 0.975
+        },
+        {
+          "text": "la",
+          "start": 79.86,
+          "end": 80.44,
+          "conf": 0.91
+        },
+        {
+          "text": "puedes",
+          "start": 80.44,
+          "end": 81.48,
+          "conf": 0.95
+        },
+        {
+          "text": "soltar,",
+          "start": 81.48,
+          "end": 84.7,
+          "conf": 0.494
+        }
+      ]
+    },
+    {
+      "start": 86.0,
+      "end": 95.66,
+      "text": "es un recuerdo que se va por el medio de la tierra.",
+      "words": [
+        {
+          "text": "es",
+          "start": 86.0,
+          "end": 86.38,
+          "conf": 0.432
+        },
+        {
+          "text": "un",
+          "start": 86.38,
+          "end": 86.68,
+          "conf": 0.839
+        },
+        {
+          "text": "recuerdo",
+          "start": 86.68,
+          "end": 87.82,
+          "conf": 0.978
+        },
+        {
+          "text": "que",
+          "start": 87.82,
+          "end": 88.28,
+          "conf": 0.889
+        },
+        {
+          "text": "se",
+          "start": 88.28,
+          "end": 88.76,
+          "conf": 0.814
+        },
+        {
+          "text": "va",
+          "start": 88.76,
+          "end": 90.92,
+          "conf": 0.457
+        },
+        {
+          "text": "por",
+          "start": 90.92,
+          "end": 92.2,
+          "conf": 0.234
+        },
+        {
+          "text": "el",
+          "start": 92.2,
+          "end": 92.66,
+          "conf": 0.561
+        },
+        {
+          "text": "medio",
+          "start": 92.66,
+          "end": 93.4,
+          "conf": 0.721
+        },
+        {
+          "text": "de",
+          "start": 93.4,
+          "end": 93.84,
+          "conf": 0.87
+        },
+        {
+          "text": "la",
+          "start": 93.84,
+          "end": 94.58,
+          "conf": 0.91
+        },
+        {
+          "text": "tierra.",
+          "start": 94.58,
+          "end": 95.38,
+          "conf": 0.03
+        }
+      ]
+    },
+    {
+      "start": 99.66,
+      "end": 104.94,
+      "text": "El despegaria ya nos va a guiar,",
+      "words": [
+        {
+          "text": "El",
+          "start": 99.66,
+          "end": 101.06,
+          "conf": 0.046
+        },
+        {
+          "text": "despegaria",
+          "start": 101.06,
+          "end": 102.46,
+          "conf": 0.517
+        },
+        {
+          "text": "ya",
+          "start": 102.46,
+          "end": 102.76,
+          "conf": 0.474
+        },
+        {
+          "text": "nos",
+          "start": 102.76,
+          "end": 103.2,
+          "conf": 0.897
+        },
+        {
+          "text": "va",
+          "start": 103.2,
+          "end": 103.62,
+          "conf": 0.95
+        },
+        {
+          "text": "a",
+          "start": 103.62,
+          "end": 103.94,
+          "conf": 0.921
+        },
+        {
+          "text": "guiar,",
+          "start": 103.94,
+          "end": 104.66,
+          "conf": 0.723
+        }
+      ]
+    },
+    {
+      "start": 105.12,
+      "end": 117.64,
+      "text": "si al horizonte no lo podrás ver más.",
+      "words": [
+        {
+          "text": "si",
+          "start": 105.12,
+          "end": 105.68,
+          "conf": 0.688
+        },
+        {
+          "text": "al",
+          "start": 105.68,
+          "end": 106.0,
+          "conf": 0.676
+        },
+        {
+          "text": "horizonte",
+          "start": 106.0,
+          "end": 108.04,
+          "conf": 0.984
+        },
+        {
+          "text": "no",
+          "start": 108.04,
+          "end": 108.84,
+          "conf": 0.858
+        },
+        {
+          "text": "lo",
+          "start": 108.84,
+          "end": 109.42,
+          "conf": 0.757
+        },
+        {
+          "text": "podrás",
+          "start": 109.42,
+          "end": 110.56,
+          "conf": 0.929
+        },
+        {
+          "text": "ver",
+          "start": 110.56,
+          "end": 111.48,
+          "conf": 0.98
+        },
+        {
+          "text": "más.",
+          "start": 111.48,
+          "end": 117.66,
+          "conf": 0.868
+        }
+      ]
+    },
+    {
+      "start": 117.66,
+      "end": 126.9,
+      "text": "con el tiempo va a pasar, con el tiempo va a pasar",
+      "words": [
+        {
+          "text": "con",
+          "start": 117.66,
+          "end": 119.98,
+          "conf": 0.212
+        },
+        {
+          "text": "el",
+          "start": 119.98,
+          "end": 120.5,
+          "conf": 0.987
+        },
+        {
+          "text": "tiempo",
+          "start": 120.5,
+          "end": 121.02,
+          "conf": 0.987
+        },
+        {
+          "text": "va",
+          "start": 121.02,
+          "end": 121.64,
+          "conf": 0.237
+        },
+        {
+          "text": "a",
+          "start": 121.64,
+          "end": 122.44,
+          "conf": 0.756
+        },
+        {
+          "text": "pasar,",
+          "start": 122.44,
+          "end": 122.62,
+          "conf": 0.702
+        },
+        {
+          "text": "con",
+          "start": 122.62,
+          "end": 123.2,
+          "conf": 0.867
+        },
+        {
+          "text": "el",
+          "start": 123.2,
+          "end": 123.58,
+          "conf": 0.999
+        },
+        {
+          "text": "tiempo",
+          "start": 123.58,
+          "end": 124.3,
+          "conf": 0.998
+        },
+        {
+          "text": "va",
+          "start": 124.3,
+          "end": 124.94,
+          "conf": 0.981
+        },
+        {
+          "text": "a",
+          "start": 124.94,
+          "end": 125.84,
+          "conf": 0.989
+        },
+        {
+          "text": "pasar",
+          "start": 125.84,
+          "end": 126.62,
+          "conf": 0.978
+        }
+      ]
+    },
+    {
+      "start": 127.66,
+      "end": 139.88,
+      "text": "con el tiempo va a pasar",
+      "words": [
+        {
+          "text": "con",
+          "start": 127.66,
+          "end": 128.86,
+          "conf": 0.047
+        },
+        {
+          "text": "el",
+          "start": 128.86,
+          "end": 133.04,
+          "conf": 0.81
+        },
+        {
+          "text": "tiempo",
+          "start": 133.04,
+          "end": 133.9,
+          "conf": 0.685
+        },
+        {
+          "text": "va",
+          "start": 133.9,
+          "end": 139.0,
+          "conf": 0.678
+        },
+        {
+          "text": "a",
+          "start": 139.0,
+          "end": 139.76,
+          "conf": 0.992
+        },
+        {
+          "text": "pasar",
+          "start": 139.76,
+          "end": 139.86,
+          "conf": 0.964
+        }
+      ]
+    },
+    {
+      "start": 139.76,
+      "end": 147.04,
+      "text": "Y hoy yo me logré de confundir",
+      "words": [
+        {
+          "text": "Y",
+          "start": 139.76,
+          "end": 140.7,
+          "conf": 0.05
+        },
+        {
+          "text": "hoy",
+          "start": 140.7,
+          "end": 142.26,
+          "conf": 0.653
+        },
+        {
+          "text": "yo",
+          "start": 142.26,
+          "end": 143.48,
+          "conf": 0.238
+        },
+        {
+          "text": "me",
+          "start": 143.48,
+          "end": 143.8,
+          "conf": 0.795
+        },
+        {
+          "text": "logré",
+          "start": 143.8,
+          "end": 144.72,
+          "conf": 0.802
+        },
+        {
+          "text": "de",
+          "start": 144.72,
+          "end": 144.92,
+          "conf": 0.62
+        },
+        {
+          "text": "confundir",
+          "start": 144.92,
+          "end": 146.76,
+          "conf": 0.824
+        }
+      ]
+    },
+    {
+      "start": 147.6,
+      "end": 152.98,
+      "text": "Como la vida hoy es el lugar que nace",
+      "words": [
+        {
+          "text": "Como",
+          "start": 147.6,
+          "end": 148.26,
+          "conf": 0.246
+        },
+        {
+          "text": "la",
+          "start": 148.26,
+          "end": 148.74,
+          "conf": 0.938
+        },
+        {
+          "text": "vida",
+          "start": 148.74,
+          "end": 149.02,
+          "conf": 0.995
+        },
+        {
+          "text": "hoy",
+          "start": 149.02,
+          "end": 149.32,
+          "conf": 0.26
+        },
+        {
+          "text": "es",
+          "start": 149.32,
+          "end": 149.52,
+          "conf": 0.846
+        },
+        {
+          "text": "el",
+          "start": 149.52,
+          "end": 149.66,
+          "conf": 0.82
+        },
+        {
+          "text": "lugar",
+          "start": 149.66,
+          "end": 150.18,
+          "conf": 0.999
+        },
+        {
+          "text": "que",
+          "start": 150.18,
+          "end": 150.8,
+          "conf": 0.993
+        },
+        {
+          "text": "nace",
+          "start": 150.8,
+          "end": 153.0,
+          "conf": 0.965
+        }
+      ]
+    },
+    {
+      "start": 153.0,
+      "end": 160.04,
+      "text": "Si nadie quiere sus finales",
+      "words": [
+        {
+          "text": "Si",
+          "start": 153.0,
+          "end": 153.8,
+          "conf": 0.305
+        },
+        {
+          "text": "nadie",
+          "start": 153.8,
+          "end": 155.86,
+          "conf": 0.913
+        },
+        {
+          "text": "quiere",
+          "start": 155.86,
+          "end": 157.76,
+          "conf": 0.92
+        },
+        {
+          "text": "sus",
+          "start": 157.76,
+          "end": 158.32,
+          "conf": 0.227
+        },
+        {
+          "text": "finales",
+          "start": 158.32,
+          "end": 159.76,
+          "conf": 0.536
+        }
+      ]
+    },
+    {
+      "start": 161.1,
+      "end": 165.3,
+      "text": "Esto se apaga y quedaremos atrás",
+      "words": [
+        {
+          "text": "Esto",
+          "start": 161.1,
+          "end": 161.34,
+          "conf": 0.038
+        },
+        {
+          "text": "se",
+          "start": 161.34,
+          "end": 161.7,
+          "conf": 0.4
+        },
+        {
+          "text": "apaga",
+          "start": 161.7,
+          "end": 162.12,
+          "conf": 0.99
+        },
+        {
+          "text": "y",
+          "start": 162.12,
+          "end": 162.44,
+          "conf": 0.977
+        },
+        {
+          "text": "quedaremos",
+          "start": 162.44,
+          "end": 163.32,
+          "conf": 0.968
+        },
+        {
+          "text": "atrás",
+          "start": 163.32,
+          "end": 165.02,
+          "conf": 0.928
+        }
+      ]
+    },
+    {
+      "start": 168.38,
+      "end": 174.98,
+      "text": "Mira, tú te traves el mar,",
+      "words": [
+        {
+          "text": "Mira,",
+          "start": 168.38,
+          "end": 169.78,
+          "conf": 0.464
+        },
+        {
+          "text": "tú",
+          "start": 169.92,
+          "end": 170.3,
+          "conf": 0.333
+        },
+        {
+          "text": "te",
+          "start": 170.3,
+          "end": 170.64,
+          "conf": 0.619
+        },
+        {
+          "text": "traves",
+          "start": 170.64,
+          "end": 171.6,
+          "conf": 0.385
+        },
+        {
+          "text": "el",
+          "start": 171.6,
+          "end": 172.34,
+          "conf": 0.247
+        },
+        {
+          "text": "mar,",
+          "start": 172.34,
+          "end": 174.7,
+          "conf": 0.932
+        }
+      ]
+    },
+    {
+      "start": 175.56,
+      "end": 180.94,
+      "text": "y en Marte no por hasta allá.",
+      "words": [
+        {
+          "text": "y",
+          "start": 175.56,
+          "end": 175.7,
+          "conf": 0.385
+        },
+        {
+          "text": "en",
+          "start": 175.7,
+          "end": 176.1,
+          "conf": 0.252
+        },
+        {
+          "text": "Marte",
+          "start": 176.1,
+          "end": 176.86,
+          "conf": 0.669
+        },
+        {
+          "text": "no",
+          "start": 176.86,
+          "end": 177.22,
+          "conf": 0.929
+        },
+        {
+          "text": "por",
+          "start": 177.22,
+          "end": 177.84,
+          "conf": 0.345
+        },
+        {
+          "text": "hasta",
+          "start": 177.84,
+          "end": 178.58,
+          "conf": 0.147
+        },
+        {
+          "text": "allá.",
+          "start": 178.58,
+          "end": 180.66,
+          "conf": 0.941
+        }
+      ]
+    },
+    {
+      "start": 194.42,
+      "end": 198.14,
+      "text": "En medio de la oscuridad",
+      "words": [
+        {
+          "text": "En",
+          "start": 194.42,
+          "end": 195.58,
+          "conf": 0.529
+        },
+        {
+          "text": "medio",
+          "start": 195.58,
+          "end": 196.32,
+          "conf": 0.964
+        },
+        {
+          "text": "de",
+          "start": 196.32,
+          "end": 196.8,
+          "conf": 0.998
+        },
+        {
+          "text": "la",
+          "start": 196.8,
+          "end": 197.18,
+          "conf": 0.994
+        },
+        {
+          "text": "oscuridad",
+          "start": 197.18,
+          "end": 198.16,
+          "conf": 0.993
+        }
+      ]
+    },
+    {
+      "start": 198.16,
+      "end": 201.12,
+      "text": "En medio de la oscuridad",
+      "words": [
+        {
+          "text": "En",
+          "start": 198.16,
+          "end": 198.74,
+          "conf": 0.037
+        },
+        {
+          "text": "medio",
+          "start": 198.74,
+          "end": 199.52,
+          "conf": 0.993
+        },
+        {
+          "text": "de",
+          "start": 199.52,
+          "end": 199.94,
+          "conf": 0.998
+        },
+        {
+          "text": "la",
+          "start": 199.94,
+          "end": 200.26,
+          "conf": 0.994
+        },
+        {
+          "text": "oscuridad",
+          "start": 200.26,
+          "end": 200.84,
+          "conf": 0.999
+        }
+      ]
+    },
+    {
+      "start": 201.64,
+      "end": 205.04,
+      "text": "En medio de la oscuridad",
+      "words": [
+        {
+          "text": "En",
+          "start": 201.64,
+          "end": 202.06,
+          "conf": 0.826
+        },
+        {
+          "text": "medio",
+          "start": 202.06,
+          "end": 202.98,
+          "conf": 0.996
+        },
+        {
+          "text": "de",
+          "start": 202.98,
+          "end": 203.32,
+          "conf": 0.998
+        },
+        {
+          "text": "la",
+          "start": 203.32,
+          "end": 203.74,
+          "conf": 0.997
+        },
+        {
+          "text": "oscuridad",
+          "start": 203.74,
+          "end": 204.76,
+          "conf": 0.999
+        }
+      ]
+    }
+  ]
+}
