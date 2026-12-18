@@ -10,10 +10,19 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Any
 
-DEFAULT_PRIMARY_MODEL = "gemini-4-hydrogen"
-DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_PRIMARY_MODEL = "gemini-4-neon"
+DEFAULT_FALLBACK_MODEL = "gemini-4-hydrogen"
+DEFAULT_MODEL_CASCADE = (
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
+    "gemma-4-31b-it",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+)
+RETRY_ON_503_MODELS = {"gemini-4-hydrogen", "gemma-4-31b-it"}
 
 FORBIDDEN_HYBRID_PAIRS = {
     ("LIGHT_GATE_TUNNEL", "QUANTUM_ORBITALS"),
@@ -235,10 +244,13 @@ def direct_song_with_llm(
     except ImportError:
         return None
 
-    preferred = os.environ.get("COSMIC_DIRECTOR_MODEL", DEFAULT_PRIMARY_MODEL).strip() or DEFAULT_PRIMARY_MODEL
-    models_to_try = [preferred]
-    if DEFAULT_FALLBACK_MODEL not in models_to_try:
-        models_to_try.append(DEFAULT_FALLBACK_MODEL)
+    preferred = os.environ.get("COSMIC_DIRECTOR_MODEL", "").strip()
+    models_to_try: list[str] = []
+    if preferred:
+        models_to_try.append(preferred)
+    for m in DEFAULT_MODEL_CASCADE:
+        if m not in models_to_try:
+            models_to_try.append(m)
 
     prompt = _build_director_prompt(
         sections=sections,
@@ -252,20 +264,29 @@ def direct_song_with_llm(
     )
     valid_ids = {int(s["id"]) for s in sections if "id" in s}
 
-    client = genai.Client(api_key=api_key, http_options={"timeout": 20000})
+    client = genai.Client(api_key=api_key, http_options={"timeout": 35000})
     for model_name in models_to_try:
-        try:
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt,
-            )
-            out_txt = getattr(interaction, "output_text", None) or ""
-            parsed = _extract_json_object(out_txt)
-            clean = validate_llm_direction_payload(parsed, allowed_engines, valid_ids, duration)
-            if clean is not None:
-                clean["model"] = model_name
-                return clean
-        except Exception:
-            continue
+        max_attempts = 2 if model_name in RETRY_ON_503_MODELS else 1
+        for attempt in range(max_attempts):
+            try:
+                interaction = client.interactions.create(
+                    model=model_name,
+                    input=prompt,
+                )
+                out_txt = getattr(interaction, "output_text", None) or ""
+                parsed = _extract_json_object(out_txt)
+                clean = validate_llm_direction_payload(parsed, allowed_engines, valid_ids, duration)
+                if clean is not None:
+                    clean["model"] = model_name
+                    return clean
+                break
+            except Exception as exc:
+                msg = str(exc).lower()
+                if "429" in msg or "rate limit" in msg or "too_many_requests" in msg:
+                    break
+                if ("503" in msg or "service_unavailable" in msg or "high demand" in msg) and attempt + 1 < max_attempts:
+                    time.sleep(2.0)
+                    continue
+                break
 
     return None
