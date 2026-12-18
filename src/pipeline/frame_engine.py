@@ -109,32 +109,61 @@ def draw_outro_card_overlay(
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
+    is_portrait = h > w
     # Fondo oscuro sutil para legibilidad
-    draw.rectangle((0, 0, w, h), fill=(8, 8, 16, int(round(185 * a))))
+    draw.rectangle((0, 0, w, h), fill=(4, 7, 5, int(round(198 * a))))
+
+    if not (cover_path and os.path.exists(cover_path)):
+        repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        default_logo = os.path.join(repo_root, "assets", "branding", "rebeldia_cosmica_logo_clean.png")
+        if os.path.exists(default_logo):
+            cover_path = default_logo
 
     has_cover = bool(cover_path and os.path.exists(cover_path))
-    cover_sz = int(min(w, h) * 0.30) if has_cover else 0
+    if is_portrait:
+        cover_sz = int(min(w * 0.48, h * 0.24)) if has_cover else 0
+        safe_left, safe_right = int(w * 0.08), int(w * 0.88)
+        safe_top, safe_bottom = int(h * 0.18), int(h * 0.74)
+        card_cx = (safe_left + safe_right) // 2
+        max_text_w = int((safe_right - safe_left) * 0.94)
+    else:
+        cover_sz = int(min(w, h) * 0.30) if has_cover else 0
+        safe_left, safe_right = 0, w
+        safe_top, safe_bottom = 20, h - 20
+        card_cx = w // 2
+        max_text_w = int(w * 0.82)
 
     title_str = (str(title).strip() if title else "") or "COSMIC STUDIO"
     artist_str = str(artist).strip() if artist else ""
 
-    fs_title = max(22, int(min(w, h) * 0.052))
-    fs_artist = max(15, int(min(w, h) * 0.030))
+    fs_title = max(22, int(min(w, h) * (0.068 if is_portrait else 0.052)))
+    fs_artist = max(15, int(min(w, h) * (0.038 if is_portrait else 0.030)))
     f_title = resolve_font("editorial_bold", fs_title)
-    f_artist = resolve_font("editorial_light", fs_artist)
-
+    while fs_title > 16:
+        tb = draw.textbbox((0, 0), title_str, font=f_title)
+        if (tb[2] - tb[0]) <= max_text_w:
+            break
+        fs_title -= 2
+        f_title = resolve_font("editorial_bold", fs_title)
     tb = draw.textbbox((0, 0), title_str, font=f_title)
     tw, th = tb[2] - tb[0], tb[3] - tb[1]
 
+    f_artist = resolve_font("editorial_light", fs_artist)
     aw, ah = 0, 0
     if artist_str:
+        while fs_artist > 13:
+            ab = draw.textbbox((0, 0), artist_str, font=f_artist)
+            if (ab[2] - ab[0]) <= max_text_w:
+                break
+            fs_artist -= 1
+            f_artist = resolve_font("editorial_light", fs_artist)
         ab = draw.textbbox((0, 0), artist_str, font=f_artist)
         aw, ah = ab[2] - ab[0], ab[3] - ab[1]
 
-    gap_cover = int(min(w, h) * 0.04) if has_cover else 0
+    gap_cover = int(min(w, h) * 0.042) if has_cover else 0
     gap_text = int(min(w, h) * 0.022) if artist_str else 0
     total_h = cover_sz + gap_cover + th + gap_text + ah
-    cur_y = max(20, (h - total_h) // 2)
+    cur_y = max(safe_top, min(safe_bottom - total_h, (safe_top + safe_bottom - total_h) // 2))
 
     if has_cover:
         try:
@@ -143,24 +172,24 @@ def draw_outro_card_overlay(
                 r, g, b, ca = cov.split()
                 ca = ca.point(lambda p: int(round(p * a)))
                 cov = Image.merge("RGBA", (r, g, b, ca))
-            cx = (w - cover_sz) // 2
+            cx = card_cx - cover_sz // 2
             overlay.paste(cov, (cx, cur_y), cov)
             draw.rectangle(
                 (cx - 2, cur_y - 2, cx + cover_sz + 2, cur_y + cover_sz + 2),
-                outline=(235, 235, 245, int(round(160 * a))),
+                outline=(57, 255, 20, int(round(170 * a))),
                 width=2,
             )
             cur_y += cover_sz + gap_cover
         except Exception:
             pass
 
-    tx = (w - tw) // 2
-    draw.text((tx, cur_y), title_str, font=f_title, fill=(245, 245, 252, int(round(255 * a))))
+    tx = card_cx - tw // 2
+    draw.text((tx, cur_y), title_str, font=f_title, fill=(242, 255, 244, int(round(255 * a))))
     cur_y += th + gap_text
 
     if artist_str:
-        ax = (w - aw) // 2
-        draw.text((ax, cur_y), artist_str, font=f_artist, fill=(195, 200, 222, int(round(225 * a))))
+        ax = card_cx - aw // 2
+        draw.text((ax, cur_y), artist_str, font=f_artist, fill=(108, 255, 130, int(round(225 * a))))
 
     ov_np = np.array(overlay, dtype=np.float32)
     ov_a = ov_np[:, :, 3:4] / 255.0
@@ -371,8 +400,8 @@ def render_frame_v3(
                 frame, t_sec, int(ev.get("style_act", 1)), drums, other, vocal, beat_phase,
                 show_tesseract=(ev["type"] == "tesseract"),
                 accent_bgr=sec_pal["accent"],
-                effect_strength=eff_str,
-                effect_kind=str(ev["type"]),
+                strength=eff_str,
+                phenomenon_type=str(ev["type"]),
                 event_progress=ev_prog,
             )
 

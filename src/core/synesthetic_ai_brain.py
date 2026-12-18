@@ -588,33 +588,41 @@ def compute_semantic_engine_biases(
         txts = [str(seg.get("text", "")) for seg in lyrics_segments if s0 - 0.5 <= 0.5 * (seg["start"] + seg["end"]) <= s1 + 0.5]
         sec_texts[sec["id"]] = " ".join(txts).strip()
 
-    # Optional LLM Co-Director pass (Gemini REST or local Ollama)
+    # Optional LLM Co-Director V5 pass (google-genai Gemini 4 Neon/Hydrogen, or local Ollama fallback)
+    llm_direction_meta = None
     if use_llm and any(sec_texts.values()):
-        prompt = (
-            "You are a visionary music video art director. Given song sections with lyrics and energy, "
-            "pick 1-2 best matching physics engines per section from this exact list: "
-            + ", ".join(allowed_engines)
-            + ". Reply ONLY valid JSON mapping section_id (string int) to list of engine names.\n"
-            + json.dumps([{"id": s["id"], "role": s["role"], "arousal": s["arousal"], "lyrics": sec_texts[s["id"]][:280]} for s in sections], ensure_ascii=False)
-        )
         llm_json = None
-        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-        if api_key:
-            try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-                body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=8) as resp:
-                    res = json.loads(resp.read().decode("utf-8"))
-                txt_out = res["candidates"][0]["content"]["parts"][0]["text"]
-                m = re.search(r"\{.*\}", txt_out, re.S)
-                if m:
-                    llm_json = json.loads(m.group(0))
-                    mode_used = "hybrid_gemini_mir"
-            except Exception:
-                llm_json = None
+        try:
+            from ai.llm_director_v5 import direct_song_with_llm
+            dur_est = max((float(s.get("end", 0.0)) for s in sections), default=180.0)
+            llm_v5 = direct_song_with_llm(
+                sections=sections,
+                lyrics_segments=lyrics_segments,
+                allowed_engines=allowed_engines,
+                duration=dur_est,
+            )
+            if llm_v5 is not None:
+                llm_direction_meta = llm_v5
+                mode_used = f"hybrid_llm_v5_{llm_v5.get('model', 'gemini')}"
+                for sid, spec in (llm_v5.get("section_direction") or {}).items():
+                    if sid in biases:
+                        pri = str(spec.get("primary_engine", "")).upper()
+                        ov = str(spec.get("overlay_engine") or "").upper()
+                        if pri in allowed_engines:
+                            biases[sid][pri] = 0.26
+                        if ov in allowed_engines and ov != pri:
+                            biases[sid][ov] = 0.14
+        except Exception:
+            llm_direction_meta = None
 
-        if llm_json is None:
+        if llm_direction_meta is None:
+            prompt = (
+                "You are a visionary music video art director. Given song sections with lyrics and energy, "
+                "pick 1-2 best matching physics engines per section from this exact list: "
+                + ", ".join(allowed_engines)
+                + ". Reply ONLY valid JSON mapping section_id (string int) to list of engine names.\n"
+                + json.dumps([{"id": s["id"], "role": s["role"], "arousal": s["arousal"], "lyrics": sec_texts[s["id"]][:280]} for s in sections], ensure_ascii=False)
+            )
             try:
                 body = json.dumps({"model": "llama3.2", "prompt": prompt, "stream": False}).encode("utf-8")
                 req = urllib.request.Request("http://localhost:11434/api/generate", data=body, headers={"Content-Type": "application/json"}, method="POST")
@@ -627,17 +635,17 @@ def compute_semantic_engine_biases(
             except Exception:
                 llm_json = None
 
-        if isinstance(llm_json, dict):
-            for k_str, eng_list in llm_json.items():
-                try:
-                    sid = int(k_str)
-                except Exception:
-                    continue
-                if sid in biases and isinstance(eng_list, list):
-                    for rank, eng in enumerate(eng_list[:2]):
-                        eu = str(eng).upper()
-                        if eu in allowed_engines:
-                            biases[sid][eu] = 0.24 if rank == 0 else 0.14
+            if isinstance(llm_json, dict):
+                for k_str, eng_list in llm_json.items():
+                    try:
+                        sid = int(k_str)
+                    except Exception:
+                        continue
+                    if sid in biases and isinstance(eng_list, list):
+                        for rank, eng in enumerate(eng_list[:2]):
+                            eu = str(eng).upper()
+                            if eu in allowed_engines:
+                                biases[sid][eu] = 0.24 if rank == 0 else 0.14
 
     # Universal offline multilingual lexical mood/imagery alignment (subtle soft bias, never overrides beat/MIR!)
     for sec in sections:
@@ -1149,8 +1157,30 @@ def compose_v3_synesthetic_plan(
     # Layer 4: Self-Audit before rendering
     audit = audit_director_plan(timeline, events, grid["beat_times"], sections)
 
+    # Derive default non-overlapping Reel 9:16 hooks from MIR sections
+    reel_hooks = []
+    chorus_sorted = sorted(
+        sections,
+        key=lambda s: float(s.get("arousal", 0.5)) + (0.6 if s.get("role") == "chorus" else 0.0) + (0.45 if s.get("structural_hit") else 0.0),
+        reverse=True,
+    )
+    clip_d = min(float(duration), 20.0)
+    for s in chorus_sorted:
+        st_h = max(0.0, min(max(0.0, float(duration) - clip_d), float(s["start"])))
+        en_h = min(float(duration), st_h + clip_d)
+        if not any(st_h < h["end"] - 1.5 and en_h > h["start"] + 1.5 for h in reel_hooks):
+            reel_hooks.append({
+                "start": round(st_h, 2),
+                "end": round(en_h, 2),
+                "duration": round(en_h - st_h, 2),
+                "label": f"{str(s.get('role', 'peak')).title()} Hook",
+                "reason": f"MIR peak ({s.get('name', 'section')})",
+            })
+        if len(reel_hooks) >= 3:
+            break
+
     plan = {
-        "version": "3.8-stochastic-auteur",
+        "version": "5.0-reel-director",
         "seed": seed,
         "art_mode_hint": "analog_cel" if (abs_stats.get("raw_cent", 0.55) < 0.44 and grid["bpm"] < 142.0) else "cinema_hdr",
         "semantic_mode": sem_mode,
@@ -1162,6 +1192,7 @@ def compose_v3_synesthetic_plan(
         "sections": sections,
         "timeline": timeline,
         "events": events,
+        "reel_hooks": reel_hooks,
         "audit": audit,
     }
 

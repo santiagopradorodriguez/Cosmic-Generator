@@ -639,7 +639,14 @@ class KineticLyricsV3:
             tr_ratio = arch_spec["tracking"]
 
             ref_dim = w if is_portrait else h
-            base_fs = int(ref_dim * (0.058 if not is_portrait else 0.054))
+            safe_left = int(w * 0.08) if is_portrait else 0
+            safe_right = int(w * 0.84) if is_portrait else w
+            safe_top = int(h * 0.18) if is_portrait else int(h * 0.10)
+            safe_bottom = int(h * 0.72) if is_portrait else int(h * 0.86)
+            safe_w = max(120, safe_right - safe_left)
+            safe_cx = (safe_left + safe_right) * 0.5
+
+            base_fs = int(ref_dim * (0.058 if not is_portrait else 0.052))
             if is_echo:
                 base_fs = int(base_fs * 0.82)
             hero_fs = int(base_fs * arch_spec["hero_scale"])
@@ -652,20 +659,24 @@ class KineticLyricsV3:
 
             zone = z_info["zone"]
             is_side_block = (zone in ("left_editorial", "right_editorial", "upper_left", "upper_right")) and (not is_portrait)
-            max_w_px = w * (0.48 if is_side_block else (0.72 if not is_portrait else 0.84))
-            max_l = 3 if (is_side_block and len(words) >= 6) else self.max_lines
+            max_w_px = w * (0.48 if is_side_block else 0.72) if not is_portrait else float(safe_w) * 0.92
+            max_l = 3 if (is_portrait or (is_side_block and len(words) >= 6)) else self.max_lines
 
             line_indices = balanced_wrap_words(
                 disp_toks, f_wrap, max_width_px=max_w_px, track_px=base_track, space_px=base_space, max_lines=max_l
             )
 
             # Subtle camera-coupled drift (living inside the shot, zero jitter!)
-            drift_x = float(cam_pan[0]) * 0.16 + math.sin(t * 0.45 + p_idx) * (w * 0.003)
-            drift_y = float(cam_pan[1]) * 0.16 + math.cos(t * 0.38 + p_idx) * (h * 0.003)
+            drift_x = float(cam_pan[0]) * (0.08 if is_portrait else 0.16) + math.sin(t * 0.45 + p_idx) * (w * 0.002 if is_portrait else w * 0.003)
+            drift_y = float(cam_pan[1]) * (0.08 if is_portrait else 0.16) + math.cos(t * 0.38 + p_idx) * (h * 0.002 if is_portrait else h * 0.003)
             is_handoff = bool(ph.get("_exiting_handoff", False))
             exit_lift = -(1.0 - e_out) * (46.0 if is_handoff else 14.0) - (28.0 if is_handoff else 0.0)
 
-            if is_echo:
+            if is_portrait:
+                ax_mode = "center"
+                cy_anchor = int(h * (0.28 if is_echo else 0.56))
+                margin_x = safe_left
+            elif is_echo:
                 ax_mode = "right" if ("left" in zone) else "left"
                 cy_anchor, margin_x = int(h * 0.22), int(w * 0.08)
             elif zone == "left_editorial":
@@ -679,69 +690,95 @@ class KineticLyricsV3:
             elif zone == "upper_center":
                 ax_mode, cy_anchor, margin_x = "center", int(h * 0.26), int(w * 0.08)
             else:
-                ax_mode, cy_anchor, margin_x = "center", int(h * (0.74 if not is_portrait else 0.68)), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "center", int(h * 0.74), int(w * 0.075)
 
-            line_h = int(hero_fs * (1.16 if active_arch == "editorial_formula" else 1.24))
-            total_h = len(line_indices) * line_h
-            y_start = max(int(h * 0.10), min(int(h * 0.86 - total_h), int(cy_anchor - total_h * 0.5 + drift_y + exit_lift)))
+            # Build all line sprites with portrait zero-overflow auto-fit loop!
+            fit_scale = 1.0
+            for _fit_iter in range(5):
+                cur_base_fs = max(14, int(round(base_fs * fit_scale)))
+                cur_hero_fs = max(16, int(round(hero_fs * fit_scale)))
+                cur_norm_fs = max(14, int(round(norm_fs * fit_scale)))
+                cur_base_space = max(7.0, cur_base_fs * (0.34 + tr_ratio * 0.45))
 
-            # Build all line sprites first so we know exact bounding box for frosted editorial card / subtle scrim!
-            built_lines = []
-            block_x0, block_x1 = w, 0
-            block_vis_alpha = 0.0
-
-            for l_i, idxs in enumerate(line_indices):
-                word_items, line_w, line_max_h = [], 0.0, norm_fs
-                for wi in idxs:
-                    wo = words[wi]
-                    is_hero = (wi in hero_set) and (not is_echo)
-                    w_st, w_en = wo["start"], wo["end"]
-                    w_dur = max(0.12, w_en - w_st)
-                    # V3.5 Snappy Syllable-Locked Entrance: fast words snap in 70-130ms right ON w_st (never laggy!)
-                    in_dur = float(np.clip(w_dur * 0.48, 0.065, 0.15 if motion == "rack_focus_emerge" else 0.12))
-                    u_in = float(np.clip((t - (w_st - 0.025)) / in_dur, 0.0, 1.0))
-                    w_alpha = 0.0 if u_in <= 0.005 else (_ease_out_cubic(u_in) * e_out * (0.82 if is_echo else 1.0))
-                    block_vis_alpha = max(block_vis_alpha, w_alpha)
-
-                    # Active-word sung envelope [0..1]: rises cleanly while sung, settles smoothly after!
-                    if w_st - 0.05 <= t <= w_en + 0.14:
-                        sung_env = math.sin(float(np.clip((t - (w_st - 0.05)) / max(0.18, w_dur + 0.19), 0.0, 1.0)) * math.pi)
-                    else:
-                        sung_env = 0.0
-
-                    # Continuous beat-coupled tracking breath + hold expansion on held notes!
-                    hold_u = float(np.clip((t - w_st) / max(0.28, w_dur), 0.0, 1.0)) if (is_hero and (motion == "breath_expand" or w_dur > 0.55)) else 0.0
-                    beat_breath = max(0.0, math.cos(float(beat_phase) * math.tau)) * 1.4 if is_hero else 0.0
-                    tr_extra = round(hold_u * 4.2 + beat_breath) * 0.8
-
-                    fs_use, fk_use = (hero_fs, h_font) if is_hero else (norm_fs, p_font)
-                    tr_use = max(1.0, fs_use * tr_ratio + tr_extra)
-                    spr_bgr, spr_a, core_m, anchors, tw_px, pad_px, th_px = self._get_word_sprite(
-                        disp_toks[wi], active_arch, fk_use, fs_use, tr_use,
-                        is_hero=is_hero, is_echo=is_echo, pri_rgb=pri_rgb, sec_rgb=sec_rgb, acc_rgb=acc_rgb,
+                if is_portrait and _fit_iter > 0:
+                    f_wrap_fit = resolve_font(p_font, cur_base_fs)
+                    cur_track_fit = max(1.0, cur_base_fs * tr_ratio)
+                    line_indices = balanced_wrap_words(
+                        disp_toks, f_wrap_fit, max_width_px=float(safe_w) * 0.90,
+                        track_px=cur_track_fit, space_px=cur_base_space, max_lines=max_l
                     )
-                    line_max_h = max(line_max_h, th_px)
-                    word_items.append((wi, is_hero, u_in, w_alpha, sung_env, spr_bgr, spr_a, core_m, anchors, tw_px, pad_px, th_px))
-                    line_w += tw_px
-                # Compute Hero-aware inter-word gaps so scaled Hero words NEVER collide with adjacent words!
-                word_gaps = []
-                for pos_k in range(len(word_items) - 1):
-                    h_left = word_items[pos_k][1]
-                    h_right = word_items[pos_k + 1][1]
-                    gap_mul = 1.65 if (h_left or h_right) else 1.15
-                    word_gaps.append(base_space * gap_mul)
-                line_w += sum(word_gaps)
 
-                if ax_mode == "left":
-                    x_line0 = float(margin_x) + drift_x
-                elif ax_mode == "right":
-                    x_line0 = float(w - margin_x - line_w) + drift_x
-                else:
-                    x_line0 = float((w - line_w) * 0.5) + drift_x
+                line_h = int(cur_hero_fs * (1.16 if active_arch == "editorial_formula" else 1.24))
+                total_h = len(line_indices) * line_h
+                y_start = max(safe_top, min(max(safe_top, safe_bottom - total_h), int(cy_anchor - total_h * 0.5 + drift_y + exit_lift)))
 
-                block_x0 = min(block_x0, int(x_line0))
-                block_x1 = max(block_x1, int(x_line0 + line_w))
-                built_lines.append((l_i, x_line0, line_w, line_max_h, word_items, word_gaps))
+                built_lines = []
+                block_x0, block_x1 = w, 0
+                block_vis_alpha = 0.0
+                max_rendered_line_w = 0.0
+
+                for l_i, idxs in enumerate(line_indices):
+                    word_items, line_w, line_max_h = [], 0.0, cur_norm_fs
+                    for wi in idxs:
+                        wo = words[wi]
+                        is_hero = (wi in hero_set) and (not is_echo)
+                        w_st, w_en = wo["start"], wo["end"]
+                        w_dur = max(0.12, w_en - w_st)
+                        # V3.5 Snappy Syllable-Locked Entrance: fast words snap in 70-130ms right ON w_st (never laggy!)
+                        in_dur = float(np.clip(w_dur * 0.48, 0.065, 0.15 if motion == "rack_focus_emerge" else 0.12))
+                        u_in = float(np.clip((t - (w_st - 0.025)) / in_dur, 0.0, 1.0))
+                        w_alpha = 0.0 if u_in <= 0.005 else (_ease_out_cubic(u_in) * e_out * (0.82 if is_echo else 1.0))
+                        block_vis_alpha = max(block_vis_alpha, w_alpha)
+
+                        # Active-word sung envelope [0..1]: rises cleanly while sung, settles smoothly after!
+                        if w_st - 0.05 <= t <= w_en + 0.14:
+                            sung_env = math.sin(float(np.clip((t - (w_st - 0.05)) / max(0.18, w_dur + 0.19), 0.0, 1.0)) * math.pi)
+                        else:
+                            sung_env = 0.0
+
+                        # Continuous beat-coupled tracking breath + hold expansion on held notes!
+                        hold_u = float(np.clip((t - w_st) / max(0.28, w_dur), 0.0, 1.0)) if (is_hero and (motion == "breath_expand" or w_dur > 0.55)) else 0.0
+                        beat_breath = max(0.0, math.cos(float(beat_phase) * math.tau)) * 1.4 if is_hero else 0.0
+                        tr_extra = round(hold_u * 4.2 + beat_breath) * 0.8
+
+                        fs_use, fk_use = (cur_hero_fs, h_font) if is_hero else (cur_norm_fs, p_font)
+                        tr_use = max(1.0, fs_use * tr_ratio + tr_extra)
+                        spr_bgr, spr_a, core_m, anchors, tw_px, pad_px, th_px = self._get_word_sprite(
+                            disp_toks[wi], active_arch, fk_use, fs_use, tr_use,
+                            is_hero=is_hero, is_echo=is_echo, pri_rgb=pri_rgb, sec_rgb=sec_rgb, acc_rgb=acc_rgb,
+                        )
+                        line_max_h = max(line_max_h, th_px)
+                        word_items.append((wi, is_hero, u_in, w_alpha, sung_env, spr_bgr, spr_a, core_m, anchors, tw_px, pad_px, th_px))
+                        line_w += tw_px
+                    # Compute Hero-aware inter-word gaps so scaled Hero words NEVER collide with adjacent words!
+                    word_gaps = []
+                    for pos_k in range(len(word_items) - 1):
+                        h_left = word_items[pos_k][1]
+                        h_right = word_items[pos_k + 1][1]
+                        gap_mul = 1.65 if (h_left or h_right) else 1.15
+                        word_gaps.append(cur_base_space * gap_mul)
+                    line_w += sum(word_gaps)
+                    max_rendered_line_w = max(max_rendered_line_w, line_w)
+
+                    if is_portrait:
+                        x_line0 = float(safe_cx - line_w * 0.5) + drift_x
+                        x_line0 = max(float(safe_left), min(float(safe_right - line_w), x_line0))
+                    elif ax_mode == "left":
+                        x_line0 = float(margin_x) + drift_x
+                    elif ax_mode == "right":
+                        x_line0 = float(w - margin_x - line_w) + drift_x
+                    else:
+                        x_line0 = float((w - line_w) * 0.5) + drift_x
+
+                    block_x0 = min(block_x0, int(x_line0))
+                    block_x1 = max(block_x1, int(x_line0 + line_w))
+                    built_lines.append((l_i, x_line0, line_w, line_max_h, word_items, word_gaps))
+
+                if not is_portrait or max_rendered_line_w <= float(safe_w) * 0.96 or fit_scale <= 0.52:
+                    break
+                fit_scale = max(0.50, fit_scale * (float(safe_w) * 0.88 / max(1.0, max_rendered_line_w)))
+
+            base_fs = cur_base_fs
 
             # Optional Sleek Frosted Editorial Glass Card (ONLY for frosted_editorial_plate!)
             if active_arch == "frosted_editorial_plate" and block_vis_alpha > 0.02 and block_x1 > block_x0:
@@ -851,7 +888,11 @@ class KineticLyricsV3:
                                 if eff_a.ndim == 2:
                                     eff_a = eff_a[..., None]
 
-                        # 1. Blit razor-sharp word FIRST (no flare crossing through it!)
+                        # 1. Blit razor-sharp word FIRST (with portrait safe-zone clamp so zero glyphs clip!)
+                        if is_portrait:
+                            sh_b, sw_b = eff_bgr.shape[:2]
+                            bx = max(safe_left - pad_px - 4, min(safe_right + pad_px + 4 - sw_b, bx))
+                            by = max(safe_top - pad_px - 4, min(safe_bottom + pad_px + 4 - sh_b, by))
                         self._blit_premul(canvas, eff_bgr, eff_a, bx, by, alpha_mul=w_alpha)
 
                         # 2. OUTER-PERIMETER-ONLY Electric Plasma Arcs (strictly on electric_perimeter_arc so editorial styles stay 100% spotless!)

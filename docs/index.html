@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Generator V5 — Rebeldia Cosmica</title>
+  <meta name="description" content="Motor audiovisual matematico, Director IA V5, formato Reel 9:16 nativo con zonas seguras y render GPU en Google Colab." />
+  <link rel="icon" type="image/png" href="assets/rebeldia_cosmica_logo_clean.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="sacredCanvas" aria-hidden="true"></canvas>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">
+          <img src="assets/rebeldia_cosmica_logo_clean.png" alt="Logo Rebeldia Cosmica" />
+          <div class="brand-text">
+            <span class="brand-title">Cosmic Generator V5</span>
+            <span class="brand-sub">Rebeldia Cosmica</span>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Navegacion principal">
+          <a href="#motores">Motores</a>
+          <a href="#director">Director IA</a>
+          <a href="#reel">Reel 9:16</a>
+          <a href="#colab">Colab GPU</a>
+          <a href="#piloto">Sol Soledad</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Arquitectura V5.0 // Reel-First &amp; LLM Director</span>
+          </div>
+
+          <div class="sigil-stage">
+            <svg class="sigil-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <circle cx="200" cy="200" r="186" stroke="#39ff14" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="200" cy="200" r="168" stroke="#00ff66" stroke-width="0.8" stroke-dasharray="6 10" stroke-opacity="0.55" />
+              <polygon points="200,22 354,289 46,289" stroke="#39ff14" stroke-width="1" stroke-opacity="0.42" />
+              <polygon points="200,378 46,111 354,111" stroke="#00ff66" stroke-width="0.8" stroke-opacity="0.28" />
+              <circle cx="200" cy="200" r="120" stroke="#39ff14" stroke-width="0.6" stroke-opacity="0.25" />
+            </svg>
+            <img
+              class="sigil-logo"
+              src="assets/rebeldia_cosmica_logo_spin.gif"
+              alt="Logo giratorio de Rebeldia Cosmica"
+            />
+          </div>
+
+          <h1>
+            Visuales <span class="neon-text">Sinestesicos</span> Guiados por Fisica e IA
+          </h1>
+          <p class="hero-sub">
+            Cosmic Generator V5 transforma audio multi-stem en piezas verticales 9:16 listas para Reels,
+            con tipografia cinetica a 20 ms sin cortes, direccion artistica estructurada con Gemini 4
+            y render GPU en Google Colab.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://colab.research.google.com/github/santiagopradorodriguez/Cosmic-Generator/blob/main/colab/cosmic_v5_reel_colab.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Abrir en Google Colab</span>
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/santiagopradorodriguez/Cosmic-Generator"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <span>Codigo en GitHub</span>
+            </a>
+            <a class="btn btn-ghost" href="#piloto">
+              <span>Ver Piloto Sol Soledad</span>
+            </a>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <span class="stat-val">22</span>
+              <span class="stat-lbl">Motores Fisicos</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">20 ms</span>
+              <span class="stat-lbl">Sync-Lock CTC</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">9:16</span>
+              <span class="stat-lbl">Zonas Seguras</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">GPU</span>
+              <span class="stat-lbl">Colab Pipeline</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- MOTORES -->
+      <section class="section" id="motores">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Capa I // Motores y Optica</span>
+            </div>
+            <h2>22 mundos matematicos sincronizados por stem</h2>
+            <p>
+              Cada pista acustica gobierna una capa fisica independiente: graves y bateria conducen la base,
+              mientras voz y armonias esculpen la capa superior optica sin colisiones visuales.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-index">01 // PDE &amp; REACCION</div>
+              <h3>Dinamica No Lineal</h3>
+              <p>Ecuaciones diferenciales en tiempo real para turbulencia, ondas solitarias y campos biologicos.</p>
+              <div class="engine-tags">
+                <span class="tag">GS</span>
+                <span class="tag">KS</span>
+                <span class="tag">LENIA</span>
+                <span class="tag">WAVE</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-index">02 // OPTICS LAB</div>
+              <h3>Refraccion y Causticas</h3>
+              <p>Lentes Fresnel, manchas de aceite LBM, origami sinaptico y refraccion prismatica multi-stem.</p>
+              <div class="engine-tags">
+                <span class="tag">OPTICS_OIL_SLICK</span>
+                <span class="tag">OPTICS_CAUSTICS</span>
+                <span class="tag">SYNAPTIC_ORIGAMI</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-index">03 // CAMARA 3D &amp; CEL</div>
+              <h3>Cero Bordes y 16 mm</h3>
+              <p>Homografia 3D con margen seguro, gate weave 16 mm organico y halation calida opcional.</p>
+              <div class="engine-tags">
+                <span class="tag">CINEMA_HDR</span>
+                <span class="tag">ANALOG_CEL</span>
+                <span class="tag">RACK_FOCUS</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- DIRECTOR IA V5 -->
+      <section class="section" id="director">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Capa II // Inteligencia de Direccion</span>
+            </div>
+            <h2>Director IA V5 con Gemini 4 Neon / Hydrogen</h2>
+            <p>
+              Reemplaza la seleccion aislada por un modulo estructurado que analiza toda la cancion,
+              planifica motores por seccion respetando pares prohibidos y selecciona los mejores ganchos para Reel.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-index">SCHEMA ESTRICTO</div>
+              <h3>Guion Validado</h3>
+              <p>Devuelve concepto visual, modo artistico, intensidad de neon, motor primario y overlay validado por contrato JSON.</p>
+            </article>
+            <article class="card">
+              <div class="card-index">REEL HOOKS</div>
+              <h3>Deteccion de Climax</h3>
+              <p>Rankea hasta 3 tramos no solapados de 15 a 30 s alineados a estribillos, drops y frases completas.</p>
+            </article>
+            <article class="card">
+              <div class="card-index">RESILIENCIA</div>
+              <h3>Fallback Offline MIR</h3>
+              <p>Si no hay API key configurada, el sistema cae automaticamente al cerebro MIR y analisis lexico local.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- FORMATO REEL 9:16 -->
+      <section class="section" id="reel">
+        <div class="container">
+          <div class="grid-2">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>Capa III // Vertical Nativo</span>
+              </div>
+              <h2>Reel 9:16 adaptado: cero letras cortadas</h2>
+              <p style="color: var(--text-muted); margin-top: 10px;">
+                En lugar de recortar un video horizontal, el motor renderiza de forma nativa en 1080x1920
+                y encierra cada palabra dentro del area segura de Instagram Reels, TikTok y YouTube Shorts.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <span class="bullet-mark"></span>
+                  <span><strong>Margenes seguros reales:</strong> 8% izquierda, 16% derecha (libre de botones), 18% superior y 28% inferior.</span>
+                </li>
+                <li>
+                  <span class="bullet-mark"></span>
+                  <span><strong>Auto-ajuste dinamico:</strong> si una frase supera el ancho seguro, escala la tipografia y re-envuelve hasta 3 lineas.</span>
+                </li>
+                <li>
+                  <span class="bullet-mark"></span>
+                  <span><strong>Outro Card vertical:</strong> cierre de 3 s con el logo limpio de Rebeldia Cosmica, titulo y artista centrados.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="phone-frame" aria-label="Diagrama de zona segura 9:16">
+                <div class="phone-bg"></div>
+                <div class="safe-box">
+                  <span class="safe-badge">Zona Segura 9:16</span>
+                  <div class="safe-lyric">SOL<br />SOLEDAD</div>
+                </div>
+                <div class="ui-rail" aria-hidden="true">
+                  <span class="ui-dot"></span>
+                  <span class="ui-dot"></span>
+                  <span class="ui-dot"></span>
+                </div>
+                <div class="ui-bottom-bar">Area reservada UI / Caption</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- COLAB GPU -->
+      <section class="section" id="colab">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Capa IV // Computo Cloud</span>
+            </div>
+            <h2>Google Colab GPU sin popups de autenticacion</h2>
+            <p>
+              Con un token unico de rclone guardado en Colab Secrets (<code>RCLONE_CONF</code>),
+              el notebook descarga tu audio, renderiza el Reel en GPU y sube el MP4 final a Drive sin pedir login cada vez.
+            </p>
+          </div>
+
+          <div class="flow-grid">
+            <article class="card">
+              <div class="card-index">PASO 01</div>
+              <h3>Subida a Drive</h3>
+              <p>Coloca tu FLAC/WAV en <code>CosmicGenerator_V5/</code> via CLI o Google Drive.</p>
+            </article>
+            <article class="card">
+              <div class="card-index">PASO 02</div>
+              <h3>Colab Secrets</h3>
+              <p>Carga <code>RCLONE_CONF</code> (y opcionalmente <code>GEMINI_API_KEY</code>) una sola vez.</p>
+            </article>
+            <article class="card">
+              <div class="card-index">PASO 03</div>
+              <h3>Render Paralelo</h3>
+              <p>Ejecuta <code>cosmic_v3.py --target reel_9x16</code> sobre GPU/CPU de Colab.</p>
+            </article>
+            <article class="card">
+              <div class="card-index">PASO 04</div>
+              <h3>Entrega Lista</h3>
+              <p>Sube automaticamente el Reel final y el <code>director_plan.json</code> a Drive.</p>
+            </article>
+          </div>
+
+          <pre class="code-block"><code># Obtener token OAuth de Google Drive una sola vez en tu PC:
+rclone authorize "drive"
+# Guardar el bloque [gdrive] en Colab Secrets bajo la clave: RCLONE_CONF</code></pre>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- PILOTO SOL SOLEDAD -->
+      <section class="section" id="piloto">
+        <div class="container">
+          <div class="grid-2">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>Showcase Piloto V5</span>
+              </div>
+              <h2>Sol Soledad — Prueba vertical 9:16</h2>
+              <p style="color: var(--text-muted); margin-top: 10px;">
+                Pipeline ejecutado sobre el master real de <strong>Sol Soledad</strong> (Rebeldia Cosmica)
+                validando analisis MIR, seleccion de gancho, tipografia vertical en zona segura y Outro Card.
+              </p>
+
+              <table class="meta-table" id="pilotTable">
+                <tbody>
+                  <tr><td>Pista</td><td>Sol Soledad</td></tr>
+                  <tr><td>Artista</td><td>Rebeldia Cosmica</td></tr>
+                  <tr><td>BPM Detectado</td><td id="pilotBpm">180.15 BPM</td></tr>
+                  <tr><td>Hook #1 Reel</td><td id="pilotHook">160.17s – 180.17s (chorus_14)</td></tr>
+                  <tr><td>Resolucion</td><td>9:16 Nativo (1080x1920)</td></tr>
+                  <tr><td>Paleta</td><td>Obsidian / Neon Green #39FF14</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <img
+                class="pilot-preview-img"
+                src="assets/sol_soledad_reel_preview.jpg"
+                alt="Frame de prueba vertical Reel 9:16 de Sol Soledad"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        Cosmic Generator V5 &middot; Rebeldia Cosmica &middot;
+        <a href="https://github.com/santiagopradorodriguez/Cosmic-Generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

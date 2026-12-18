@@ -83,7 +83,7 @@ def render_v3_target(
 def main():
     ap = argparse.ArgumentParser(description="Cosmic-Generator V4.0 Modular / V3.8.3 Sync-Lock CLI")
     ap.add_argument("input", help="Cualquier archivo de audio (.wav/.flac/.mp3) O un project.json")
-    ap.add_argument("--target", choices=["preview", "master_16x9", "visualizer_16x9", "reel_9x16", "spotify_canvas", "all"], default="preview")
+    ap.add_argument("--target", choices=["preview", "master_16x9", "visualizer_16x9", "reel_9x16", "reel_preview", "reel_pack", "spotify_canvas", "all"], default="preview")
     ap.add_argument("--preview", action="store_true", help="Atajo para --target preview")
     ap.add_argument("--audit-only", action="store_true", help="Corre el Cerebro Sinestesico, guarda director_plan.json y muestra auditoria sin renderizar")
     ap.add_argument("--ai-director", action="store_true", help="Activa co-director semantico hibrido opcional (Gemini/Ollama)")
@@ -92,6 +92,7 @@ def main():
     ap.add_argument("--vocals-wav", default=None, help="Ruta explicita a stem vocal limpio de estudio (ej. STEMS/04_Voces.wav)")
     ap.add_argument("--realign-lyrics", action="store_true", help="Fuerza alineacion palabra-por-palabra CTC 20 ms sobre stem vocal")
     ap.add_argument("--lyrics-mode", choices=["kinetic", "editorial"], default=None, help="Tipografia cinetica V3 (default) o editorial V2")
+    ap.add_argument("--outro-card", action="store_true", help="Agrega Outro Branding Card de 3s al final del video")
     ap.add_argument("--art-mode", choices=["auto", "cinema_hdr", "analog_cel"], default="auto")
     ap.add_argument("--neon", choices=["low", "medium", "high", "ultra"], default="high")
     ap.add_argument("--workers", type=int, default=1, help="Cantidad de procesos paralelos por chunks alineados a escenas (ej. --workers 4)")
@@ -210,6 +211,39 @@ def main():
         return
 
     req_target = "preview" if args.preview else args.target
+    if req_target == "reel_pack":
+        from pipeline.config_presets import pick_best_reel_hooks
+        hooks = pick_best_reel_hooks(plan, float(plan.get("duration", 180.0)), clip_duration=20.0, count=3)
+        out_dir = cfg.get("project", {}).get("output_dir", "RENDERS")
+        slug = "".join(c if c.isalnum() else "_" for c in cfg.get("project", {}).get("title", "project")).strip("_").lower()
+        for hi, hk in enumerate(hooks, 1):
+            render_target_modular(
+                cfg=cfg,
+                target_name="reel_9x16",
+                audio_data=audio_data,
+                plan=plan,
+                pal_cfg=pal_cfg,
+                lyrics_path=active_lyrics,
+                lyrics_mode=lyrics_mode,
+                audio_path=audio_path,
+                overrides={
+                    "width": args.width,
+                    "height": args.height,
+                    "fps": args.fps,
+                    "start_sec": float(hk["start"]),
+                    "duration": float(hk["duration"]),
+                    "no_lyrics": args.no_lyrics,
+                    "no_audio": args.no_audio,
+                    "output": os.path.join(out_dir, f"{slug}_reel_hook{hi}.mp4"),
+                    "art_mode": args.art_mode,
+                    "enable_hybrids": (not args.no_hybrids),
+                    "seed": run_seed,
+                    "outro_card": bool(args.outro_card or cfg.get("exports", {}).get("reel_9x16", {}).get("outro_card", False)),
+                },
+                workers=args.workers,
+            )
+        return
+
     targets = ["preview", "master_16x9", "reel_9x16", "spotify_canvas"] if req_target == "all" else [req_target]
     overrides = {
         "width": args.width,
@@ -223,6 +257,7 @@ def main():
         "art_mode": args.art_mode,
         "enable_hybrids": (not args.no_hybrids),
         "seed": run_seed,
+        "outro_card": bool(args.outro_card),
     }
 
     for tgt in targets:

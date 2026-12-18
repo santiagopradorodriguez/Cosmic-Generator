@@ -1,0 +1,90 @@
+{
+  "segments": [
+    {
+      "start": 160.57,
+      "end": 164.57,
+      "text": "Sol Soledad, luz en la oscuridad",
+      "words": [
+        {
+          "text": "Sol",
+          "start": 160.57,
+          "end": 161.27
+        },
+        {
+          "text": "Soledad,",
+          "start": 161.32,
+          "end": 162.27
+        },
+        {
+          "text": "luz",
+          "start": 162.32,
+          "end": 162.77
+        },
+        {
+          "text": "en",
+          "start": 162.82,
+          "end": 163.12
+        },
+        {
+          "text": "la",
+          "start": 163.17,
+          "end": 163.42
+        },
+        {
+          "text": "oscuridad",
+          "start": 163.47,
+          "end": 164.52
+        }
+      ]
+    },
+    {
+      "start": 164.97,
+      "end": 168.97,
+      "text": "Rebeldia Cosmica vibra en vertical",
+      "words": [
+        {
+          "text": "Rebeldia",
+          "start": 164.97,
+          "end": 165.87
+        },
+        {
+          "text": "Cosmica",
+          "start": 165.92,
+          "end": 166.82
+        },
+        {
+          "text": "vibra",
+          "start": 166.87,
+          "end": 167.52
+        },
+        {
+          "text": "en",
+          "start": 167.57,
+          "end": 167.92
+        },
+        {
+          "text": "vertical",
+          "start": 167.97,
+          "end": 168.92
+        }
+      ]
+    },
+    {
+      "start": 169.37,
+      "end": 171.97,
+      "text": "Sol Soledad",
+      "words": [
+        {
+          "text": "Sol",
+          "start": 169.37,
+          "end": 170.37
+        },
+        {
+          "text": "Soledad",
+          "start": 170.42,
+          "end": 171.87
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ NEON_PROFILES = {
 }
 
 ART_MODES = ("auto", "cinema_hdr", "analog_cel")
-RENDER_TARGETS = ("preview", "master_16x9", "visualizer_16x9", "reel_9x16", "spotify_canvas", "all")
+RENDER_TARGETS = ("preview", "master_16x9", "visualizer_16x9", "reel_9x16", "reel_preview", "reel_pack", "spotify_canvas", "all")
 
 
 def slugify(text: str, default: str = "project") -> str:
@@ -86,19 +86,91 @@ def pick_auto_preview_window(plan: dict, duration: float, default_dur: float = 2
     return round(st, 2), min(default_dur, max(8.0, duration - st))
 
 
+def pick_best_reel_hooks(plan: dict, duration: float, clip_duration: float = 20.0, count: int = 3) -> list[dict]:
+    """Selects up to `count` non-overlapping vertical Reel windows (15-30s).
+    Prioritizes LLM Director `plan['reel_hooks']`, then structural drops/choruses/high-arousal peaks."""
+    dur = max(1.0, float(duration or plan.get("duration", 180.0)))
+    clip_d = min(dur, max(10.0, float(clip_duration)))
+    chosen: list[dict] = []
+
+    def _overlaps(s0: float, s1: float) -> bool:
+        for h in chosen:
+            if s0 < float(h["end"]) - 1.5 and s1 > float(h["start"]) + 1.5:
+                return True
+        return False
+
+    # 1. Prefer LLM-selected hooks if present and valid
+    for item in (plan.get("reel_hooks") or []):
+        try:
+            st = max(0.0, min(dur - 8.0, float(item.get("start", 0.0))))
+            en = max(st + 8.0, min(dur, float(item.get("end", st + clip_d))))
+        except Exception:
+            continue
+        if not _overlaps(st, en):
+            chosen.append({
+                "start": round(st, 2),
+                "end": round(en, 2),
+                "duration": round(en - st, 2),
+                "label": str(item.get("label") or f"Hook {len(chosen) + 1}"),
+                "reason": str(item.get("reason") or "LLM Director V5 selection"),
+            })
+        if len(chosen) >= count:
+            return chosen
+
+    # 2. Fill remaining slots from song sections (chorus / structural_hit / high arousal)
+    secs = list(plan.get("sections") or [])
+    scored = []
+    for s in secs:
+        st_s = float(s.get("start", 0.0))
+        role = str(s.get("role", ""))
+        arousal = float(s.get("arousal", 0.5))
+        score = arousal + (0.6 if role == "chorus" else 0.0) + (0.45 if s.get("structural_hit") else 0.0)
+        scored.append((score, st_s, role, s.get("name", role or "section")))
+    scored.sort(key=lambda x: x[0], reverse=True)
+
+    for score, st_s, role, name in scored:
+        st = max(0.0, min(max(0.0, dur - clip_d), st_s))
+        en = min(dur, st + clip_d)
+        if not _overlaps(st, en):
+            chosen.append({
+                "start": round(st, 2),
+                "end": round(en, 2),
+                "duration": round(en - st, 2),
+                "label": f"{role.title() or 'Peak'} Hook",
+                "reason": f"MIR energy peak ({name}, score={score:.2f})",
+            })
+        if len(chosen) >= count:
+            break
+
+    if not chosen:
+        st = min(max(0.0, dur * 0.25), max(0.0, dur - clip_d))
+        en = min(dur, st + clip_d)
+        chosen.append({
+            "start": round(st, 2),
+            "end": round(en, 2),
+            "duration": round(en - st, 2),
+            "label": "Auto Hook 1",
+            "reason": "Fallback window",
+        })
+    return chosen
+
+
 def resolve_target_spec(cfg: dict, target_name: str, plan: dict) -> dict:
     """Devuelve las especificaciones efectivas (resolucion, fps, ventana, audio, watermark) del target."""
     dur = float(plan.get("duration", 180.0))
     auto_prev_st, auto_prev_dur = pick_auto_preview_window(plan, dur, 28.0)
-    choruses = [s for s in plan.get("sections", []) if s.get("role") == "chorus"]
-    auto_chorus_st = float(choruses[0]["start"]) if choruses else max(0.0, dur * 0.28)
+    hooks = pick_best_reel_hooks(plan, dur, clip_duration=20.0, count=3)
+    best_hook = hooks[0]
+    auto_chorus_st = float(best_hook["start"])
+    auto_reel_dur = float(best_hook["duration"])
 
     default_specs = {
         "master_16x9":     {"width": 1920, "height": 1080, "fps": 24, "lyrics": True,  "crf": 18, "maxrate": "14M", "audio": True},
         "visualizer_16x9": {"width": 1920, "height": 1080, "fps": 24, "lyrics": False, "crf": 18, "maxrate": "14M", "audio": True},
-        "reel_9x16":       {"width": 1080, "height": 1920, "fps": 24, "lyrics": False, "crf": 18, "maxrate": "12M", "audio": True,  "start": auto_chorus_st, "duration": 15.0},
+        "reel_9x16":       {"width": 1080, "height": 1920, "fps": 24, "lyrics": True,  "crf": 18, "maxrate": "12M", "audio": True,  "start": auto_chorus_st, "duration": auto_reel_dur},
+        "reel_preview":    {"width": 540,  "height": 960,  "fps": 24, "lyrics": True,  "crf": 21, "maxrate": "5M",  "audio": True,  "start": auto_chorus_st, "duration": min(15.0, auto_reel_dur)},
         "spotify_canvas":  {"width": 1080, "height": 1920, "fps": 24, "lyrics": False, "crf": 18, "maxrate": "10M", "audio": False, "start": auto_chorus_st + 2.0, "duration": 8.0, "loop_crossfade": 1.2},
-        "preview":         {"width": 1280, "height": 720,  "fps": 24, "lyrics": True,  "crf": 20, "maxrate": "8M",  "audio": True,  "start": auto_prev_st, "duration": auto_prev_dur, "watermark": "PREVIEW - COSMIC GENERATOR V4"},
+        "preview":         {"width": 1280, "height": 720,  "fps": 24, "lyrics": True,  "crf": 20, "maxrate": "8M",  "audio": True,  "start": auto_prev_st, "duration": auto_prev_dur, "watermark": "PREVIEW - COSMIC GENERATOR V5"},
     }
     exports = cfg.get("exports", {})
     return {**default_specs.get(target_name, default_specs["master_16x9"]), **exports.get(target_name, {})}

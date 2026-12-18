@@ -35,7 +35,7 @@ class LyricsPatchRequest(BaseModel):
 
 
 class RenderRequest(BaseModel):
-    target: Literal["preview", "master_16x9", "visualizer_16x9", "reel_9x16", "spotify_canvas", "all"] = "preview"
+    target: Literal["preview", "master_16x9", "visualizer_16x9", "reel_9x16", "reel_preview", "reel_pack", "spotify_canvas", "all"] = "preview"
     art_mode: Literal["auto", "cinema_hdr", "analog_cel"] = "auto"
     neon: Literal["low", "medium", "high", "ultra"] = "high"
     preset: str = "auto"
