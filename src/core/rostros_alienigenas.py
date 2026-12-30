@@ -13,8 +13,12 @@ class AlienGenerator:
         self.h = h
         self.t = 0.0
         
-        # Generar mapas de coordenadas estáticos
-        self.xx, self.yy = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h))
+        # Generar mapas de coordenadas estáticos isotrópicos (sin estiramiento en 9:16 ni 16:9)
+        min_s = max(float(min(w, h)), 1.0)
+        self.xx, self.yy = np.meshgrid(
+            np.linspace(-w / min_s, w / min_s, w),
+            np.linspace(-h / min_s, h / min_s, h),
+        )
         
         # Buffer de reacción-difusión simplificado (Opcional para texturas vivas)
         self.rd_u = np.ones((h, w), dtype=np.float32)

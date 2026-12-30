@@ -89,6 +89,25 @@ def _make_lenia_kernel(r: int = 11) -> np.ndarray:
     return k / (np.sum(k) + 1e-6)
 
 
+def _resize_cover_ar(img: np.ndarray, target_w: int, target_h: int, interp: int = cv2.INTER_CUBIC) -> np.ndarray:
+    """Aspect-preserving cover resize (crop-to-fill) so portrait 9:16 and landscape 16:9 never stretch."""
+    ih, iw = img.shape[:2]
+    tw, th = int(target_w), int(target_h)
+    if iw == tw and ih == th:
+        return img
+    src_ar = iw / max(float(ih), 1.0)
+    dst_ar = tw / max(float(th), 1.0)
+    if abs(src_ar - dst_ar) < 0.02:
+        return cv2.resize(img, (tw, th), interpolation=interp)
+    scale = max(tw / max(float(iw), 1.0), th / max(float(ih), 1.0))
+    nw = max(tw, int(round(iw * scale)))
+    nh = max(th, int(round(ih * scale)))
+    resized = cv2.resize(img, (nw, nh), interpolation=interp)
+    x0 = (nw - tw) // 2
+    y0 = (nh - th) // 2
+    return resized[y0:y0 + th, x0:x0 + tw]
+
+
 class PhysicsMultiverseV4:
     """
     Motor unificado V4.0 que alberga TODOS los motores de Cosmic Generator
@@ -173,8 +192,11 @@ class PhysicsMultiverseV4:
         self.lenia_kernel = _make_lenia_kernel(12)
         self._seed_lenia()
 
-        # 10. LBM Navier-Stokes D2Q9 (Vectorizado NumPy ultra-rápido, funciona con o sin Numba)
-        self.lbm_nx, self.lbm_ny = 200, 112
+        # 10. LBM Navier-Stokes D2Q9 (aspect-preserving for both 16:9 and 9:16)
+        if self.h > self.w:
+            self.lbm_nx, self.lbm_ny = 112, 200
+        else:
+            self.lbm_nx, self.lbm_ny = 200, 112
         self.lbm_w = np.array([4/9, 1/9, 1/9, 1/9, 1/9, 1/36, 1/36, 1/36, 1/36], dtype=np.float32)
         self.lbm_cx = np.array([0, 1, 0, -1, 0, 1, -1, -1, 1], dtype=np.int32)
         self.lbm_cy = np.array([0, 0, 1, 0, -1, 1, 1, -1, -1], dtype=np.int32)
@@ -190,7 +212,11 @@ class PhysicsMultiverseV4:
         self.projectm = ProjectMWrapper(self.sw, self.sh)
 
         # 13. CPPN, Alien, Relativity, Swarms
-        self.cppn = CPPNEngine(max(120, self.sw // 2), max(68, self.sh // 2), hidden_size=24, num_layers=4, seed=seed)
+        if self.h > self.w:
+            cppn_w, cppn_h = max(68, self.sw // 2), max(120, self.sh // 2)
+        else:
+            cppn_w, cppn_h = max(120, self.sw // 2), max(68, self.sh // 2)
+        self.cppn = CPPNEngine(cppn_w, cppn_h, hidden_size=24, num_layers=4, seed=seed)
         self.alien = AlienGenerator(self.sw, self.sh)
         self.relativity = MotorRelatividad(self.w, self.h)
         self.lorenz = LorenzSwarm(self.w, self.h, num_attractors=8)
@@ -200,8 +226,9 @@ class PhysicsMultiverseV4:
     def _seed_gs(self):
         """V3.3 Full-frame organic Perlin-like labyrinth seed for Gray-Scott (ZERO isolated bullseye circles!)."""
         yy, xx = np.mgrid[0:self.sh, 0:self.sw].astype(np.float32)
-        nx = xx / max(self.sw, 1.0) * 6.0
-        ny = yy / max(self.sh, 1.0) * 6.0
+        min_s = max(float(min(self.sw, self.sh)), 1.0)
+        nx = xx / min_s * 3.4
+        ny = yy / min_s * 3.4
         # Smooth organic multi-frequency wave ridges across the entire canvas -> instant Turing coral labyrinth!
         organic = (
             np.sin(nx * 1.9 + np.cos(ny * 2.3) * 1.4)
@@ -466,7 +493,7 @@ class PhysicsMultiverseV4:
                 self.U, self.U_next = self.U_next, self.U
                 self.V, self.V_next = self.V_next, self.V
             gs_n = self.V / (np.max(self.V) + 1e-6)
-            lbm_r = cv2.resize(lbm_vis, (self.sw, self.sh), interpolation=cv2.INTER_LINEAR)
+            lbm_r = _resize_cover_ar(lbm_vis, self.sw, self.sh, interp=cv2.INTER_LINEAR)
             combined_h = np.clip(gs_n * 0.72 + lbm_r * 0.45, 0.0, 1.0)
             oil_sm = thin_film_iridescence(
                 combined_h,
@@ -474,7 +501,7 @@ class PhysicsMultiverseV4:
                 film_scale=2.2 + harm * 1.4,
                 palette_key=palette_key or "liquid_oil_70s",
             )
-            frame_bgr = cv2.resize(oil_sm, (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            frame_bgr = _resize_cover_ar(oil_sm, self.w, self.h, interp=cv2.INTER_CUBIC)
             if relief_strength > 0.05:
                 frame_bgr = CinemaPostFX.shade_heightfield_3d(combined_h, frame_bgr, light_angle=t * 0.5, strength=relief_strength * 0.85)
 
@@ -512,7 +539,7 @@ class PhysicsMultiverseV4:
             log_c = np.log1p(cv2.GaussianBlur(self.clifford_grid, (3, 3), 0) * 1.4)
             cliff_n = np.clip(log_c / (float(np.percentile(log_c, 99.5)) + 1e-6), 0.0, 1.0)
             cliff_col = apply_curated_palette(cliff_n, palette_key or "electric_cobalt", gamma=0.92)
-            cliff_hd = cv2.resize(cliff_col, (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            cliff_hd = _resize_cover_ar(cliff_col, self.w, self.h, interp=cv2.INTER_CUBIC)
             frame_bgr = snell_caustics_refract(
                 wave_h, cliff_hd,
                 refract_strength=22.0 + harm * 32.0 + kick * 18.0,
@@ -522,8 +549,11 @@ class PhysicsMultiverseV4:
 
         elif eng == "COUPLED_QUANTUM_KERR":
             # ECOSISTEMA ACOPLADO V6: Condensado Cuantico GPE (Domain Coloring de fase) + Lente Gravitacional de Kerr
-            xs = np.linspace(-1.2, 1.2, self.sw, dtype=np.float32)
-            ys = np.linspace(-1.2, 1.2, self.sh, dtype=np.float32)
+            min_g = max(float(min(self.sw, self.sh)), 1.0)
+            gx_span = 1.2 * (self.sw / min_g)
+            gy_span = 1.2 * (self.sh / min_g)
+            xs = np.linspace(-gx_span, gx_span, self.sw, dtype=np.float32)
+            ys = np.linspace(-gy_span, gy_span, self.sh, dtype=np.float32)
             xx, yy = np.meshgrid(xs, ys)
             self.gpe_V[:] = (0.14 + kick * 0.18) * (xx * xx + yy * yy) + 0.08 * np.sin(xx * 5.0 + t) * np.cos(yy * 5.0 - t)
             for _ in range(6):
@@ -572,8 +602,9 @@ class PhysicsMultiverseV4:
         elif eng == "WAVE":
             # V3.6.1 Smooth Flowing Oceanic Wave Interference (ZERO isolated point-drop concentric circles!)
             yy_w, xx_w = np.mgrid[0:self.sh, 0:self.sw].astype(np.float32)
-            nx_w = (xx_w / max(self.sw, 1.0)) * 2.0 - 1.0
-            ny_w = (yy_w / max(self.sh, 1.0)) * 2.0 - 1.0
+            min_w = max(float(min(self.sw, self.sh)), 1.0) * 0.5
+            nx_w = (xx_w - self.sw * 0.5) / min_w
+            ny_w = (yy_w - self.sh * 0.5) / min_w
             # Gentle continuous planar cross-wave driving along borders & fluid interior -> silky ocean caustics!
             # V3.7 High-detail multi-octave caustic interference web (crisp glowing liquid light threads!)
             w1 = np.sin(nx_w * 11.5 + ny_w * 6.2 + np.cos(ny_w * 4.5 - t * 1.2) * 1.6 - t * (2.4 + harm * 1.2))
@@ -717,13 +748,13 @@ class PhysicsMultiverseV4:
 
         elif eng == "PROJECTM":
             pm_rgb = self.projectm.generate_frame(max(0.25, kick), max(0.25, harm), max(0.2, cymbals), kick > 0.65)
-            frame_bgr = cv2.resize(cv2.cvtColor(pm_rgb, cv2.COLOR_RGB2BGR), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            frame_bgr = _resize_cover_ar(cv2.cvtColor(pm_rgb, cv2.COLOR_RGB2BGR), self.w, self.h, interp=cv2.INTER_CUBIC)
 
         elif eng == "CPPN":
             scalar_field = self.cppn.generate_frame(t, harm + kick)
 
         elif eng == "ALIEN":
-            frame_bgr = cv2.resize(self.alien.procesar(harm, kick, cymbals), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            frame_bgr = _resize_cover_ar(self.alien.procesar(harm, kick, cymbals), self.w, self.h, interp=cv2.INTER_CUBIC)
 
         elif eng == "RELATIVITY":
             frame_bgr = cinema_fx.render_moire_tunnel(t * 0.7, kick, harm, beat_phase, act_idx=act_idx)
@@ -784,7 +815,7 @@ class PhysicsMultiverseV4:
             else:
                 colored_small = self.lut.apply(scalar_field, cmap_name, gamma=1.12)
 
-            frame_bgr = cv2.resize(colored_small, (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            frame_bgr = _resize_cover_ar(colored_small, self.w, self.h, interp=cv2.INTER_CUBIC)
             if om == "caustics":
                 frame_bgr = snell_caustics_refract(
                     scalar_field, frame_bgr,

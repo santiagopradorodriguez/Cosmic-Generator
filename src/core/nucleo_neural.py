@@ -15,9 +15,12 @@ class CPPNEngine:
         
         np.random.seed(seed)
         
-        # Generar cuadrícula de coordenadas espaciales normalizadas (-1 a 1)
-        x = np.linspace(-1, 1, width)
-        y = np.linspace(-1, 1, height)
+        # Generar cuadrícula de coordenadas espaciales isotrópicas (sin estiramiento en 9:16 ni 16:9)
+        min_s = max(float(min(width, height)), 1.0)
+        sx = width / min_s
+        sy = height / min_s
+        x = np.linspace(-sx, sx, width)
+        y = np.linspace(-sy, sy, height)
         xv, yv = np.meshgrid(x, y)
         
         # Flatten para vectorizar el cálculo (N, 1)

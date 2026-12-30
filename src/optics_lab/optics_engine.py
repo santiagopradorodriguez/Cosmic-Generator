@@ -69,6 +69,24 @@ class OpticalRenderer:
         inv = 1.0 / (np.sqrt(gx * gx + gy * gy + nz * nz) + 1e-6)
         return -gx * inv, -gy * inv, nz * inv
 
+    @staticmethod
+    def _resize_cover(img: np.ndarray, target_w: int, target_h: int, interp: int = cv2.INTER_CUBIC) -> np.ndarray:
+        """Aspect-preserving resize: scales uniformly and center-crops if aspect ratios differ."""
+        sh, sw = img.shape[:2]
+        if sh == target_h and sw == target_w:
+            return img
+        ar_src = sw / max(float(sh), 1.0)
+        ar_dst = target_w / max(float(target_h), 1.0)
+        if abs(ar_src - ar_dst) <= 0.04:
+            return cv2.resize(img, (target_w, target_h), interpolation=interp)
+        scale = max(target_w / max(float(sw), 1.0), target_h / max(float(sh), 1.0))
+        nw = max(target_w, int(round(sw * scale)))
+        nh = max(target_h, int(round(sh * scale)))
+        resized = cv2.resize(img, (nw, nh), interpolation=interp)
+        x0 = (nw - target_w) // 2
+        y0 = (nh - target_h) // 2
+        return resized[y0:y0 + target_h, x0:x0 + target_w]
+
     def thin_film_interference(
         self,
         thickness_field: np.ndarray,
@@ -79,7 +97,7 @@ class OpticalRenderer:
         spec_strength: float = 0.95,
     ) -> np.ndarray:
         pal = OPTICAL_PALETTES.get(palette_key, OPTICAL_PALETTES["chica_lunar_oil"])
-        f = cv2.resize(thickness_field.astype(np.float32), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+        f = self._resize_cover(thickness_field.astype(np.float32), self.w, self.h, interp=cv2.INTER_CUBIC)
         f = cv2.GaussianBlur(np.clip(np.nan_to_num(f), 0.0, 1.0), (0, 0), 2.2)
 
         nx, ny, nz = self._surface_normals(f, slope_scale=5.2)
@@ -104,7 +122,7 @@ class OpticalRenderer:
         spec = np.power(np.clip((nx * hx + ny * hy + nz * hz) / hlen, 0.0, 1.0), 28.0)
 
         if energy_mask is not None:
-            em = cv2.resize(energy_mask.astype(np.float32), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            em = self._resize_cover(energy_mask.astype(np.float32), self.w, self.h, interp=cv2.INTER_CUBIC)
             vis = np.clip(np.power(np.clip(em, 0.0, 1.0), 0.68), 0.03, 1.0)
         else:
             vis = np.clip(np.power(f, 0.65), 0.03, 1.0)
@@ -126,13 +144,13 @@ class OpticalRenderer:
         caustic_intensity: float = 1.15,
         caustic_tint_bgr: tuple = (255, 190, 55),
     ) -> np.ndarray:
-        h_f = cv2.resize(wave_heightfield.astype(np.float32), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+        h_f = self._resize_cover(wave_heightfield.astype(np.float32), self.w, self.h, interp=cv2.INTER_CUBIC)
         h_f = cv2.GaussianBlur(h_f, (0, 0), 4.5)
         gx = cv2.Sobel(h_f, cv2.CV_32F, 1, 0, ksize=5) * 0.25
         gy = cv2.Sobel(h_f, cv2.CV_32F, 0, 1, ksize=5) * 0.25
 
         if bg_layer_bgr.shape[:2] != (self.h, self.w):
-            bg_layer_bgr = cv2.resize(bg_layer_bgr, (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+            bg_layer_bgr = self._resize_cover(bg_layer_bgr, self.w, self.h, interp=cv2.INTER_CUBIC)
 
         b, g, r = cv2.split(bg_layer_bgr)
         s_g = float(refract_strength)
@@ -197,7 +215,7 @@ class OpticalRenderer:
         vortex_col = np.array([255.0, 210.0, 120.0], dtype=np.float32) / 255.0
         bgr = bgr + vortex_mask[..., None] * vortex_col * float(vortex_boost)
 
-        bgr_hd = cv2.resize(np.clip(bgr * 255.0, 0, 255).astype(np.uint8), (self.w, self.h), interpolation=cv2.INTER_CUBIC)
+        bgr_hd = self._resize_cover(np.clip(bgr * 255.0, 0, 255).astype(np.uint8), self.w, self.h, interp=cv2.INTER_CUBIC)
         bgr_hd = cv2.GaussianBlur(bgr_hd, (3, 3), 0)
         return bgr_hd
 

@@ -145,6 +145,25 @@ def thin_film_iridescence(
     return np.clip(color * 255.0, 0, 255).astype(np.uint8)
 
 
+def _resize_cover(img: np.ndarray, target_w: int, target_h: int, interp: int = cv2.INTER_CUBIC) -> np.ndarray:
+    """Aspect-preserving cover resize (crop-to-fill) to prevent vertical/horizontal stretching."""
+    ih, iw = img.shape[:2]
+    tw, th = int(target_w), int(target_h)
+    if iw == tw and ih == th:
+        return img
+    src_ar = iw / max(float(ih), 1.0)
+    dst_ar = tw / max(float(th), 1.0)
+    if abs(src_ar - dst_ar) < 0.02:
+        return cv2.resize(img, (tw, th), interpolation=interp)
+    scale = max(tw / max(float(iw), 1.0), th / max(float(ih), 1.0))
+    nw = max(tw, int(round(iw * scale)))
+    nh = max(th, int(round(ih * scale)))
+    resized = cv2.resize(img, (nw, nh), interpolation=interp)
+    x0 = (nw - tw) // 2
+    y0 = (nh - th) // 2
+    return resized[y0:y0 + th, x0:x0 + tw]
+
+
 def snell_caustics_refract(
     heightfield: np.ndarray,
     background_bgr: np.ndarray,
@@ -157,7 +176,7 @@ def snell_caustics_refract(
     y calcula redes de causticas donde convergen los rayos refractados.
     """
     h, w = background_bgr.shape[:2]
-    hf = cv2.resize(heightfield.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    hf = _resize_cover(heightfield.astype(np.float32), w, h, interp=cv2.INTER_CUBIC)
     hf = cv2.GaussianBlur(hf, (5, 5), 0)
 
     gx = cv2.Sobel(hf, cv2.CV_32F, 1, 0, ksize=3)
@@ -215,7 +234,7 @@ def quantum_phase_coloring(
     lum = np.power(dens_n, 0.72)[..., None]
     bgr = np.stack([ch_b, ch_g, ch_r], axis=-1) * lum + vort * 0.75
     img = np.clip(bgr * 255.0, 0, 255).astype(np.uint8)
-    return cv2.resize(img, (int(out_w), int(out_h)), interpolation=cv2.INTER_CUBIC)
+    return _resize_cover(img, int(out_w), int(out_h), interp=cv2.INTER_CUBIC)
 
 
 def advect_field_by_velocity(field: np.ndarray, ux: np.ndarray, uy: np.ndarray, strength: float = 2.2) -> np.ndarray:

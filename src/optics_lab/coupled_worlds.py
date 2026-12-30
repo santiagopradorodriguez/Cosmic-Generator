@@ -14,7 +14,13 @@ class OilSlickLBMGrayScottWorld:
         self.optics = OpticalRenderer(width, height)
         np.random.seed(seed)
 
-        self.nx, self.ny = 256, 144
+        # Aspect-preserving LBM/GS simulation grid (zero vertical stretch in 9:16 Reels!)
+        if height > width:
+            self.nx = max(96, int(round(256 * (width / max(float(height), 1.0)))) & ~1)
+            self.ny = 256
+        else:
+            self.nx = 256
+            self.ny = max(96, int(round(256 * (height / max(float(width), 1.0)))) & ~1)
 
         self.lbm_w = np.array([4/9, 1/9, 1/9, 1/9, 1/9, 1/36, 1/36, 1/36, 1/36], dtype=np.float32)
         self.lbm_cx = np.array([0, 1, 0, -1, 0, 1, -1, -1, 1], dtype=np.int32)
@@ -184,7 +190,13 @@ class CausticsWaveCliffordWorld:
         self.optics = OpticalRenderer(width, height)
         np.random.seed(seed)
 
-        self.sw, self.sh = 480, 270
+        # Aspect-preserving wave/Clifford simulation grid (zero portrait squash!)
+        if height > width:
+            self.sw = max(160, int(round(480 * (width / max(float(height), 1.0)))) & ~1)
+            self.sh = 480
+        else:
+            self.sw = 480
+            self.sh = max(160, int(round(480 * (height / max(float(width), 1.0)))) & ~1)
         self.wave_u = np.zeros((self.sh, self.sw), dtype=np.float32)
         self.wave_prev = np.zeros_like(self.wave_u)
         self.cliff_grid = np.zeros((self.sh, self.sw), dtype=np.float32)
@@ -236,7 +248,8 @@ class CausticsWaveCliffordWorld:
         d = 0.74 + np.cos(t * 0.31) * 0.32 + vocals * 0.16
 
         self.cliff_grid *= 0.70
-        sx, sy = self.sw / 4.8, self.sh / 4.8
+        s_iso = min(self.sw, self.sh) / 4.8
+        sx, sy = s_iso, s_iso
         cx, cy = self.sw * 0.5, self.sh * 0.5
         for step_k in range(5):
             nx = np.sin(a * self.py) + c * np.cos(a * self.px)
@@ -288,9 +301,17 @@ class QuantumKerrGPEWorld:
         self.optics = OpticalRenderer(width, height)
         np.random.seed(seed)
 
-        self.sw, self.sh = 224, 128
-        x = np.linspace(-6.0, 6.0, self.sw, dtype=np.float32)
-        y = np.linspace(-3.4, 3.4, self.sh, dtype=np.float32)
+        # Aspect-preserving isotropic GPE grid (dx ~= dy in both 16:9 and 9:16!)
+        if height > width:
+            self.sw = max(96, int(round(224 * (width / max(float(height), 1.0)))) & ~1)
+            self.sh = 224
+            x = np.linspace(-3.4, 3.4, self.sw, dtype=np.float32)
+            y = np.linspace(-6.0, 6.0, self.sh, dtype=np.float32)
+        else:
+            self.sw = 224
+            self.sh = max(96, int(round(224 * (height / max(float(width), 1.0)))) & ~1)
+            x = np.linspace(-6.0, 6.0, self.sw, dtype=np.float32)
+            y = np.linspace(-3.4, 3.4, self.sh, dtype=np.float32)
         self.X, self.Y = np.meshgrid(x, y)
         self.R2 = self.X * self.X + self.Y * self.Y
         self.TH = np.arctan2(self.Y, self.X)
