@@ -271,36 +271,38 @@
           <div class="builder-card">
             <div class="form-grid">
               <div class="field">
-                <label for="cbTrackPreset">Plantilla EP / Pista</label>
+                <label for="cbTrackPreset">Modo / Plantilla</label>
                 <select id="cbTrackPreset">
-                  <option value="chica_lunar">00. Chica Lunar (Estetica Original Neon 9:16)</option>
-                  <option value="sol_soledad" selected>01. Sol Soledad (Verde Solar)</option>
-                  <option value="sol_que_se_va">02. Sol que se va (Ocaso Dorado)</option>
-                  <option value="te_va_a_llevar_a_marte">03. Te va a llevar a Marte (Naranja Marciano)</option>
-                  <option value="custom">Otra cancion personalizada</option>
+                  <option value="custom" selected>Tu propia cancion (Universal — $0 en Colab Free)</option>
+                  <optgroup label="Ejemplos Demo">
+                    <option value="chica_lunar">Demo: Chica Lunar (Neon Original)</option>
+                    <option value="sol_soledad">Demo: Sol Soledad (Verde Solar)</option>
+                    <option value="sol_que_se_va">Demo: Sol que se va (Ocaso Dorado)</option>
+                    <option value="te_va_a_llevar_a_marte">Demo: Te va a llevar a Marte (Naranja Marciano)</option>
+                  </optgroup>
                 </select>
               </div>
               <div class="field">
                 <label for="cbTitle">Titulo de la Cancion</label>
-                <input id="cbTitle" type="text" value="Sol Soledad" />
+                <input id="cbTitle" type="text" value="" placeholder="Ej. Mi Cancion" />
               </div>
               <div class="field">
-                <label for="cbArtist">Artista</label>
-                <input id="cbArtist" type="text" value="Rebeldia Cosmica" />
+                <label for="cbArtist">Artista / Banda</label>
+                <input id="cbArtist" type="text" value="" placeholder="Ej. Tu Nombre o Banda" />
               </div>
               <div class="field">
-                <label for="cbAudio">Nombre del Audio en Drive/Colab</label>
-                <input id="cbAudio" type="text" value="Sol Soledad - Master.flac" />
+                <label for="cbAudio">Archivo de Audio (opcional si lo subis en Colab)</label>
+                <input id="cbAudio" type="text" value="" placeholder="Ej. mi_cancion.mp3 (o subilo en Colab)" />
               </div>
               <div class="field">
                 <label for="cbPalette">Paleta Sinestesica</label>
                 <select id="cbPalette">
+                  <option value="auto" selected>Auto (Sinestesia del Audio)</option>
                   <option value="solar_emerald">Solar Emerald (Verde Neon + Oro)</option>
                   <option value="solar_twilight">Solar Twilight (Ocaso Dorado + Carmesi)</option>
                   <option value="martian_dusk">Martian Dusk (Naranja Marciano + Tierra)</option>
                   <option value="analog_prog">Analog Prog (16mm Calido)</option>
                   <option value="cyberpunk_neon">Cyberpunk Neon (Cian + Violeta)</option>
-                  <option value="auto">Auto (ADN del Audio)</option>
                 </select>
               </div>
               <div class="field">

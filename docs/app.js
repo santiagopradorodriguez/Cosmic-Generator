@@ -131,6 +131,14 @@
 
   if (trackSel) {
     trackSel.addEventListener("change", () => {
+      if (trackSel.value === "custom") {
+        inpTitle.value = "";
+        inpArtist.value = "";
+        inpAudio.value = "";
+        selPalette.value = "auto";
+        selArtMode.value = "auto";
+        return;
+      }
       const d = EP_DEFAULTS[trackSel.value];
       if (!d) return;
       inpTitle.value = d.title;
@@ -153,8 +161,8 @@
       project: {
         title: opts.title,
         artist: opts.artist,
-        audio_path: `/content/${opts.audio}`,
-        cover_art_path: "assets/ep_marte/portada_ep_te_va_a_llevar_a_marte.jpg",
+        audio_path: opts.audio ? `/content/${opts.audio}` : "/content/my_track.wav",
+        cover_art_path: "",
         output_dir: "RENDERS",
       },
       render_options: {
@@ -231,7 +239,18 @@
       "AUDIO_NAME = os.path.basename(AUDIO_LOCAL)",
       "if USE_RCLONE and not os.path.exists(AUDIO_LOCAL):",
       "    subprocess.run(['rclone', 'copy', f'gdrive:CosmicGenerator_V5/{AUDIO_NAME}', '/content/', '--progress'], check=False)",
-      "assert os.path.exists(AUDIO_LOCAL), f'Subi {AUDIO_NAME} a /content/ o configura RCLONE_CONF'",
+      "if not os.path.exists(AUDIO_LOCAL):",
+      "    from google.colab import files",
+      "    print('Subi tu archivo de audio (.mp3/.wav/.flac) y opcionalmente tu portada (.jpg/.png):')",
+      "    uploaded = files.upload()",
+      "    for fn in uploaded:",
+      "        fl = fn.lower()",
+      "        if fl.endswith(('.wav', '.flac', '.mp3', '.ogg', '.m4a')):",
+      "            AUDIO_LOCAL = os.path.abspath(fn)",
+      "            JOB_CONFIG['project']['audio_path'] = AUDIO_LOCAL",
+      "        elif fl.endswith(('.jpg', '.jpeg', '.png', '.webp')):",
+      "            JOB_CONFIG['project']['cover_art_path'] = os.path.abspath(fn)",
+      "assert os.path.exists(AUDIO_LOCAL), 'Subi tu archivo de audio (.mp3/.wav/.flac)'",
       "st = ensure_stems(AUDIO_LOCAL, stems_root='STEMS', model='htdemucs', force=False)",
       "voc_wav = st['paths'].get('vocals', AUDIO_LOCAL)",
       "lrc_path = None",
@@ -295,9 +314,9 @@
   if (btnGen) {
     btnGen.addEventListener("click", () => {
       const opts = {
-        title: (inpTitle.value || "Sol Soledad").trim(),
-        artist: (inpArtist.value || "Rebeldia Cosmica").trim(),
-        audio: (inpAudio.value || "Sol Soledad - Master.flac").trim(),
+        title: (inpTitle.value || "Mi Cancion").trim(),
+        artist: (inpArtist.value || "Artista Independiente").trim(),
+        audio: (inpAudio.value || "").trim(),
         preset: selPalette.value,
         target: selTarget.value,
         artMode: selArtMode.value,

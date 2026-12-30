@@ -27,8 +27,8 @@ def _lines(text: str) -> list[str]:
 
 def build_colab_notebook_dict(
     title: str,
-    artist: str = "Rebeldia Cosmica",
-    preset: str = "solar_emerald",
+    artist: str = "",
+    preset: str = "auto",
     target: str = "reel_9x16",
     art_mode: str = "auto",
     neon: str = "high",
@@ -39,15 +39,15 @@ def build_colab_notebook_dict(
     official_lyrics: str = "",
     lyrics_segments: list[dict[str, Any]] | None = None,
     audio_filename: str = "",
-    cover_art_path: str = "assets/ep_marte/portada_ep_te_va_a_llevar_a_marte.jpg",
+    cover_art_path: str = "",
     start_sec: float | None = None,
     duration: float | None = None,
     seed: int | None = None,
     enable_hybrids: bool = True,
     no_lyrics: bool = False,
 ) -> dict[str, Any]:
-    """Builds a self-contained nbformat v4 Google Colab GPU notebook dict."""
-    safe_audio = audio_filename or f"{title} - Master.flac"
+    """Builds a self-contained universal nbformat v4 Google Colab Free GPU notebook dict."""
+    safe_audio = audio_filename or "my_track.wav"
     cfg_payload = {
         "schema_version": "5.2",
         "preset": preset,
@@ -148,7 +148,18 @@ def build_colab_notebook_dict(
         "elif _get_secret('DRIVE_AUDIO_FILE_ID') and not os.path.exists(AUDIO_LOCAL):\n"
         "    import gdown\n"
         "    gdown.download(id=_get_secret('DRIVE_AUDIO_FILE_ID'), output=AUDIO_LOCAL, quiet=False)\n"
-        "assert os.path.exists(AUDIO_LOCAL), f'Subi {AUDIO_BASENAME} a /content/ o configura RCLONE_CONF en Colab Secrets'\n\n"
+        "if not os.path.exists(AUDIO_LOCAL):\n"
+        "    from google.colab import files\n"
+        "    print('Subi tu archivo de audio (.mp3, .wav o .flac) y opcionalmente tu portada (.jpg/.png):')\n"
+        "    uploaded = files.upload()\n"
+        "    for fn in uploaded:\n"
+        "        fl = fn.lower()\n"
+        "        if fl.endswith(('.wav', '.flac', '.mp3', '.ogg', '.m4a')):\n"
+        "            AUDIO_LOCAL = os.path.abspath(fn)\n"
+        "            JOB_CONFIG['project']['audio_path'] = AUDIO_LOCAL\n"
+        "        elif fl.endswith(('.jpg', '.jpeg', '.png', '.webp')):\n"
+        "            JOB_CONFIG['project']['cover_art_path'] = os.path.abspath(fn)\n"
+        "assert os.path.exists(AUDIO_LOCAL), 'Falta subir un archivo de audio (.mp3/.wav/.flac)'\n\n"
         "# Separacion neuronal real con Demucs en GPU\n"
         "st = ensure_stems(AUDIO_LOCAL, stems_root='STEMS', model='htdemucs', force=False)\n"
         "voc_wav = st['paths'].get('vocals', AUDIO_LOCAL)\n"
