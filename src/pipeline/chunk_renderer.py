@@ -180,6 +180,8 @@ def _render_frame_range_internal(
     outro_start_sec: float = 0.0,
     outro_title: str = "",
     outro_artist: str = "",
+    fade_out_sec: float = 0.0,
+    fade_out_start_sec: float = 0.0,
 ) -> dict:
     pal_engine = LockedPaletteEngine(pal_cfg, cover_art_path=cover_art_path)
     lyrics_engine = (
@@ -217,6 +219,7 @@ def _render_frame_range_internal(
                 duration_sec=dur_sec,
                 crf=CRF, maxrate=MAXRATE,
                 bufsize=f"{int(MAXRATE.rstrip('M')) * 2}M",
+                audio_fade_out_sec=fade_out_sec,
             )
         else:
             writer = _OpenCVWriterFallback(out_video_path, W, H, fps=FPS)
@@ -344,6 +347,11 @@ def _render_frame_range_internal(
                         alpha=outro_alpha,
                     )
 
+            if fade_out_sec > 0.0 and not is_canvas_loop and not (outro_card and H > W) and t_sec >= fade_out_start_sec:
+                fd_prog = min(1.0, max(0.0, (float(t_sec) - float(fade_out_start_sec)) / max(0.05, float(fade_out_sec))))
+                fd_gain = 1.0 - (fd_prog * fd_prog * (3.0 - 2.0 * fd_prog))
+                frame = np.clip(frame.astype(np.float32) * fd_gain, 0, 255).astype(np.uint8)
+
             prev_engine = eng
 
             if is_canvas_loop:
@@ -396,6 +404,7 @@ def _concat_chunks_and_mux_audio(
     audio_start_sec: float,
     dur_sec: float,
     fps: float = 24.0,
+    audio_fade_out_sec: float = 0.0,
 ) -> None:
     if not _has_ffmpeg():
         # OpenCV frame-level concat fallback when ffmpeg is absent (no audio mux)
@@ -436,6 +445,11 @@ def _concat_chunks_and_mux_audio(
 
     cmd.extend(["-c:v", "copy", "-movflags", "+faststart"])
     if has_audio:
+        fade_out = float(audio_fade_out_sec or 0.0)
+        if fade_out > 0.0 and dur_sec > 0.0:
+            eff_fade = min(fade_out, float(dur_sec))
+            fade_st = max(0.0, float(dur_sec) - eff_fade)
+            cmd.extend(["-af", f"afade=t=out:st={fade_st:.3f}:d={eff_fade:.3f}"])
         cmd.extend(["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "320k", "-ar", "44100", "-shortest"])
     cmd.append(out_path)
 
@@ -496,6 +510,9 @@ def render_target_modular(
     outro_start_sec = max(start_sec, (start_sec + dur_sec) - outro_dur)
     outro_title = str(proj_meta.get("title", "") or "")
     outro_artist = str(proj_meta.get("artist", "") or "")
+    req_fade = overrides.get("fade_out_sec") if overrides.get("fade_out_sec") is not None else spec.get("fade_out_sec", 0.0)
+    fade_out_sec = max(0.0, float(req_fade or 0.0)) if not is_canvas_loop else 0.0
+    fade_out_start_sec = max(start_sec, (start_sec + dur_sec) - fade_out_sec)
 
     n_main = max(1, int(round(dur_sec * FPS)))
     start_frame_idx = int(round(start_sec * FPS))
@@ -534,6 +551,8 @@ def render_target_modular(
             outro_start_sec=outro_start_sec,
             outro_title=outro_title,
             outro_artist=outro_artist,
+            fade_out_sec=fade_out_sec,
+            fade_out_start_sec=fade_out_start_sec,
         )
     else:
         chunks = plan_scene_aligned_chunks(start_frame_idx, n_main, FPS, plan["timeline"], eff_workers)
@@ -560,6 +579,8 @@ def render_target_modular(
                 outro_start_sec=outro_start_sec,
                 outro_title=outro_title,
                 outro_artist=outro_artist,
+                fade_out_sec=fade_out_sec,
+                fade_out_start_sec=fade_out_start_sec,
             ))
 
         try:
@@ -590,6 +611,7 @@ def render_target_modular(
                 chunk_paths, out_path,
                 audio_path=audio_path if use_audio else None,
                 audio_start_sec=start_sec, dur_sec=dur_sec,
+                audio_fade_out_sec=fade_out_sec,
             )
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)

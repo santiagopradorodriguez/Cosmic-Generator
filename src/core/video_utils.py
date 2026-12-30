@@ -48,6 +48,7 @@ class FFmpegPipeWriter:
         preset: str = "medium",
         maxrate: str = "14M",
         bufsize: str = "28M",
+        audio_fade_out_sec: float = 0.0,
     ):
         self.output_path = output_path
         self.width = int(width)
@@ -97,6 +98,11 @@ class FFmpegPipeWriter:
         ])
 
         if has_audio:
+            fade_out = float(audio_fade_out_sec or 0.0)
+            if fade_out > 0.0 and duration_sec is not None and duration_sec > 0.0:
+                eff_fade = min(fade_out, float(duration_sec))
+                fade_st = max(0.0, float(duration_sec) - eff_fade)
+                cmd.extend(["-af", f"afade=t=out:st={fade_st:.3f}:d={eff_fade:.3f}"])
             cmd.extend([
                 "-map", "0:v:0",
                 "-map", "1:a:0",
