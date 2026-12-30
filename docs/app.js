@@ -85,6 +85,13 @@
 
   // 2. Interactive Colab GPU Storyboard Notebook Generator (.ipynb)
   const EP_DEFAULTS = {
+    chica_lunar: {
+      title: "Chica Lunar",
+      artist: "Rebeldia Cosmica",
+      audio: "master chica lunar nuevo.wav",
+      preset: "cyberpunk_neon",
+      artMode: "cinema_hdr",
+    },
     sol_soledad: {
       title: "Sol Soledad",
       artist: "Rebeldia Cosmica",
