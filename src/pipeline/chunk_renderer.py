@@ -180,6 +180,7 @@ def _render_frame_range_internal(
     outro_start_sec: float = 0.0,
     outro_title: str = "",
     outro_artist: str = "",
+    outro_tagline: str = "",
     fade_out_sec: float = 0.0,
     fade_out_start_sec: float = 0.0,
     preroll_frames: int = 0,
@@ -339,6 +340,7 @@ def _render_frame_range_internal(
                             artist=outro_artist,
                             cover_path=cover_art_path,
                             alpha=in_a,
+                            tagline=outro_tagline,
                         )
                         if dt_o > 1.40:
                             fade_blk = min(1.0, max(0.0, (dt_o - 1.40) / 0.40))
@@ -359,6 +361,7 @@ def _render_frame_range_internal(
                         artist=outro_artist,
                         cover_path=cover_art_path,
                         alpha=outro_alpha,
+                        tagline=outro_tagline,
                     )
 
             if fade_out_sec > 0.0 and not is_canvas_loop and not (outro_card and H > W) and t_sec >= fade_out_start_sec:
@@ -527,6 +530,7 @@ def render_target_modular(
     outro_start_sec = max(start_sec, (start_sec + dur_sec) - outro_dur)
     outro_title = str(proj_meta.get("title", "") or "")
     outro_artist = str(proj_meta.get("artist", "") or "")
+    outro_tagline = str(overrides.get("outro_tagline") or proj_meta.get("outro_tagline") or "")
     req_fade = overrides.get("fade_out_sec") if overrides.get("fade_out_sec") is not None else spec.get("fade_out_sec", 0.0)
     fade_out_sec = max(0.0, float(req_fade or 0.0)) if not is_canvas_loop else 0.0
     fade_out_start_sec = max(start_sec, (start_sec + dur_sec) - fade_out_sec)
@@ -568,6 +572,7 @@ def render_target_modular(
             outro_start_sec=outro_start_sec,
             outro_title=outro_title,
             outro_artist=outro_artist,
+            outro_tagline=outro_tagline,
             fade_out_sec=fade_out_sec,
             fade_out_start_sec=fade_out_start_sec,
         )
@@ -598,6 +603,7 @@ def render_target_modular(
                 outro_start_sec=outro_start_sec,
                 outro_title=outro_title,
                 outro_artist=outro_artist,
+                outro_tagline=outro_tagline,
                 fade_out_sec=fade_out_sec,
                 fade_out_start_sec=fade_out_start_sec,
                 preroll_frames=(min(cf_start, chunk_preroll) if i > 0 else 0),

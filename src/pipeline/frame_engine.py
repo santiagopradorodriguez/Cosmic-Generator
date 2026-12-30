@@ -95,6 +95,7 @@ def draw_outro_card_overlay(
     artist: str,
     cover_path: str | None = None,
     alpha: float = 1.0,
+    tagline: str = "",
 ) -> np.ndarray:
     """Dibuja una tarjeta de cierre (outro branding card) centrada sobre el frame."""
     import os
@@ -135,6 +136,7 @@ def draw_outro_card_overlay(
 
     title_str = (str(title).strip() if title else "") or "COSMIC STUDIO"
     artist_str = str(artist).strip() if artist else ""
+    tagline_str = str(tagline).strip() if tagline else ""
 
     fs_title = max(22, int(min(w, h) * (0.068 if is_portrait else 0.052)))
     fs_artist = max(15, int(min(w, h) * (0.038 if is_portrait else 0.030)))
@@ -160,9 +162,23 @@ def draw_outro_card_overlay(
         ab = draw.textbbox((0, 0), artist_str, font=f_artist)
         aw, ah = ab[2] - ab[0], ab[3] - ab[1]
 
+    fs_tag = max(14, int(min(w, h) * (0.032 if is_portrait else 0.024)))
+    f_tag = resolve_font("editorial_bold", fs_tag)
+    tagw, tagh = 0, 0
+    if tagline_str:
+        while fs_tag > 12:
+            tgb = draw.textbbox((0, 0), tagline_str, font=f_tag)
+            if (tgb[2] - tgb[0]) <= max_text_w:
+                break
+            fs_tag -= 1
+            f_tag = resolve_font("editorial_bold", fs_tag)
+        tgb = draw.textbbox((0, 0), tagline_str, font=f_tag)
+        tagw, tagh = tgb[2] - tgb[0], tgb[3] - tgb[1]
+
     gap_cover = int(min(w, h) * 0.042) if has_cover else 0
     gap_text = int(min(w, h) * 0.022) if artist_str else 0
-    total_h = cover_sz + gap_cover + th + gap_text + ah
+    gap_tag = int(min(w, h) * 0.026) if tagline_str else 0
+    total_h = cover_sz + gap_cover + th + gap_text + ah + gap_tag + tagh
     cur_y = max(safe_top, min(safe_bottom - total_h, (safe_top + safe_bottom - total_h) // 2))
 
     if has_cover:
@@ -183,7 +199,7 @@ def draw_outro_card_overlay(
                 r, g, b, ca = cov.split()
                 ca = ca.point(lambda p: int(round(p * a)))
                 cov = Image.merge("RGBA", (r, g, b, ca))
-            total_h = ch_px + gap_cover + th + gap_text + ah
+            total_h = ch_px + gap_cover + th + gap_text + ah + gap_tag + tagh
             cur_y = max(safe_top, min(safe_bottom - total_h, (safe_top + safe_bottom - total_h) // 2))
             cx = card_cx - cw_px // 2
             overlay.paste(cov, (cx, cur_y), cov)
@@ -203,6 +219,11 @@ def draw_outro_card_overlay(
     if artist_str:
         ax = card_cx - aw // 2
         draw.text((ax, cur_y), artist_str, font=f_artist, fill=(215, 218, 226, int(round(225 * a))))
+        cur_y += ah + gap_tag
+
+    if tagline_str:
+        tgx = card_cx - tagw // 2
+        draw.text((tgx, cur_y), tagline_str, font=f_tag, fill=(110, 245, 255, int(round(250 * a))))
 
     ov_np = np.array(overlay, dtype=np.float32)
     ov_a = ov_np[:, :, 3:4] / 255.0

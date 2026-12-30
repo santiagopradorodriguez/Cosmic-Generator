@@ -10,6 +10,7 @@
     "cover_art_path": "assets/chica_lunar/01_chica_lunar_principal.png",
     "lyrics_path": "presets_json/chica_lunar_v2_clean.json",
     "output_dir": "RENDERS/chica_lunar_reel_v5",
+    "outro_tagline": "Próximamente lanzamiento 6 de enero en todas las plataformas.",
     "seed": 42
   },
   "palette": {
