@@ -182,6 +182,7 @@ def _render_frame_range_internal(
     outro_artist: str = "",
     fade_out_sec: float = 0.0,
     fade_out_start_sec: float = 0.0,
+    preroll_frames: int = 0,
 ) -> dict:
     pal_engine = LockedPaletteEngine(pal_cfg, cover_art_path=cover_art_path)
     lyrics_engine = (
@@ -199,13 +200,17 @@ def _render_frame_range_internal(
     events = plan.get("events", []) if not is_canvas_loop else []
 
     n_total = n_frames + (loop_xf_frames if is_canvas_loop else 0)
+    eff_preroll = max(0, int(preroll_frames or 0)) if not is_canvas_loop else 0
+    bpm_val = float(plan.get("bpm") or audio_data.get("bpm") or 120.0)
+    bpm_val = float(np.clip(bpm_val, 60.0, 200.0))
+    beat_frames = max(4, int(round((60.0 / bpm_val) * float(FPS))))
     prev_engine = None
     transition_buf = None
     trans_mode = "metamorphic_morph"
-    trans_total = 12
+    trans_total = max(8, min(18, beat_frames))
     trans_left = 0
     cached_clean = None
-    sim_t = float(start_frame_idx) / float(FPS)
+    sim_t = float(max(0, start_frame_idx - eff_preroll)) / float(FPS)
     smooth_rack = 0.0
     head_buf, tail_buf, canvas_frames = [], [], []
 
@@ -225,13 +230,18 @@ def _render_frame_range_internal(
             writer = _OpenCVWriterFallback(out_video_path, W, H, fps=FPS)
 
     t0_wall = time.time()
-    iterator = tqdm(range(n_total), desc=tqdm_desc, unit="fr") if show_tqdm else range(n_total)
+    iter_range = range(-eff_preroll, n_total)
+    iterator = tqdm(iter_range, desc=tqdm_desc, unit="fr") if show_tqdm else iter_range
 
     try:
         for k in iterator:
-            f_idx = start_frame_idx + k
+            f_idx = max(0, start_frame_idx + k)
             t_sec = f_idx / float(FPS)
-            entry = scene_for_time(t_sec, timeline)
+            # Beat-centered transition lookahead: peak of flash/morph lands right ON the musical downbeat!
+            cur_entry = scene_for_time(t_sec, timeline)
+            lead_frames = max(3, min(8, beat_frames // 2))
+            ahead_entry = scene_for_time(t_sec + (lead_frames / float(FPS)), timeline) if not is_canvas_loop else cur_entry
+            entry = ahead_entry if (prev_engine is not None and str(ahead_entry["engine"]).upper() != prev_engine) else cur_entry
             eng = str(entry["engine"]).upper()
 
             if prev_engine is not None and eng != prev_engine:
@@ -245,7 +255,10 @@ def _render_frame_range_internal(
                 if cached_clean is not None and not is_canvas_loop:
                     transition_buf = cached_clean.copy()
                     trans_mode = str(entry.get("transition", "metamorphic_morph"))
-                    trans_total = 14 if trans_mode in ("light_portal", "metamorphic_morph") else 10
+                    if trans_mode in ("beat_flash", "glitch_warp", "cyber_slice"):
+                        trans_total = max(6, min(12, int(round(beat_frames * 0.5))))
+                    else:
+                        trans_total = max(8, min(18, int(round(beat_frames * 1.0))))
                     trans_left = trans_total
 
             stems = stems_at_frame(audio_data, f_idx)
@@ -285,7 +298,8 @@ def _render_frame_range_internal(
                 p_tr = 1.0 - (trans_left / float(max(trans_total, 1)))
                 frame = TransitionEngine.blend(
                     transition_buf, frame, p_tr, mode=trans_mode,
-                    kick=stems["drums"], accent_bgr=sec_pal["accent"],
+                    kick=max(float(stems["drums"]), float(stems.get("drums_hit", 0.0))),
+                    accent_bgr=sec_pal["accent"],
                 )
                 trans_left -= 1
 
@@ -353,6 +367,9 @@ def _render_frame_range_internal(
                 frame = np.clip(frame.astype(np.float32) * fd_gain, 0, 255).astype(np.uint8)
 
             prev_engine = eng
+
+            if k < 0:
+                continue
 
             if is_canvas_loop:
                 if k < loop_xf_frames:
@@ -560,6 +577,8 @@ def render_target_modular(
         chunk_paths = [os.path.join(tmp_dir, f"chunk_{i:02d}.mp4") for i in range(len(chunks))]
         prog_files = [os.path.join(tmp_dir, f"prog_{i:02d}.txt") for i in range(len(chunks))]
 
+        bpm_p = float(np.clip(float(plan.get("bpm") or audio_data.get("bpm") or 120.0), 60.0, 200.0))
+        chunk_preroll = max(12, int(round((60.0 / bpm_p) * float(FPS))))
         payloads = []
         for i, ((cf_start, cf_cnt), cp, pf) in enumerate(zip(chunks, chunk_paths, prog_files)):
             payloads.append(dict(
@@ -581,6 +600,7 @@ def render_target_modular(
                 outro_artist=outro_artist,
                 fade_out_sec=fade_out_sec,
                 fade_out_start_sec=fade_out_start_sec,
+                preroll_frames=(min(cf_start, chunk_preroll) if i > 0 else 0),
             ))
 
         try:

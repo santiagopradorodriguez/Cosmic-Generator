@@ -724,15 +724,15 @@ class KineticLyricsV3:
                         is_hero = (wi in hero_set) and (not is_echo)
                         w_st, w_en = wo["start"], wo["end"]
                         w_dur = max(0.12, w_en - w_st)
-                        # V3.5 Snappy Syllable-Locked Entrance: fast words snap in 70-130ms right ON w_st (never laggy!)
-                        in_dur = float(np.clip(w_dur * 0.48, 0.065, 0.15 if motion == "rack_focus_emerge" else 0.12))
-                        u_in = float(np.clip((t - (w_st - 0.025)) / in_dur, 0.0, 1.0))
+                        # V3.6 Zero-Lag Syllable-Locked Entrance: snaps to full punch right ON w_st (zero visual lag!)
+                        in_dur = float(np.clip(w_dur * 0.36, 0.050, 0.105 if motion == "rack_focus_emerge" else 0.085))
+                        u_in = float(np.clip((t - (w_st - 0.045)) / in_dur, 0.0, 1.0))
                         w_alpha = 0.0 if u_in <= 0.005 else (_ease_out_cubic(u_in) * e_out * (0.82 if is_echo else 1.0))
                         block_vis_alpha = max(block_vis_alpha, w_alpha)
 
-                        # Active-word sung envelope [0..1]: rises cleanly while sung, settles smoothly after!
-                        if w_st - 0.05 <= t <= w_en + 0.14:
-                            sung_env = math.sin(float(np.clip((t - (w_st - 0.05)) / max(0.18, w_dur + 0.19), 0.0, 1.0)) * math.pi)
+                        # Active-word sung envelope [0..1]: locks tightly to the exact sung syllable window [w_st..w_en]
+                        if w_st - 0.03 <= t <= w_en + 0.06:
+                            sung_env = math.sin(float(np.clip((t - (w_st - 0.03)) / max(0.12, w_dur + 0.09), 0.0, 1.0)) * math.pi)
                         else:
                             sung_env = 0.0
 

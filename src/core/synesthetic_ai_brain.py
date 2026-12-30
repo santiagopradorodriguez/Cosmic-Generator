@@ -674,7 +674,7 @@ def compute_semantic_engine_biases(
 # ==============================================================================
 # LAYER 2: GLOBAL OPTIMAL CHOREOGRAPHY SOLVER (VITERBI DP OVER ALL 20 ENGINES)
 # ==============================================================================
-def _snap_to_phrase_if_close(t_bar: float, lyrics_segments: list, max_snap: float = 0.30) -> float:
+def _snap_to_phrase_if_close(t_bar: float, lyrics_segments: list, max_snap: float = 0.06) -> float:
     """
     If a bar downbeat falls right inside the middle of a spoken word or within +-0.30s
     of a vocal phrase onset, gently align to the phrase onset while preserving musical beat-lock.
@@ -757,7 +757,7 @@ def solve_viterbi_choreography(
     # Optional micro-alignment on non-entry cuts only if within +-0.12s (keeps beat-lock ultra tight < 120ms!)
     for bi in range(1, len(blocks)):
         if not blocks[bi]["structural_hit"]:
-            snapped = _snap_to_phrase_if_close(blocks[bi]["start"], lyrics_segments, max_snap=0.11)
+            snapped = _snap_to_phrase_if_close(blocks[bi]["start"], lyrics_segments, max_snap=0.05)
             blocks[bi]["start"] = round(snapped, 4)
             blocks[bi - 1]["end"] = round(snapped, 4)
 
