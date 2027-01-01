@@ -1,17 +1,47 @@
 (() => {
-  // 1. Sacred Geometry Ambient Canvas
+  // 1. Mobile navigation toggle
+  const navToggle = document.getElementById("navToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 2. Hero safe-zone overlay toggle
+  const toggleSafe = document.getElementById("toggleSafeZone");
+  const safeOverlay = document.getElementById("safeZoneOverlay");
+  if (toggleSafe && safeOverlay) {
+    toggleSafe.addEventListener("change", () => {
+      safeOverlay.classList.toggle("visible", toggleSafe.checked);
+    });
+  }
+
+  // 3. Lightweight Retina Ambient Canvas (respects prefers-reduced-motion and pauses when tab hidden)
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.getElementById("sacredCanvas");
-  if (canvas) {
+  if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext("2d");
     let w = 0;
     let h = 0;
-    const mouse = { x: -9999, y: -9999 };
+    let rafId = null;
     const nodes = [];
-    const NODE_COUNT = 44;
+    const NODE_COUNT = window.innerWidth < 768 ? 18 : 30;
 
     function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function initNodes() {
@@ -20,27 +50,18 @@
         nodes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.28,
-          vy: (Math.random() - 0.5) * 0.28,
-          r: 1.2 + Math.random() * 1.4,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          r: 1.1 + Math.random() * 1.2,
         });
       }
     }
 
-    window.addEventListener("resize", () => {
-      resize();
-      initNodes();
-    });
-    window.addEventListener("mousemove", (ev) => {
-      mouse.x = ev.clientX;
-      mouse.y = ev.clientY;
-    });
-    window.addEventListener("mouseleave", () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-
     function step() {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -49,20 +70,14 @@
         if (a.x < 0 || a.x > w) a.vx *= -1;
         if (a.y < 0 || a.y > h) a.vy *= -1;
 
-        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (dm < 170) {
-          ctx.strokeStyle = `rgba(57, 255, 20, ${(1 - dm / 170) * 0.28})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 145) {
-            ctx.strokeStyle = `rgba(57, 255, 20, ${(1 - d / 145) * 0.14})`;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 21025) {
+            const d = Math.sqrt(d2);
+            ctx.strokeStyle = `rgba(34, 229, 139, ${(1 - d / 145) * 0.14})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -70,48 +85,62 @@
             ctx.stroke();
           }
         }
-        ctx.fillStyle = "rgba(57, 255, 20, 0.55)";
+        ctx.fillStyle = "rgba(0, 217, 255, 0.45)";
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
       }
-      requestAnimationFrame(step);
+      rafId = requestAnimationFrame(step);
     }
+
+    window.addEventListener("resize", () => {
+      resize();
+      initNodes();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && rafId === null) {
+        rafId = requestAnimationFrame(step);
+      }
+    });
 
     resize();
     initNodes();
-    requestAnimationFrame(step);
+    rafId = requestAnimationFrame(step);
   }
 
-  // 2. Interactive Colab GPU Storyboard Notebook Generator (.ipynb)
-  const EP_DEFAULTS = {
+  // 4. Universal Interactive Colab GPU Notebook Generator (.ipynb)
+  const EXAMPLE_PRESETS = {
     chica_lunar: {
-      title: "Chica Lunar",
-      artist: "Rebeldia Cosmica",
-      audio: "master chica lunar nuevo.wav",
+      title: "Mi Canción Neón",
+      artist: "Tu Nombre o Banda",
       preset: "cyberpunk_neon",
       artMode: "cinema_hdr",
+      duration: 30,
+      fadeOut: 3.5,
     },
     sol_soledad: {
-      title: "Sol Soledad",
-      artist: "Rebeldia Cosmica",
-      audio: "Sol Soledad - Master.flac",
+      title: "Sol Esmeralda",
+      artist: "Tu Nombre o Banda",
       preset: "solar_emerald",
       artMode: "cinema_hdr",
+      duration: 30,
+      fadeOut: 3.5,
     },
     sol_que_se_va: {
-      title: "Sol que se va",
-      artist: "Rebeldia Cosmica",
-      audio: "Sol que se va - Master.flac",
+      title: "Atardecer 16mm",
+      artist: "Tu Nombre o Banda",
       preset: "solar_twilight",
       artMode: "analog_cel",
+      duration: 30,
+      fadeOut: 3.5,
     },
     te_va_a_llevar_a_marte: {
-      title: "Te va a llevar a Marte",
-      artist: "Rebeldia Cosmica",
-      audio: "Te va a llevar a Marte - Master.flac",
+      title: "Ocaso Marciano",
+      artist: "Tu Nombre o Banda",
       preset: "martian_dusk",
       artMode: "cinema_hdr",
+      duration: 30,
+      fadeOut: 3.5,
     },
   };
 
@@ -122,8 +151,12 @@
   const selPalette = document.getElementById("cbPalette");
   const selTarget = document.getElementById("cbTarget");
   const selArtMode = document.getElementById("cbArtMode");
-  const selDirector = document.getElementById("cbDirector");
+  const inpDuration = document.getElementById("cbDuration");
+  const inpFadeOut = document.getElementById("cbFadeOut");
+  const selLanguage = document.getElementById("cbLanguage");
   const selWhisper = document.getElementById("cbWhisper");
+  const selDirectionMode = document.getElementById("cbDirectionMode");
+  const inpTagline = document.getElementById("cbTagline");
   const chkOutro = document.getElementById("cbOutro");
   const txtLyrics = document.getElementById("cbLyrics");
   const btnGen = document.getElementById("btnGenerateColab");
@@ -136,16 +169,20 @@
         inpArtist.value = "";
         inpAudio.value = "";
         selPalette.value = "auto";
-        selArtMode.value = "auto";
+        selArtMode.value = "cinema_hdr";
+        if (inpDuration) inpDuration.value = "30";
+        if (inpFadeOut) inpFadeOut.value = "3.5";
         return;
       }
-      const d = EP_DEFAULTS[trackSel.value];
+      const d = EXAMPLE_PRESETS[trackSel.value];
       if (!d) return;
       inpTitle.value = d.title;
       inpArtist.value = d.artist;
-      inpAudio.value = d.audio;
+      inpAudio.value = "";
       selPalette.value = d.preset;
       selArtMode.value = d.artMode;
+      if (inpDuration) inpDuration.value = String(d.duration);
+      if (inpFadeOut) inpFadeOut.value = String(d.fadeOut);
     });
   }
 
@@ -154,6 +191,15 @@
   }
 
   function buildNotebook(opts) {
+    const exportOverrides = {};
+    if (opts.target === "reel_9x16" || opts.target === "reel_preview") {
+      exportOverrides[opts.target] = {
+        duration: opts.duration,
+        fade_out_sec: opts.fadeOut,
+        outro_card: opts.outro,
+      };
+    }
+
     const jobCfg = {
       schema_version: "5.2",
       preset: opts.preset,
@@ -163,14 +209,18 @@
         artist: opts.artist,
         audio_path: opts.audio ? `/content/${opts.audio}` : "/content/my_track.wav",
         cover_art_path: "",
+        outro_tagline: opts.tagline,
         output_dir: "RENDERS",
       },
+      exports: exportOverrides,
       render_options: {
         target: opts.target,
+        duration: opts.duration,
+        fade_out_sec: opts.fadeOut,
+        language: opts.language,
         neon: "high",
         outro_card: opts.outro,
-        use_ai_director: true,
-        director_model: opts.directorModel,
+        use_ai_director: opts.useAiDirector,
         whisper_model: opts.whisperModel,
       },
     };
@@ -178,15 +228,15 @@
     const md = [
       `# Cosmic Generator V5.2 — ${opts.title} (${opts.artist})`,
       "",
-      `Cuaderno generado desde el Storyboarder web para correr en **GPU de Google Colab**.`,
-      `- Formato: \`${opts.target}\` | Paleta: \`${opts.preset}\` | Estetica: \`${opts.artMode}\``,
-      `- Director IA: \`${opts.directorModel}\` | Whisper GPU: \`${opts.whisperModel}\` + Forced Alignment CTC 20ms`,
-      "- Cierre: Portada oficial del EP -> Pantalla negra pura con el ojo animado de Rebeldia Cosmica",
+      "Cuaderno generado para renderizar gratis en **Google Colab GPU (T4)**.",
+      `- Formato: \`${opts.target}\` | Duración: \`${opts.duration}s\` | Fade-out: \`${opts.fadeOut}s\``,
+      `- Paleta: \`${opts.preset}\` | Estética: \`${opts.artMode}\` | Idioma: \`${opts.language}\``,
+      "- Cierre personalizable: tu portada + título/artista + mensaje opcional.",
     ].join("\n");
 
     const c1 = [
-      "# 1. Verificar GPU, sincronizar repo e instalar stack completo",
-      "!nvidia-smi || echo 'CPU runtime active'",
+      "# 1. Verificar GPU, sincronizar Cosmic-Generator e instalar dependencias",
+      "!nvidia-smi || echo 'CPU runtime active — recomendacion: Entorno de ejecucion -> GPU T4'",
       "!apt-get -qq update && apt-get -qq install -y ffmpeg rclone >/dev/null",
       "import os",
       "REPO_DIR = '/content/Cosmic-Generator'",
@@ -199,7 +249,7 @@
     ].join("\n");
 
     const c2 = [
-      "# 2. Credenciales sin popups desde Colab Secrets (GEMINI_API_KEY + RCLONE_CONF)",
+      "# 2. Credenciales opcionales desde Colab Secrets (GEMINI_API_KEY + RCLONE_CONF)",
       "import base64, os, pathlib",
       "def _get_secret(name):",
       "    try:",
@@ -210,8 +260,9 @@
       "gk = _get_secret('GEMINI_API_KEY')",
       "if gk:",
       "    os.environ['GEMINI_API_KEY'] = gk.strip()",
-      `    os.environ['COSMIC_DIRECTOR_MODEL'] = ${JSON.stringify(opts.directorModel)}`,
-      "    print('[OK] GEMINI_API_KEY activa -> Director IA V5 listo')",
+      "    print('[OK] GEMINI_API_KEY cargada -> Director IA activo')",
+      "else:",
+      "    print('[INFO] Sin GEMINI_API_KEY -> se usara analisis musical local (100% funcional)')",
       "USE_RCLONE = False",
       "rc = _get_secret('RCLONE_CONF')",
       "if rc:",
@@ -223,11 +274,11 @@
       "    p.parent.mkdir(parents=True, exist_ok=True)",
       "    p.write_text(txt, encoding='utf-8')",
       "    USE_RCLONE = True",
-      "    print('[OK] rclone configurado -> Google Drive sin popups')",
+      "    print('[OK] rclone configurado -> respaldo automatico en Google Drive')",
     ].join("\n");
 
     const c3 = [
-      "# 3. Demucs GPU + Whisper High / Forced Alignment sobre letra oficial + Render Reel 9:16",
+      "# 3. Subir audio/portada, separar 4 stems en GPU, alinear letra y renderizar",
       "import json, os, subprocess, sys, torch",
       "import numpy as np, soundfile as sf, librosa",
       "sys.path.insert(0, 'src')",
@@ -238,7 +289,7 @@
       "AUDIO_LOCAL = JOB_CONFIG['project']['audio_path']",
       "AUDIO_NAME = os.path.basename(AUDIO_LOCAL)",
       "if USE_RCLONE and not os.path.exists(AUDIO_LOCAL):",
-      "    subprocess.run(['rclone', 'copy', f'gdrive:CosmicGenerator_V5/{AUDIO_NAME}', '/content/', '--progress'], check=False)",
+      "    subprocess.run(['rclone', 'copy', f'gdrive:CosmicGenerator/{AUDIO_NAME}', '/content/', '--progress'], check=False)",
       "if not os.path.exists(AUDIO_LOCAL):",
       "    from google.colab import files",
       "    print('Subi tu archivo de audio (.mp3/.wav/.flac) y opcionalmente tu portada (.jpg/.png):')",
@@ -254,9 +305,11 @@
       "st = ensure_stems(AUDIO_LOCAL, stems_root='STEMS', model='htdemucs', force=False)",
       "voc_wav = st['paths'].get('vocals', AUDIO_LOCAL)",
       "lrc_path = None",
+      "lang_opt = JOB_CONFIG['render_options'].get('language', 'es')",
+      "lang_arg = None if lang_opt == 'auto' else lang_opt",
       "if OFFICIAL_LYRICS.strip():",
       "    from audio.motor_lyrics import align_lyrics_to_audio",
-      "    aligned, method = align_lyrics_to_audio(voc_wav, reference_text=OFFICIAL_LYRICS, language='es', model_size=JOB_CONFIG['render_options']['whisper_model'])",
+      "    aligned, method = align_lyrics_to_audio(voc_wav, reference_text=OFFICIAL_LYRICS, language=lang_arg or 'es', model_size=JOB_CONFIG['render_options']['whisper_model'])",
       "    rep, _ = repair_ctc_segments_cohesion(aligned)",
       "    lrc_path = '/content/official_aligned.json'",
       "    json.dump({'source': method, 'segments': rep}, open(lrc_path, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)",
@@ -267,7 +320,7 @@
       "    wm = WhisperModel(wm_name, device='cuda' if use_cuda else 'cpu', compute_type='float16' if use_cuda else 'int8')",
       "    y, sr = sf.read(voc_wav, dtype='float32', always_2d=True)",
       "    y16 = librosa.resample(y.mean(axis=1), orig_sr=sr, target_sr=16000).astype(np.float32) if sr != 16000 else y.mean(axis=1)",
-      "    segs_g, _ = wm.transcribe(y16, language='es', word_timestamps=True, vad_filter=False, beam_size=5)",
+      "    segs_g, _ = wm.transcribe(y16, language=lang_arg, word_timestamps=True, vad_filter=False, beam_size=5)",
       "    raw_s = [{'start': round(float(s.start), 3), 'end': round(float(s.end), 3), 'text': s.text.strip(), 'words': [{'text': w.word.strip(), 'start': round(float(w.start), 3), 'end': round(float(w.end), 3)} for w in (s.words or []) if w.word.strip()]} for s in segs_g if s.text.strip() and s.words]",
       "    rep, _ = repair_ctc_segments_cohesion(raw_s)",
       "    lrc_path = '/content/whisper_high.json'",
@@ -275,22 +328,30 @@
       "if lrc_path: JOB_CONFIG['project']['lyrics_path'] = lrc_path",
       "json.dump(JOB_CONFIG, open('/content/colab_job.json', 'w', encoding='utf-8'), indent=2, ensure_ascii=False)",
       "opts = JOB_CONFIG['render_options']",
-      "cmd = ['python', 'cosmic_v3.py', '/content/colab_job.json', '--target', opts['target'], '--preset', JOB_CONFIG['preset'], '--art-mode', JOB_CONFIG['art_mode'], '--ai-director', '--workers', str(min(4, os.cpu_count() or 2))]",
-      "if opts['outro_card']: cmd.append('--outro-card')",
+      "cmd = ['python', 'cosmic_v3.py', '/content/colab_job.json', '--target', opts['target'], '--preset', JOB_CONFIG['preset'], '--art-mode', JOB_CONFIG['art_mode'], '--workers', str(min(4, os.cpu_count() or 2))]",
+      "if opts.get('duration') and opts['target'] in ('reel_9x16', 'reel_preview', 'preview'): cmd.extend(['--duration', str(opts['duration'])])",
+      "if opts.get('use_ai_director'): cmd.append('--ai-director')",
+      "if opts.get('outro_card'): cmd.append('--outro-card')",
       "subprocess.run(cmd, check=True)",
     ].join("\n");
 
     const c4 = [
-      "# 4. Subir MP4 final a Drive (sin popups) y previsualizar",
+      "# 4. Previsualizar y descargar MP4 final (soporta archivos mayores a 35 MB)",
       "import base64, glob, os",
       "from IPython.display import HTML, display",
       "mp4s = sorted(glob.glob('RENDERS/**/*.mp4', recursive=True), key=os.path.getmtime, reverse=True)",
-      "print('Rendered:', mp4s)",
+      "print('Videos generados:', mp4s)",
       "if USE_RCLONE and mp4s:",
-      "    !rclone copy RENDERS/ gdrive:CosmicGenerator_V5/renders/ --progress",
-      "if mp4s and os.path.getsize(mp4s[0]) < 35 * 1024 * 1024:",
-      "    data_url = 'data:video/mp4;base64,' + base64.b64encode(open(mp4s[0], 'rb').read()).decode()",
-      "    display(HTML(f'<video controls width=\"360\" src=\"{data_url}\"></video>'))",
+      "    !rclone copy RENDERS/ gdrive:CosmicGenerator/renders/ --progress",
+      "if mp4s:",
+      "    top = mp4s[0]",
+      "    size_mb = os.path.getsize(top) / (1024 * 1024)",
+      "    print(f'Archivo listo: {top} ({size_mb:.1f} MB)')",
+      "    if size_mb < 35.0:",
+      "        data_url = 'data:video/mp4;base64,' + base64.b64encode(open(top, 'rb').read()).decode()",
+      "        display(HTML(f'<video controls width=\"360\" src=\"{data_url}\"></video>'))",
+      "    from google.colab import files",
+      "    files.download(top)",
     ].join("\n");
 
     return {
@@ -313,20 +374,31 @@
 
   if (btnGen) {
     btnGen.addEventListener("click", () => {
+      const durVal = Math.max(8, Math.min(180, Number(inpDuration ? inpDuration.value : 30) || 30));
+      const fadeVal = Math.max(0, Math.min(10, Number(inpFadeOut ? inpFadeOut.value : 3.5) || 0));
       const opts = {
-        title: (inpTitle.value || "Mi Cancion").trim(),
+        title: (inpTitle.value || "Mi Canción").trim(),
         artist: (inpArtist.value || "Artista Independiente").trim(),
         audio: (inpAudio.value || "").trim(),
         preset: selPalette.value,
         target: selTarget.value,
         artMode: selArtMode.value,
-        directorModel: selDirector.value,
+        duration: durVal,
+        fadeOut: fadeVal,
+        language: selLanguage ? selLanguage.value : "es",
         whisperModel: selWhisper.value,
+        useAiDirector: selDirectionMode ? selDirectionMode.value === "ai" : true,
+        tagline: inpTagline ? inpTagline.value.trim() : "",
         outro: chkOutro.checked,
         lyrics: txtLyrics.value || "",
       };
       const nb = buildNotebook(opts);
-      const slug = opts.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "cosmic";
+      const slug = opts.title
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "") || "cosmic";
       const blob = new Blob([JSON.stringify(nb, null, 2)], { type: "application/x-ipynb+json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -337,7 +409,7 @@
       a.remove();
       URL.revokeObjectURL(url);
       if (statusEl) {
-        statusEl.textContent = `[OK] Descargado cosmic_v5_${slug}_colab_gpu.ipynb (${opts.preset} | ${opts.directorModel} | Whisper ${opts.whisperModel}). Subilo en colab.research.google.com -> Archivo -> Subir cuaderno.`;
+        statusEl.textContent = `[OK] Descargado cosmic_v5_${slug}_colab_gpu.ipynb (${opts.target} | ${opts.duration}s | fade-out ${opts.fadeOut}s | ${opts.preset}). Subilo en colab.research.google.com -> Archivo -> Subir cuaderno.`;
       }
     });
   }

@@ -3,31 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cosmic Generator V5.2 — Rebeldia Cosmica</title>
-  <meta name="description" content="Motor audiovisual sinestesico, Director IA con Gemini 4 Helium, formato Reel 9:16 con zonas seguras y generador dinamico de cuadernos Google Colab GPU." />
-  <link rel="icon" type="image/png" href="assets/rebeldia_cosmica_logo_clean.png" />
+  <title>Cosmic Generator — Visuales Sinestésicos 9:16 y 16:9 desde tu Música</title>
+  <meta name="description" content="Convertí cualquier canción en un Reel vertical 9:16 o videoclip 16:9 sincronizado al pulso, con separación en 4 stems, letra cinética exacta y render gratuito en Google Colab GPU." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cosmic Generator — Visuales Sinestésicos desde tu Música" />
+  <meta property="og:description" content="Generá Reels 9:16 y videoclips 16:9 reactivos a batería, bajo, voz y armonía, con letra sincronizada al milisegundo. Gratis en Google Colab GPU." />
+  <meta property="og:image" content="https://santiagopradorodriguez.github.io/Cosmic-Generator/assets/reel_01_sol_soledad.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0e'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2322e58b' stroke-width='2.5'/%3E%3Cpolygon points='32,12 49,42 15,42' fill='none' stroke='%2300d9ff' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2322e58b'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="sacredCanvas" aria-hidden="true"></canvas>
-  <div class="scanline-overlay" aria-hidden="true"></div>
 
   <div class="page-shell">
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#top">
-          <img src="assets/rebeldia_cosmica_logo_clean.png" alt="Logo Rebeldia Cosmica" />
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="17" stroke="#22e58b" stroke-width="1.6" />
+              <polygon points="20,6 32,27 8,27" stroke="#00d9ff" stroke-width="1.5" />
+              <circle cx="20" cy="20" r="3.4" fill="#22e58b" />
+            </svg>
+          </span>
           <div class="brand-text">
-            <span class="brand-title">Cosmic Generator V5.2</span>
-            <span class="brand-sub">Rebeldia Cosmica</span>
+            <span class="brand-title">Cosmic Generator</span>
+            <span class="brand-sub">Studio V5.2 // Open Source</span>
           </div>
         </a>
-        <nav class="nav-links" aria-label="Navegacion principal">
-          <a href="#motores">Motores</a>
-          <a href="#director">Gemini 4 Helium</a>
-          <a href="#reel">Reel 9:16</a>
+
+        <button
+          id="navToggle"
+          class="nav-toggle"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="mainNav" class="nav-links" aria-label="Navegación principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#caracteristicas">Capacidades</a>
           <a href="#colab">Generador Colab</a>
-          <a href="#trilogia">EP Marte</a>
+          <a href="#demos">Demos reales</a>
+          <a href="https://github.com/santiagopradorodriguez/Cosmic-Generator" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
     </header>
@@ -36,215 +60,88 @@
       <!-- HERO -->
       <section class="hero">
         <div class="container">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>Arquitectura V5.2 // Gemini 4 Helium &amp; Colab GPU</span>
-          </div>
-
-          <div class="sigil-stage">
-            <svg class="sigil-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-              <circle cx="200" cy="200" r="186" stroke="#39ff14" stroke-width="0.9" stroke-opacity="0.45" />
-              <circle cx="200" cy="200" r="168" stroke="#00ff66" stroke-width="0.8" stroke-dasharray="6 10" stroke-opacity="0.55" />
-              <polygon points="200,22 354,289 46,289" stroke="#39ff14" stroke-width="1" stroke-opacity="0.42" />
-              <polygon points="200,378 46,111 354,111" stroke="#00ff66" stroke-width="0.8" stroke-opacity="0.28" />
-              <circle cx="200" cy="200" r="120" stroke="#39ff14" stroke-width="0.6" stroke-opacity="0.25" />
-            </svg>
-            <img
-              class="sigil-logo"
-              src="assets/rebeldia_cosmica_logo_spin.gif"
-              alt="Ojo de Rebeldia Cosmica con hipercubo neon girando"
-            />
-          </div>
-
-          <h1>
-            Visuales <span class="neon-text">Sinestesicos</span> Guiados por Fisica e IA
-          </h1>
-          <p class="hero-sub">
-            Cosmic Generator V5.2 convierte cada cancion en una pieza vertical 9:16 unica con identidad cromatica propia,
-            alineacion forzada CTC 20 ms sobre letra oficial, direccion artistica con <strong>Gemini 4 Helium</strong>
-            y cuadernos personalizados de Google Colab GPU.
-          </p>
-
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#colab">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              <span>Generar Cuaderno Colab GPU</span>
-            </a>
-            <a
-              class="btn btn-ghost"
-              href="https://colab.research.google.com/github/santiagopradorodriguez/Cosmic-Generator/blob/main/colab/cosmic_v5_reel_colab.ipynb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Abrir Plantilla Colab</span>
-            </a>
-            <a
-              class="btn btn-ghost"
-              href="https://github.com/santiagopradorodriguez/Cosmic-Generator"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          <div class="stats-strip">
-            <div class="stat-box">
-              <span class="stat-val">22</span>
-              <span class="stat-lbl">Motores Fisicos</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">Helium</span>
-              <span class="stat-lbl">Director LLM V5</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">20 ms</span>
-              <span class="stat-lbl">CTC Forced Align</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-val">Demucs</span>
-              <span class="stat-lbl">4 Stems en GPU</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <!-- MOTORES -->
-      <section class="section" id="motores">
-        <div class="container">
-          <div class="section-head">
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span>Capa I // Motores y Sinestesia</span>
-            </div>
-            <h2>22 mundos fisicos con paletas sinestesicas dedicadas</h2>
-            <p>
-              Cada obra conserva su propia paleta cromatica (verde solar esmeralda, ocaso carmesi dorado o naranja marciano)
-              gobernada por 4 stems reales (bateria, bajo, voz y guitarras/sintes).
-            </p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card">
-              <div class="card-index">01 // PDE &amp; REACCION</div>
-              <h3>Dinamica No Lineal</h3>
-              <p>Ecuaciones diferenciales en tiempo real para turbulencia, ondas solitarias y campos organicos.</p>
-              <div class="engine-tags">
-                <span class="tag">GS</span>
-                <span class="tag">KS</span>
-                <span class="tag">LENIA</span>
-                <span class="tag">WAVE</span>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-index">02 // OPTICS LAB</div>
-              <h3>Refraccion y Causticas</h3>
-              <p>Lentes Fresnel, manchas de aceite LBM, origami sinaptico y refraccion prismatica multi-stem.</p>
-              <div class="engine-tags">
-                <span class="tag">OPTICS_OIL_SLICK</span>
-                <span class="tag">OPTICS_CAUSTICS</span>
-                <span class="tag">SYNAPTIC_ORIGAMI</span>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-index">03 // CAMARA 3D &amp; 16MM</div>
-              <h3>Cero Bordes y Analog Cel</h3>
-              <p>Homografia 3D sin bordes negros, gate weave 16 mm, halation calida y cierre en pantalla negra.</p>
-              <div class="engine-tags">
-                <span class="tag">CINEMA_HDR</span>
-                <span class="tag">ANALOG_CEL</span>
-                <span class="tag">EYE_STING</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <!-- DIRECTOR IA -->
-      <section class="section" id="director">
-        <div class="container">
-          <div class="section-head">
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span>Capa II // Inteligencia de Direccion</span>
-            </div>
-            <h2>Director IA V5 potenciado por Gemini 4 Helium</h2>
-            <p>
-              Usa <code>gemini-4-helium</code> (disponible en Google AI Studio Free Tier) como director principal
-              para seleccionar las escenas mas representativas, los motores fisicos sin repeticiones y los 3 mejores hooks para Reels.
-            </p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card">
-              <div class="card-index">GEMINI 4 HELIUM</div>
-              <h3>Guion Estructurado</h3>
-              <p>Analiza la estructura SSM, BPM, energia y letra completa para definir motores primarios, overlays y modo artistico.</p>
-            </article>
-            <article class="card">
-              <div class="card-index">WHISPER HIGH + CTC</div>
-              <h3>Alineacion Forzada 20 ms</h3>
-              <p>Pega la letra oficial para alineacion fonetica exacta (CTC / stable-ts) o usa Whisper large-v3-turbo en GPU sobre el stem vocal de Demucs.</p>
-            </article>
-            <article class="card">
-              <div class="card-index">OUTRO STUDIO</div>
-              <h3>Portada EP + Ojo en Negro</h3>
-              <p>Cierre cinematografico en 2 tiempos: primero portada del EP con titulo/artista y luego pantalla negra pura con el ojo animado de Rebeldia Cosmica.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <!-- FORMATO REEL 9:16 -->
-      <section class="section" id="reel">
-        <div class="container">
-          <div class="grid-2">
-            <div>
+          <div class="hero-grid">
+            <div class="hero-copy">
               <div class="eyebrow">
                 <span class="eyebrow-dot"></span>
-                <span>Capa III // Vertical Nativo</span>
+                <span>Open Source // $0 en Google Colab GPU</span>
               </div>
-              <h2>Reel 9:16 adaptado: cero letras cortadas</h2>
-              <p style="color: var(--text-muted); margin-top: 10px;">
-                Render nativo en 1080x1920 con ajuste dinamico de escala tipografica y anclaje estricto dentro del area segura
-                de Instagram Reels, TikTok y YouTube Shorts.
+
+              <h1>
+                Convertí tu música en <span class="accent-text">Reels y visuales sinestésicos</span> sincronizados al pulso
+              </h1>
+
+              <p class="hero-sub">
+                Subí cualquier canción en MP3, WAV o FLAC. Cosmic Generator separa batería, bajo, voz y armonía,
+                sincroniza la letra palabra por palabra y renderiza un video vertical <strong>9:16</strong> o <strong>16:9</strong>
+                sin exigir GPU local.
               </p>
-              <ul class="feature-list">
-                <li>
-                  <span class="bullet-mark"></span>
-                  <span><strong>Margenes seguros reales:</strong> 8% izquierda, 16% derecha, 18% superior y 28% inferior.</span>
-                </li>
-                <li>
-                  <span class="bullet-mark"></span>
-                  <span><strong>Auto-fit sin desborde:</strong> re-envuelve hasta 3 lineas y reduce escala automaticamente si una palabra hero excede el ancho.</span>
-                </li>
-                <li>
-                  <span class="bullet-mark"></span>
-                  <span><strong>Marca de agua de estudio:</strong> los ultimos 2.4 s cierran en negro absoluto <code>#000000</code> con el hipercubo girando dentro del ojo.</span>
-                </li>
-              </ul>
+
+              <div class="cta-row">
+                <a class="btn btn-primary" href="#colab">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  <span>Crear cuaderno Colab GPU</span>
+                </a>
+                <a class="btn btn-ghost" href="#demos">
+                  <span>Ver demos reales</span>
+                </a>
+                <a
+                  class="btn btn-ghost"
+                  href="https://colab.research.google.com/github/santiagopradorodriguez/Cosmic-Generator/blob/main/colab/cosmic_v5_reel_colab.ipynb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Plantilla rápida</span>
+                </a>
+              </div>
+
+              <div class="stats-strip">
+                <div class="stat-box">
+                  <span class="stat-val">22</span>
+                  <span class="stat-lbl">Motores visuales</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">4 Stems</span>
+                  <span class="stat-lbl">Separación real</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">20 ms</span>
+                  <span class="stat-lbl">Sincro de letra</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val">$0</span>
+                  <span class="stat-lbl">En Colab T4 Free</span>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <div class="phone-frame" aria-label="Diagrama de zona segura 9:16">
-                <div class="phone-bg"></div>
-                <div class="safe-box">
-                  <span class="safe-badge">Zona Segura 9:16</span>
-                  <div class="safe-lyric">SOL<br />SOLEDAD</div>
+            <div class="hero-stage">
+              <div class="phone-mockup">
+                <video
+                  class="phone-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="assets/reel_01_sol_soledad.jpg"
+                  aria-label="Vista previa real de un Reel vertical 9:16 generado con Cosmic Generator"
+                >
+                  <source src="assets/demo_reel_loop.mp4" type="video/mp4" />
+                </video>
+                <div class="phone-safe-overlay" id="safeZoneOverlay" aria-hidden="true">
+                  <div class="safe-box-live">
+                    <span class="safe-badge">Zona segura 9:16</span>
+                  </div>
+                  <div class="ui-bottom-bar">Área reservada para interfaz y caption</div>
                 </div>
-                <div class="ui-rail" aria-hidden="true">
-                  <span class="ui-dot"></span>
-                  <span class="ui-dot"></span>
-                  <span class="ui-dot"></span>
-                </div>
-                <div class="ui-bottom-bar">Area reservada UI / Caption</div>
+              </div>
+              <div class="stage-controls">
+                <span class="stage-caption">Render real 9:16 (sin estiramiento, letra segura)</span>
+                <label class="toggle-safe">
+                  <input type="checkbox" id="toggleSafeZone" />
+                  <span>Mostrar zona segura</span>
+                </label>
               </div>
             </div>
           </div>
@@ -253,161 +150,308 @@
 
       <div class="section-divider"></div>
 
-      <!-- GENERADOR DINAMICO DE CUADERNO COLAB GPU -->
+      <!-- CÓMO FUNCIONA -->
+      <section class="section" id="como-funciona">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Flujo en 3 pasos</span>
+            </div>
+            <h2>De tu pista de audio al Reel final en minutos</h2>
+            <p>
+              No necesitás instalar nada pesado en tu computadora ni pagar suscripciones. Todo el procesamiento corre en la GPU gratuita de Google Colab.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-index">PASO 01 // CONFIGURACIÓN</div>
+              <h3>Definí tu estilo y letra</h3>
+              <p>
+                Elegí formato (Reel 9:16, Pack x3 hooks, YouTube 16:9 o Spotify Canvas), paleta cromática, duración y fade-out.
+                Si pegás tu letra oficial, la alineación queda clavada al milisegundo.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-index">PASO 02 // GOOGLE COLAB GPU</div>
+              <h3>Subí el cuaderno y activá T4</h3>
+              <p>
+                Descargá tu <code>.ipynb</code> personalizado, abrilo en Google Colab con acelerador <strong>GPU T4</strong>
+                y cargá tu archivo de audio (y portada opcional) desde tu compu o Drive.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-index">PASO 03 // EXPORTACIÓN</div>
+              <h3>Render sincronizado y descarga</h3>
+              <p>
+                El pipeline separa los 4 stems, sincroniza transiciones al BPM real y exporta tu MP4 en 1080x1920 con audio AAC 320 kbps
+                listo para publicar en Instagram, TikTok o Shorts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- CAPACIDADES -->
+      <section class="section" id="caracteristicas">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Arquitectura Audiovisual</span>
+            </div>
+            <h2>Pensado para músicos, productores y sellos independientes</h2>
+            <p>
+              Cada parámetro visual responde a la música real, no a filtros aleatorios ni recortes horizontales estirados.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-index">01 // VERTICAL NATIVO 9:16</div>
+              <h3>Cero compresión ni bordes cortados</h3>
+              <p>
+                Los 22 motores generan sus grillas de simulación en proporción vertical nativa <code>9:16</code>.
+                La tipografía se autoajusta dentro de los márgenes seguros de Reels, TikTok y Shorts.
+              </p>
+              <div class="engine-tags">
+                <span class="tag">1080x1920</span>
+                <span class="tag">Auto-Fit</span>
+                <span class="tag">Zonas Seguras</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-index">02 // SINESTESIA MULTI-STEM</div>
+              <h3>Transiciones clavadas al BPM</h3>
+              <p>
+                Demucs separa batería, bajo, voz y guitarras/sintes para gobernar la física, la cámara y los cortes de escena
+                centrados sobre el compás musical, con fade-out configurable de audio y video.
+              </p>
+              <div class="engine-tags">
+                <span class="tag">Demucs GPU</span>
+                <span class="tag">Beat-Lock</span>
+                <span class="tag">Fade-Out</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-index">03 // LETRA CINÉTICA EXACTA</div>
+              <h3>Alineación fonética de 20 ms</h3>
+              <p>
+                Pegá tu letra oficial para alineación forzada exacta sobre el stem vocal, o dejá que Whisper en GPU la transcriba
+                automáticamente en español, inglés, portugués o francés.
+              </p>
+              <div class="engine-tags">
+                <span class="tag">Forced Align</span>
+                <span class="tag">Whisper GPU</span>
+                <span class="tag">Multilenguaje</span>
+              </div>
+            </article>
+          </div>
+
+          <details class="tech-details">
+            <summary>Ver especificaciones técnicas del motor (22 mundos físicos y pipeline)</summary>
+            <div class="tech-details-body">
+              <p>
+                Incluye simuladores de ecuaciones diferenciales parciales (Gray-Scott, Kuramoto-Sivashinsky, Lenia, Wave),
+                óptica física (refracción de Snell, cáusticas, interferencia de película delgada LBM, lente gravitacional de Kerr),
+                mundos astrofísicos, cámara 3D con homografía sin bordes negros y acabado <code>cinema_hdr</code> o <code>analog_cel</code> 16 mm.
+                Opcionalmente permite conectar una API key gratuita de Google AI Studio para dirección automática de estructura y selección de hooks.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- GENERADOR DINÁMICO DE CUADERNO COLAB GPU -->
       <section class="section" id="colab">
         <div class="container">
           <div class="section-head">
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
-              <span>Capa IV // Storyboarder -> Colab GPU</span>
+              <span>Storyboarder -> Colab GPU</span>
             </div>
-            <h2>Genera tu cuaderno Colab GPU personalizado (.ipynb)</h2>
+            <h2>Generá tu cuaderno de Colab personalizado (.ipynb)</h2>
             <p>
-              Configura aqui los parametros de tu Reel (y pega tu letra oficial si quieres Forced Alignment CTC 20 ms).
-              Al pulsar generar, se descarga un cuaderno <code>.ipynb</code> listo para correr Demucs + Whisper High + Gemini 4 Helium en la GPU de Colab.
+              Completá los datos de tu canción y descargá un cuaderno listo para correr gratis en Colab.
+              Tu branding, tu portada y tu mensaje final quedan 100% bajo tu control.
             </p>
           </div>
 
           <div class="builder-card">
             <div class="form-grid">
               <div class="field">
-                <label for="cbTrackPreset">Modo / Plantilla</label>
+                <label for="cbTrackPreset">Plantilla inicial</label>
                 <select id="cbTrackPreset">
-                  <option value="custom" selected>Tu propia cancion (Universal — $0 en Colab Free)</option>
-                  <optgroup label="Ejemplos Demo">
-                    <option value="chica_lunar">Demo: Chica Lunar (Neon Original)</option>
-                    <option value="sol_soledad">Demo: Sol Soledad (Verde Solar)</option>
-                    <option value="sol_que_se_va">Demo: Sol que se va (Ocaso Dorado)</option>
-                    <option value="te_va_a_llevar_a_marte">Demo: Te va a llevar a Marte (Naranja Marciano)</option>
+                  <option value="custom" selected>Tu propia canción (Universal — $0 en Colab Free)</option>
+                  <optgroup label="Presets de ejemplo">
+                    <option value="chica_lunar">Ejemplo: Neón Cian / Violeta (30s)</option>
+                    <option value="sol_soledad">Ejemplo: Verde Esmeralda Solar (30s)</option>
+                    <option value="sol_que_se_va">Ejemplo: Ocaso Dorado 16mm (30s)</option>
+                    <option value="te_va_a_llevar_a_marte">Ejemplo: Naranja Marciano (30s)</option>
                   </optgroup>
                 </select>
               </div>
+
               <div class="field">
-                <label for="cbTitle">Titulo de la Cancion</label>
-                <input id="cbTitle" type="text" value="" placeholder="Ej. Mi Cancion" />
+                <label for="cbTitle">Título de la canción</label>
+                <input id="cbTitle" type="text" value="" placeholder="Ej. Mi Canción" />
               </div>
+
               <div class="field">
-                <label for="cbArtist">Artista / Banda</label>
+                <label for="cbArtist">Artista o banda</label>
                 <input id="cbArtist" type="text" value="" placeholder="Ej. Tu Nombre o Banda" />
               </div>
+
               <div class="field">
-                <label for="cbAudio">Archivo de Audio (opcional si lo subis en Colab)</label>
-                <input id="cbAudio" type="text" value="" placeholder="Ej. mi_cancion.mp3 (o subilo en Colab)" />
-              </div>
-              <div class="field">
-                <label for="cbPalette">Paleta Sinestesica</label>
-                <select id="cbPalette">
-                  <option value="auto" selected>Auto (Sinestesia del Audio)</option>
-                  <option value="solar_emerald">Solar Emerald (Verde Neon + Oro)</option>
-                  <option value="solar_twilight">Solar Twilight (Ocaso Dorado + Carmesi)</option>
-                  <option value="martian_dusk">Martian Dusk (Naranja Marciano + Tierra)</option>
-                  <option value="analog_prog">Analog Prog (16mm Calido)</option>
-                  <option value="cyberpunk_neon">Cyberpunk Neon (Cian + Violeta)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="cbTarget">Formato de Exportacion</label>
+                <label for="cbTarget">Formato de exportación</label>
                 <select id="cbTarget">
-                  <option value="reel_9x16">Reel 9:16 Master (1080x1920)</option>
+                  <option value="reel_9x16" selected>Reel 9:16 Master (1080x1920)</option>
                   <option value="reel_pack">Reel Pack x3 Hooks (1080x1920)</option>
-                  <option value="reel_preview">Reel Preview Rapido (540x960)</option>
-                  <option value="master_16x9">Master 16:9 YouTube (1920x1080)</option>
+                  <option value="reel_preview">Reel Preview Rápido (540x960)</option>
+                  <option value="master_16x9">Videoclip 16:9 YouTube (1920x1080)</option>
                   <option value="spotify_canvas">Spotify Canvas 8s Loop</option>
                 </select>
               </div>
+
               <div class="field">
-                <label for="cbArtMode">Estetica Visual</label>
+                <label for="cbPalette">Paleta sinestésica</label>
+                <select id="cbPalette">
+                  <option value="auto" selected>Automática (extraída del audio)</option>
+                  <option value="cyberpunk_neon">Cyberpunk Neon (Cian + Violeta)</option>
+                  <option value="solar_emerald">Solar Emerald (Verde + Oro)</option>
+                  <option value="solar_twilight">Solar Twilight (Ocaso Dorado + Carmesí)</option>
+                  <option value="martian_dusk">Martian Dusk (Naranja + Turquesa)</option>
+                  <option value="analog_prog">Analog Prog (16mm Cálido)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cbArtMode">Estética visual</label>
                 <select id="cbArtMode">
-                  <option value="cinema_hdr">Cinema HDR (Optica Fresnel)</option>
-                  <option value="analog_cel">Analog Cel 70s (16mm)</option>
-                  <option value="auto">Auto (Director IA)</option>
+                  <option value="cinema_hdr" selected>Cinema HDR (Óptica nítida)</option>
+                  <option value="analog_cel">Analog Cel (Textura 16mm)</option>
+                  <option value="auto">Automática</option>
                 </select>
               </div>
+
               <div class="field">
-                <label for="cbDirector">Modelo Director IA</label>
-                <select id="cbDirector">
-                  <option value="gemini-4-helium">Gemini 4 Helium (Gratis AI Studio)</option>
-                  <option value="gemini-4-neon">Gemini 4 Neon (Paid Tier)</option>
-                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+                <label for="cbDuration">Duración del clip (segundos)</label>
+                <input id="cbDuration" type="number" min="8" max="180" step="1" value="30" />
+              </div>
+
+              <div class="field">
+                <label for="cbFadeOut">Fade-out final (segundos)</label>
+                <input id="cbFadeOut" type="number" min="0" max="10" step="0.5" value="3.5" />
+              </div>
+
+              <div class="field">
+                <label for="cbLanguage">Idioma de la letra</label>
+                <select id="cbLanguage">
+                  <option value="es" selected>Español</option>
+                  <option value="en">Inglés</option>
+                  <option value="pt">Portugués</option>
+                  <option value="fr">Francés</option>
+                  <option value="auto">Detección automática</option>
                 </select>
               </div>
+
               <div class="field">
-                <label for="cbWhisper">Modelo Whisper (GPU)</label>
+                <label for="cbWhisper">Transcripción Whisper (GPU)</label>
                 <select id="cbWhisper">
-                  <option value="large-v3-turbo">large-v3-turbo (Alto — Recomendado GPU)</option>
-                  <option value="medium">medium (Balanceado)</option>
+                  <option value="large-v3-turbo" selected>Alta precisión (large-v3-turbo)</option>
+                  <option value="medium">Balanceado (medium)</option>
                 </select>
+              </div>
+
+              <div class="field">
+                <label for="cbDirectionMode">Dirección de escenas</label>
+                <select id="cbDirectionMode">
+                  <option value="ai" selected>Asistida por IA (usa tu API key si la cargás)</option>
+                  <option value="local">Solo análisis musical local (sin API key)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cbAudio">Nombre del archivo de audio (opcional)</label>
+                <input id="cbAudio" type="text" value="" placeholder="Dejalo vacío para subirlo desde Colab" />
               </div>
             </div>
 
+            <div class="field" style="margin-bottom: 16px;">
+              <label for="cbTagline">Mensaje de cierre opcional (aparece en la tarjeta final)</label>
+              <input id="cbTagline" type="text" value="" placeholder="Ej. Próximamente disponible en todas las plataformas." />
+            </div>
+
             <div class="field">
-              <label for="cbLyrics">Letra Oficial (opcional — activa Forced Alignment CTC 20 ms exacto sobre el stem vocal)</label>
-              <textarea id="cbLyrics" placeholder="Pega aqui la letra oficial verso por verso. Si lo dejas vacio, Colab transcribe automaticamente con Whisper large-v3-turbo sobre el stem vocal de Demucs."></textarea>
+              <label for="cbLyrics">Letra oficial (opcional — activa alineación forzada de 20 ms sobre la voz)</label>
+              <textarea id="cbLyrics" placeholder="Pegá acá la letra verso por verso. Si lo dejás vacío, Colab la transcribe automáticamente en GPU sobre el stem vocal."></textarea>
             </div>
 
             <div class="builder-actions">
               <label class="check-inline">
                 <input id="cbOutro" type="checkbox" checked />
-                <span>Incluir Cierre Pro (Portada EP -> Pantalla negra con ojo giratorio)</span>
+                <span>Incluir tarjeta de cierre (tu portada + título/artista + mensaje opcional)</span>
               </label>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <div class="action-buttons">
                 <button id="btnGenerateColab" class="btn btn-primary" type="button">
-                  <span>Descargar Cuaderno Colab (.ipynb)</span>
+                  <span>Descargar cuaderno Colab (.ipynb)</span>
                 </button>
                 <a class="btn btn-ghost" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">
-                  <span>Ir a Google Colab</span>
+                  <span>Abrir Google Colab</span>
                 </a>
               </div>
             </div>
-            <div id="cbStatus" class="builder-status"></div>
+
+            <div id="cbStatus" class="builder-status" role="status" aria-live="polite"></div>
+
+            <div class="colab-tips">
+              <strong>Guía rápida en Colab:</strong>
+              <span>1) Entorno de ejecución -> Cambiar tipo de entorno -> <strong>GPU T4</strong>.</span>
+              <span>2) Corré las celdas en orden (un Reel de 30s tarda ~3–5 min en T4).</span>
+              <span>3) Al terminar, el MP4 se previsualiza o se descarga automáticamente aunque supere 35 MB.</span>
+            </div>
           </div>
         </div>
       </section>
 
       <div class="section-divider"></div>
 
-      <!-- TRILOGIA EP: TE VA A LLEVAR A MARTE -->
-      <section class="section" id="trilogia">
+      <!-- DEMOS REALES / CASO DE ESTUDIO -->
+      <section class="section" id="demos">
         <div class="container">
           <div class="section-head">
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
-              <span>Trilogia Oficial V5.2</span>
+              <span>Caso de estudio // Demos reales</span>
             </div>
-            <h2>EP: Te va a llevar a Marte — 3 Reels Sinestesicos</h2>
+            <h2>Ejemplos generados con Cosmic Generator</h2>
             <p>
-              Las tres piezas del EP dirigidas por <strong>Gemini 4 Helium</strong>, cada una con su propia identidad cromatica,
-              portada oficial del EP y cierre en pantalla negra con el logo de Rebeldia Cosmica.
+              Estos Reels fueron producidos íntegramente con el motor usando distintas paletas sinestésicas sobre el EP
+              <em>Te va a llevar a Marte</em> y el single <em>Chica Lunar</em> (Rebeldía Cósmica).
             </p>
-          </div>
-
-          <div class="ep-hero-grid">
-            <img
-              class="ep-cover-img"
-              src="assets/portada_ep_te_va_a_llevar_a_marte.jpg"
-              alt="Portada oficial del EP Te va a llevar a Marte — Rebeldia Cosmica"
-            />
-            <div class="card">
-              <div class="card-index">EP OFICIAL // REBELDIA COSMICA</div>
-              <h3>Te va a llevar a Marte (3 Tracks)</h3>
-              <p>
-                Ilustracion original del EP utilizada como portada en el primer golpe del cierre, seguida por la
-                transicion a negro puro con el hipercubo giratorio dentro del ojo de Rebeldia Cosmica.
-              </p>
-              <table class="meta-table">
-                <tbody>
-                  <tr><td>01. Sol Soledad</td><td>Solar Emerald (#2EE86C / #F4C430)</td></tr>
-                  <tr><td>02. Sol que se va</td><td>Solar Twilight (#FFB03B / #B83B2E)</td></tr>
-                  <tr><td>03. Te va a llevar a Marte</td><td>Martian Dusk (#FF5A1F / #2EC4B6)</td></tr>
-                  <tr><td>Director IA Activo</td><td>gemini-4-helium (Live)</td></tr>
-                </tbody>
-              </table>
-            </div>
           </div>
 
           <div class="trilogy-grid">
             <article class="reel-card">
-              <img src="assets/reel_01_sol_soledad.jpg" alt="Frame vertical 9:16 de Sol Soledad" />
+              <video
+                class="reel-media"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="assets/reel_01_sol_soledad.jpg"
+                aria-label="Demo en movimiento de Sol Soledad en formato vertical 9:16"
+              >
+                <source src="assets/demo_sol_soledad_loop.mp4" type="video/mp4" />
+              </video>
               <div class="swatch-row">
                 <span class="swatch" style="background:#2EE86C"></span>
                 <span class="swatch" style="background:#0C6639"></span>
@@ -415,13 +459,11 @@
                 <span class="tag">SOLAR_EMERALD</span>
               </div>
               <h3>01. Sol Soledad</h3>
-              <p style="color:var(--text-muted);font-size:0.88rem;margin:0;" id="metaTrack1">
-                Paleta verde esmeralda neon y oro solar, dirigida con Gemini 4 Helium y tipografia vertical segura.
-              </p>
+              <p>Paleta verde esmeralda y oro solar en modo Cinema HDR con tipografía vertical segura.</p>
             </article>
 
             <article class="reel-card">
-              <img src="assets/reel_02_sol_que_se_va.jpg" alt="Frame vertical 9:16 de Sol que se va" />
+              <img class="reel-media" src="assets/reel_02_sol_que_se_va.jpg" alt="Frame vertical 9:16 de Sol que se va" loading="lazy" />
               <div class="swatch-row">
                 <span class="swatch" style="background:#FFB03B"></span>
                 <span class="swatch" style="background:#B83B2E"></span>
@@ -429,13 +471,11 @@
                 <span class="tag">SOLAR_TWILIGHT</span>
               </div>
               <h3>02. Sol que se va</h3>
-              <p style="color:var(--text-muted);font-size:0.88rem;margin:0;" id="metaTrack2">
-                Estetica Analog Cel 16mm en tonos dorados y carmesi crepuscular de atardecer progresivo.
-              </p>
+              <p>Estética Analog Cel 16 mm en tonos dorados y carmesí de atardecer progresivo.</p>
             </article>
 
             <article class="reel-card">
-              <img src="assets/reel_03_marte.jpg" alt="Frame vertical 9:16 de Te va a llevar a Marte" />
+              <img class="reel-media" src="assets/reel_03_marte.jpg" alt="Frame vertical 9:16 de Te va a llevar a Marte" loading="lazy" />
               <div class="swatch-row">
                 <span class="swatch" style="background:#FF5A1F"></span>
                 <span class="swatch" style="background:#C43E14"></span>
@@ -443,9 +483,7 @@
                 <span class="tag">MARTIAN_DUSK</span>
               </div>
               <h3>03. Te va a llevar a Marte</h3>
-              <p style="color:var(--text-muted);font-size:0.88rem;margin:0;" id="metaTrack3">
-                Naranja marciano de ocaso con acentos cian-Tierra extraidos de la portada del EP.
-              </p>
+              <p>Naranja marciano con acentos turquesa extraídos automáticamente de la portada del EP.</p>
             </article>
           </div>
         </div>
@@ -454,8 +492,8 @@
 
     <footer class="footer">
       <div class="container">
-        Cosmic Generator V5.2 &middot; Rebeldia Cosmica &middot;
-        <a href="https://github.com/santiagopradorodriguez/Cosmic-Generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        Cosmic Generator V5.2 &middot; Proyecto Open Source &middot;
+        <a href="https://github.com/santiagopradorodriguez/Cosmic-Generator" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
       </div>
     </footer>
   </div>
