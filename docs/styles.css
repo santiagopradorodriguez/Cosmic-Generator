@@ -96,19 +96,16 @@ code {
   color: var(--text-main);
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(34, 229, 139, 0.08);
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
   border: 1px solid var(--line-strong);
-}
-
-.brand-mark svg {
-  width: 26px;
-  height: 26px;
+  box-shadow: 0 0 14px rgba(34, 229, 139, 0.36);
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -245,6 +242,68 @@ code {
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
   gap: 48px;
   align-items: center;
+}
+
+.hero-emblem-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.hero-emblem-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-emblem-meta .eyebrow {
+  margin-bottom: 0;
+}
+
+.emblem-caption {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.sigil-stage {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.sigil-svg {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: slowSpin 42s linear infinite;
+}
+
+.sigil-logo {
+  position: relative;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 28px rgba(34, 229, 139, 0.42), 0 0 12px rgba(0, 217, 255, 0.16);
+  display: block;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .hero h1 {
@@ -736,6 +795,19 @@ code {
   .builder-card {
     padding: 20px;
   }
+  .hero-emblem-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .hero-emblem-meta {
+    align-items: center;
+  }
+  .sigil-stage {
+    width: 144px;
+    height: 144px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -744,6 +816,9 @@ code {
   }
   #sacredCanvas {
     display: none;
+  }
+  .sigil-svg {
+    animation: none;
   }
   .btn:hover {
     transform: none;
