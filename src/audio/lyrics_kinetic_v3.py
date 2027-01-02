@@ -139,6 +139,10 @@ class KineticLyricsV3:
         self.warnings = self.brain.warnings
         self._enriched = self.brain.phrases
         self.max_lines = int(max_lines)
+        self._audio_data = audio_data if isinstance(audio_data, dict) else {}
+        self._fps = max(1, int(fps))
+        self._smooth_f0 = 0.5
+        self._last_draw_t = None
 
         self.text_rgb = (int(text_color_bgr[2]), int(text_color_bgr[1]), int(text_color_bgr[0]))
         self.pri_rgb = (int(primary_color_bgr[2]), int(primary_color_bgr[1]), int(primary_color_bgr[0]))
@@ -147,6 +151,80 @@ class KineticLyricsV3:
 
         self._word_sprite_cache = {}
         self._phrase_zone_lock = {}  # Locks live CV negative-space choice per phrase so text never jitters!
+
+    def _sample_audio_curve(self, key: str, t: float, default: float) -> float:
+        arr = self._audio_data.get(key)
+        if arr is None:
+            return float(default)
+        try:
+            n = len(arr)
+            if n == 0:
+                return float(default)
+            idx = max(0, min(n - 1, int(round(float(t) * self._fps))))
+            val = float(arr[idx])
+            return val if math.isfinite(val) else float(default)
+        except Exception:
+            return float(default)
+
+    @staticmethod
+    def _blit_rear_harmonic_glow(
+        canvas_f32: np.ndarray,
+        core_mask: np.ndarray,
+        x_left: int,
+        y_top: int,
+        pri_bgr: tuple,
+        acc_bgr: tuple,
+        glow_strength: float,
+        is_hero: bool,
+        safe_bounds: tuple = None,
+        res_scale: float = 1.0,
+    ):
+        """
+        Soft synesthetic harmonic aura strictly BEHIND actively sung letters.
+        Clamped cleanly inside `safe_bounds` so glow pixels never bleed outside safe zones!
+        """
+        if glow_strength <= 0.03:
+            return
+        ch, cw = canvas_f32.shape[:2]
+        sh, sw = core_mask.shape[:2]
+        rs = float(np.clip(res_scale, 0.85, 2.2))
+        pad = int(round((16 if is_hero else 12) * rs))
+        rx0 = max(0, x_left - pad)
+        ry0 = max(0, y_top - pad)
+        rx1 = min(cw, x_left + sw + pad)
+        ry1 = min(ch, y_top + sh + pad)
+        if safe_bounds is not None:
+            sb_l, sb_t, sb_r, sb_b = safe_bounds
+            rx0 = max(rx0, int(sb_l))
+            ry0 = max(ry0, int(sb_t))
+            rx1 = min(rx1, int(sb_r))
+            ry1 = min(ry1, int(sb_b))
+        rw, rh = rx1 - rx0, ry1 - ry0
+        if rw <= 4 or rh <= 4:
+            return
+
+        # Place core_mask into ROI
+        mask_roi = np.zeros((rh, rw), dtype=np.float32)
+        cx0 = max(rx0, x_left)
+        cy0 = max(ry0, y_top)
+        cx1 = min(rx1, x_left + sw)
+        cy1 = min(ry1, y_top + sh)
+        if cx1 <= cx0 or cy1 <= cy0:
+            return
+        mask_roi[cy0 - ry0:cy1 - ry0, cx0 - rx0:cx1 - rx0] = core_mask[cy0 - y_top:cy1 - y_top, cx0 - x_left:cx1 - x_left]
+
+        sig = (7.5 if is_hero else 5.2) * rs
+        halo = cv2.GaussianBlur(mask_roi, (0, 0), sig)
+        # Taper halo smoothly at ROI edges to prevent any hard clipping at safe_bounds
+        if rw > 8 and rh > 8:
+            fe_x = np.minimum(np.linspace(0.0, 1.0, rw, dtype=np.float32), np.linspace(1.0, 0.0, rw, dtype=np.float32))
+            fe_y = np.minimum(np.linspace(0.0, 1.0, rh, dtype=np.float32), np.linspace(1.0, 0.0, rh, dtype=np.float32))
+            edge_w = np.clip(fe_x * 6.0, 0.0, 1.0)[None, :] * np.clip(fe_y * 6.0, 0.0, 1.0)[:, None]
+            halo = halo * edge_w
+
+        col = np.array(acc_bgr if is_hero else pri_bgr, dtype=np.float32).reshape(1, 1, 3)
+        gain = float(np.clip(glow_strength, 0.0, 0.58))
+        canvas_f32[ry0:ry1, rx0:rx1] += halo[..., None] * col * gain
 
     @staticmethod
     def _format_tok(tok: str, archetype: str, is_hero: bool) -> str:
@@ -570,20 +648,41 @@ class KineticLyricsV3:
         vocal: float = 0.5,
         vocal_attack: float = 0.0,
         drums_hit: float = 0.0,
-        snare_hit: float = 0.0,
+        snare_hit: float = None,
         other: float = 0.5,
-        vocal_f0: float = 0.5,
+        vocal_f0: float = None,
         beat_phase: float = 0.0,
         accent_bgr: tuple = None,
         primary_bgr: tuple = None,
         secondary_bgr: tuple = None,
         archetype_override: str = None,
         cam_pan: tuple = (0.0, 0.0),
+        vocal_vibrato: float = None,
+        vocal_f0_stability: float = None,
+        harmonic_flux: float = None,
+        buildup_tension: float = None,
         **legacy_kwargs,
     ) -> np.ndarray:
         active_list = self._active_phrases(t)
         if not active_list:
             return frame_bgr
+
+        # Auto-enrich optional musical micro-signals from attached audio_data ONLY when caller omitted them (None)
+        v_vib = float(vocal_vibrato) if vocal_vibrato is not None else self._sample_audio_curve("vocal_vibrato", t, 0.0)
+        v_stab = float(vocal_f0_stability) if vocal_f0_stability is not None else self._sample_audio_curve("vocal_f0_stability", t, 0.5)
+        h_flux = float(harmonic_flux) if harmonic_flux is not None else self._sample_audio_curve("harmonic_flux", t, 0.0)
+        b_tens = float(buildup_tension) if buildup_tension is not None else self._sample_audio_curve("buildup_tension", t, 0.0)
+        snare_hit = float(snare_hit) if snare_hit is not None else self._sample_audio_curve("snare_hit", t, 0.0)
+        vocal_f0 = float(vocal_f0) if vocal_f0 is not None else self._sample_audio_curve("vocal_f0", t, 0.5)
+
+        # Damped smooth pitch contour on sequential playback; instant snap on seek/same-t comparisons
+        f0_target = float(np.clip(vocal_f0, 0.0, 1.0))
+        if self._last_draw_t is None or abs(float(t) - self._last_draw_t) < 1e-4 or abs(float(t) - self._last_draw_t) > 0.25:
+            self._smooth_f0 = f0_target
+        else:
+            self._smooth_f0 += (f0_target - self._smooth_f0) * 0.42
+        self._last_draw_t = float(t)
+        smooth_f0 = self._smooth_f0
 
         pri_bgr = primary_bgr if primary_bgr is not None else (self.pri_rgb[2], self.pri_rgb[1], self.pri_rgb[0])
         sec_bgr = secondary_bgr if secondary_bgr is not None else (self.sec_rgb[2], self.sec_rgb[1], self.sec_rgb[0])
@@ -598,7 +697,7 @@ class KineticLyricsV3:
 
         for ph in active_list:
             st, en = ph["start"], ph["hard_end"]
-            fade_out = float(np.clip((en - t) / 0.25, 0.0, 1.0))
+            fade_out = float(np.clip((en - t) / 0.24, 0.0, 1.0))
             e_out = 1.0 - (1.0 - fade_out) ** 2
             if e_out <= 0.01:
                 continue
@@ -638,12 +737,22 @@ class KineticLyricsV3:
             h_font = arch_spec["hero_font"]
             tr_ratio = arch_spec["tracking"]
 
+            # Guaranteed Title-Safe Zones for BOTH 9:16 Portrait (Reels/TikTok UI-safe) AND 16:9 Landscape (Cinema-safe)
             ref_dim = w if is_portrait else h
-            safe_left = int(w * 0.08) if is_portrait else 0
-            safe_right = int(w * 0.84) if is_portrait else w
-            safe_top = int(h * 0.18) if is_portrait else int(h * 0.10)
-            safe_bottom = int(h * 0.72) if is_portrait else int(h * 0.86)
+            if is_portrait:
+                safe_left = int(w * 0.08)
+                safe_right = int(w * 0.84)
+                safe_top = int(h * 0.18)
+                safe_bottom = int(h * 0.72)
+                glow_bounds = (int(w * 0.05), int(h * 0.15), int(w * 0.89), int(h * 0.77))
+            else:
+                safe_left = int(w * 0.06)
+                safe_right = int(w * 0.94)
+                safe_top = int(h * 0.09)
+                safe_bottom = int(h * 0.88)
+                glow_bounds = (int(w * 0.04), int(h * 0.06), int(w * 0.96), int(h * 0.92))
             safe_w = max(120, safe_right - safe_left)
+            safe_h = max(80, safe_bottom - safe_top)
             safe_cx = (safe_left + safe_right) * 0.5
 
             base_fs = int(ref_dim * (0.058 if not is_portrait else 0.052))
@@ -659,7 +768,7 @@ class KineticLyricsV3:
 
             zone = z_info["zone"]
             is_side_block = (zone in ("left_editorial", "right_editorial", "upper_left", "upper_right")) and (not is_portrait)
-            max_w_px = w * (0.48 if is_side_block else 0.72) if not is_portrait else float(safe_w) * 0.92
+            max_w_px = min(float(safe_w) * 0.92, w * (0.48 if is_side_block else 0.72)) if not is_portrait else float(safe_w) * 0.92
             max_l = 3 if (is_portrait or (is_side_block and len(words) >= 6)) else self.max_lines
 
             line_indices = balanced_wrap_words(
@@ -678,33 +787,35 @@ class KineticLyricsV3:
                 margin_x = safe_left
             elif is_echo:
                 ax_mode = "right" if ("left" in zone) else "left"
-                cy_anchor, margin_x = int(h * 0.22), int(w * 0.08)
+                cy_anchor, margin_x = int(h * 0.22), max(safe_left, int(w * 0.08))
             elif zone == "left_editorial":
-                ax_mode, cy_anchor, margin_x = "left", int(h * 0.68), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "left", int(h * 0.68), max(safe_left, int(w * 0.075))
             elif zone == "right_editorial":
-                ax_mode, cy_anchor, margin_x = "right", int(h * 0.68), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "right", int(h * 0.68), max(safe_left, int(w * 0.075))
             elif zone == "upper_left":
-                ax_mode, cy_anchor, margin_x = "left", int(h * 0.28), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "left", int(h * 0.28), max(safe_left, int(w * 0.075))
             elif zone == "upper_right":
-                ax_mode, cy_anchor, margin_x = "right", int(h * 0.28), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "right", int(h * 0.28), max(safe_left, int(w * 0.075))
             elif zone == "upper_center":
-                ax_mode, cy_anchor, margin_x = "center", int(h * 0.26), int(w * 0.08)
+                ax_mode, cy_anchor, margin_x = "center", int(h * 0.26), max(safe_left, int(w * 0.08))
             else:
-                ax_mode, cy_anchor, margin_x = "center", int(h * 0.74), int(w * 0.075)
+                ax_mode, cy_anchor, margin_x = "center", int(h * 0.74), max(safe_left, int(w * 0.075))
 
-            # Build all line sprites with portrait zero-overflow auto-fit loop!
+            # Build all line sprites with BOTH 9:16 and 16:9 zero-overflow auto-fit loop!
             fit_scale = 1.0
+            att_boost = float(np.clip(vocal_attack, 0.0, 1.0))
             for _fit_iter in range(5):
                 cur_base_fs = max(14, int(round(base_fs * fit_scale)))
                 cur_hero_fs = max(16, int(round(hero_fs * fit_scale)))
                 cur_norm_fs = max(14, int(round(norm_fs * fit_scale)))
                 cur_base_space = max(7.0, cur_base_fs * (0.34 + tr_ratio * 0.45))
 
-                if is_portrait and _fit_iter > 0:
+                if _fit_iter > 0:
                     f_wrap_fit = resolve_font(p_font, cur_base_fs)
                     cur_track_fit = max(1.0, cur_base_fs * tr_ratio)
+                    fit_max_w = float(safe_w) * 0.90 if is_portrait else min(float(safe_w) * 0.90, max_w_px)
                     line_indices = balanced_wrap_words(
-                        disp_toks, f_wrap_fit, max_width_px=float(safe_w) * 0.90,
+                        disp_toks, f_wrap_fit, max_width_px=fit_max_w,
                         track_px=cur_track_fit, space_px=cur_base_space, max_lines=max_l
                     )
 
@@ -723,23 +834,25 @@ class KineticLyricsV3:
                         wo = words[wi]
                         is_hero = (wi in hero_set) and (not is_echo)
                         w_st, w_en = wo["start"], wo["end"]
-                        w_dur = max(0.12, w_en - w_st)
-                        # V3.6 Zero-Lag Syllable-Locked Entrance: snaps to full punch right ON w_st (zero visual lag!)
-                        in_dur = float(np.clip(w_dur * 0.36, 0.050, 0.105 if motion == "rack_focus_emerge" else 0.085))
-                        u_in = float(np.clip((t - (w_st - 0.045)) / in_dur, 0.0, 1.0))
+                        w_dur = max(0.10, w_en - w_st)
+                        # V5.2 Zero-Lag Syllable-Locked Entrance: vocal_attack tightens onset snap right onto w_st!
+                        base_in = 0.088 if motion == "rack_focus_emerge" else 0.068
+                        in_dur = float(np.clip(w_dur * 0.28, 0.040, base_in)) * (1.0 - 0.22 * att_boost)
+                        u_in = float(np.clip((t - (w_st - 0.038)) / max(0.030, in_dur), 0.0, 1.0))
                         w_alpha = 0.0 if u_in <= 0.005 else (_ease_out_cubic(u_in) * e_out * (0.82 if is_echo else 1.0))
                         block_vis_alpha = max(block_vis_alpha, w_alpha)
 
                         # Active-word sung envelope [0..1]: locks tightly to the exact sung syllable window [w_st..w_en]
-                        if w_st - 0.03 <= t <= w_en + 0.06:
-                            sung_env = math.sin(float(np.clip((t - (w_st - 0.03)) / max(0.12, w_dur + 0.09), 0.0, 1.0)) * math.pi)
+                        if w_st - 0.025 <= t <= w_en + 0.065:
+                            sung_env = math.sin(float(np.clip((t - (w_st - 0.025)) / max(0.10, w_dur + 0.09), 0.0, 1.0)) * math.pi)
                         else:
                             sung_env = 0.0
 
-                        # Continuous beat-coupled tracking breath + hold expansion on held notes!
+                        # Continuous beat + vibrato + buildup tracking breath on held hero notes
                         hold_u = float(np.clip((t - w_st) / max(0.28, w_dur), 0.0, 1.0)) if (is_hero and (motion == "breath_expand" or w_dur > 0.55)) else 0.0
                         beat_breath = max(0.0, math.cos(float(beat_phase) * math.tau)) * 1.4 if is_hero else 0.0
-                        tr_extra = round(hold_u * 4.2 + beat_breath) * 0.8
+                        vib_breath = v_vib * sung_env * (1.3 if is_hero else 0.0)
+                        tr_extra = round(hold_u * 4.0 + beat_breath + vib_breath) * 0.75
 
                         fs_use, fk_use = (cur_hero_fs, h_font) if is_hero else (cur_norm_fs, p_font)
                         tr_use = max(1.0, fs_use * tr_ratio + tr_extra)
@@ -762,21 +875,26 @@ class KineticLyricsV3:
 
                     if is_portrait:
                         x_line0 = float(safe_cx - line_w * 0.5) + drift_x
-                        x_line0 = max(float(safe_left), min(float(safe_right - line_w), x_line0))
                     elif ax_mode == "left":
                         x_line0 = float(margin_x) + drift_x
                     elif ax_mode == "right":
                         x_line0 = float(w - margin_x - line_w) + drift_x
                     else:
                         x_line0 = float((w - line_w) * 0.5) + drift_x
+                    # Strict horizontal safe-zone clamp on BOTH 9:16 and 16:9!
+                    x_line0 = max(float(safe_left), min(float(max(safe_left, safe_right - line_w)), x_line0))
 
                     block_x0 = min(block_x0, int(x_line0))
                     block_x1 = max(block_x1, int(x_line0 + line_w))
                     built_lines.append((l_i, x_line0, line_w, line_max_h, word_items, word_gaps))
 
-                if not is_portrait or max_rendered_line_w <= float(safe_w) * 0.96 or fit_scale <= 0.52:
+                w_ok = max_rendered_line_w <= float(safe_w) * 0.96
+                h_ok = total_h <= int(safe_h * 0.92)
+                if (w_ok and h_ok) or fit_scale <= 0.52:
                     break
-                fit_scale = max(0.50, fit_scale * (float(safe_w) * 0.88 / max(1.0, max_rendered_line_w)))
+                scale_w = (float(safe_w) * 0.88 / max(1.0, max_rendered_line_w)) if not w_ok else 1.0
+                scale_h = (float(safe_h) * 0.86 / max(1.0, float(total_h))) if not h_ok else 1.0
+                fit_scale = max(0.50, fit_scale * min(scale_w, scale_h))
 
             base_fs = cur_base_fs
 
@@ -784,12 +902,14 @@ class KineticLyricsV3:
             if active_arch == "frosted_editorial_plate" and block_vis_alpha > 0.02 and block_x1 > block_x0:
                 self._draw_frosted_editorial_plate(
                     canvas,
-                    block_x0 - int(base_fs * 0.52), y_start - int(base_fs * 0.34),
-                    block_x1 + int(base_fs * 0.52), y_start + total_h + int(base_fs * 0.28),
+                    max(safe_left - 8, block_x0 - int(base_fs * 0.50)),
+                    max(safe_top - 8, y_start - int(base_fs * 0.32)),
+                    min(safe_right + 8, block_x1 + int(base_fs * 0.50)),
+                    min(safe_bottom + 8, y_start + total_h + int(base_fs * 0.26)),
                     pri_bgr=pri_bgr, acc_bgr=acc_bgr, alpha=block_vis_alpha,
                 )
             elif block_vis_alpha > 0.02:
-                # Feather-soft localized dark breathing scrim behind text (completely invisible edges, pure legibility!)
+                # Adaptive feather-soft dark breathing scrim (reads both mean & p90 highlight luminance for guaranteed legibility!)
                 sy0, sy1 = max(0, y_start - int(base_fs * 0.90)), min(h, y_start + total_h + int(base_fs * 0.95))
                 sx0, sx1 = max(0, block_x0 - int(w * 0.08)), min(w, block_x1 + int(w * 0.08))
                 if sy1 > sy0 + 4 and sx1 > sx0 + 4:
@@ -798,80 +918,115 @@ class KineticLyricsV3:
                     # Exact 0.000 raised-cosine feather at boundaries -> NEVER shows rectangular edges on white flashes!
                     env_s = (np.cos(yy_s * (math.pi * 0.5)) ** 2 * np.cos(xx_s * (math.pi * 0.5)) ** 2)[..., None]
                     roi_s = canvas[sy0:sy1, sx0:sx1]
-                    scrim_str = float(np.clip(0.32 + (float(np.mean(roi_s)) / 255.0) * 0.54, 0.30, 0.76)) * block_vis_alpha
+                    luma_mean = float(np.mean(roi_s)) / 255.0
+                    luma_p90 = float(np.percentile(roi_s, 90)) / 255.0
+                    eff_luma = 0.62 * luma_mean + 0.38 * luma_p90
+                    scrim_str = float(np.clip(0.32 + eff_luma * 0.56, 0.30, 0.80)) * block_vis_alpha
                     canvas[sy0:sy1, sx0:sx1] = roi_s * (1.0 - env_s * scrim_str)
 
-            # Minimalist La Formula rhythmic corner mark (+) ONLY on recurring chorus/hook blocks!
+            # Minimalist rhythmic corner mark (+) ONLY on recurring chorus/hook blocks (clamped inside safe bounds!)
             if ph.get("hook_id") and not is_echo and not is_handoff and active_arch in ("editorial_formula", "sobremesa_gradient") and block_vis_alpha > 0.72:
-                mx_c = int(block_x0 - 22) if ax_mode == "left" else int(block_x1 + 18)
+                mx_c = int(block_x0 - 20) if ax_mode == "left" else int(block_x1 + 16)
                 my_c = int(y_start + 12)
-                if 10 <= mx_c < w - 10 and 10 <= my_c < h - 10:
+                if safe_left <= mx_c <= safe_right and safe_top <= my_c <= safe_bottom:
                     c_m = tuple(float(v) for v in pri_bgr)
                     cv2.line(canvas, (mx_c - 5, my_c), (mx_c + 5, my_c), c_m, 1, cv2.LINE_AA)
                     cv2.line(canvas, (mx_c, my_c - 5), (mx_c, my_c + 5), c_m, 1, cv2.LINE_AA)
 
             # Detect long sustained vocal tail (e.g. phrase remains visible >0.45s after last word onset)
-            last_w_end = max((w["end"] for w in words), default=st + 0.5)
+            last_w_end = max((w_item["end"] for w_item in words), default=st + 0.5)
             tail_age = max(0.0, t - last_w_end)
             beat_pulse = math.exp(-float(beat_phase) * 4.5)
+            snare_lvl = float(np.clip(snare_hit, 0.0, 1.0))
 
-            # Render words with LIVE Kinesthetic Motion: active-word spotlight + vocal_f0 melody tracking + rhythmic echoes!
+            # Render words with LIVE Kinesthetic Motion: damped vocal_f0 melody + vibrato + snare accents + harmonic glow!
             for (l_i, x_line0, line_w, line_max_h, word_items, word_gaps) in built_lines:
                 y_line = y_start + l_i * line_h
                 x_cur = x_line0
                 for w_pos, (wi, is_hero, u_in, w_alpha, sung_env, spr_bgr, spr_a, core_m, anchors, tw_px, pad_px, th_px) in enumerate(word_items):
                     if w_alpha > 0.01:
                         if motion == "kinetic_punch_slide":
-                            sp = _ease_out_back(u_in, overshoot=1.08 if is_hero else 0.60)
-                            slide_y = (1.0 - sp) * (22.0 if is_hero else 14.0)
-                            slide_x = (1.0 - _ease_out_cubic(u_in)) * (-18.0 if ax_mode == "left" else (18.0 if ax_mode == "right" else 0.0))
+                            sp = _ease_out_back(u_in, overshoot=1.08 if is_hero else 0.62)
+                            slide_y = (1.0 - sp) * (20.0 if is_hero else 13.0)
+                            slide_x = (1.0 - _ease_out_cubic(u_in)) * (-16.0 if ax_mode == "left" else (16.0 if ax_mode == "right" else 0.0))
+                        elif motion == "stacked_poster_build":
+                            sp = _ease_out_back(u_in, overshoot=0.65 if is_hero else 0.25)
+                            slide_y = (1.0 - sp) * (15.0 if is_hero else 10.0)
+                            slide_x = 0.0
                         elif motion == "breath_expand":
-                            slide_y = (1.0 - _ease_out_cubic(u_in)) * 11.0 - max(0.0, t - st) * 2.6
+                            slide_y = (1.0 - _ease_out_cubic(u_in)) * 10.0 - min(12.0, max(0.0, t - st) * 2.4)
                             slide_x = 0.0
                         else:
-                            slide_y = (1.0 - _ease_out_cubic(u_in)) * 14.0
+                            slide_y = (1.0 - _ease_out_cubic(u_in)) * 13.0
                             slide_x = 0.0
 
-                        # 1. LIVE Vocal f0 melodic tracking + Active-word elastic lift (never static once entered!)
-                        melody_y = -(float(vocal_f0) - 0.5) * (13.0 if is_hero else 7.0) * (0.45 + 0.55 * sung_env)
-                        active_lift = -sung_env * (8.5 if is_hero else 5.0) - (snare_hit * 4.5 if is_hero else 0.0)
-                        live_wave_y = math.sin(t * 2.6 + wi * 0.85) * (2.2 + vocal * 2.2)
+                        # 1. LIVE Vocal f0 melodic tracking + vibrato micro-float + snare accent lift (resolution-scaled!)
+                        res_s = float(np.clip(ref_dim / 540.0, 0.85, 2.2))
+                        melody_y = float(np.clip(-(smooth_f0 - 0.5) * (13.0 if is_hero else 7.5) * (0.40 + 0.60 * sung_env), -14.0, 14.0)) * res_s
+                        vib_x = math.sin(t * 24.0 + wi * 1.1) * (1.8 * v_vib * sung_env) * res_s if v_vib > 0.15 else 0.0
+                        snare_lift = snare_lvl * (4.8 if is_hero else (2.4 * sung_env)) * res_s
+                        active_lift = (-sung_env * (8.0 if is_hero else 4.8) * res_s) - snare_lift
+                        live_wave_y = math.sin(t * 2.6 + wi * 0.85) * (1.8 + vocal * 1.8) * (0.7 + 0.3 * (1.0 - v_stab)) * res_s
 
                         y_align = (line_max_h - th_px) * 0.55
-                        bx = int(round(x_cur - pad_px + slide_x))
+                        bx = int(round(x_cur - pad_px + slide_x + vib_x))
                         by = int(round(y_line + y_align - pad_px + slide_y + melody_y + active_lift + live_wave_y))
 
-                        eff_bgr, eff_a = spr_bgr, spr_a
+                        eff_bgr, eff_a, eff_cm = spr_bgr, spr_a, core_m
 
-                        # 2. Active-word micro-scale pop (1.00x -> 1.07x while sung or on snare_hit!)
-                        scale_pop = 1.0 + sung_env * (0.048 if is_hero else 0.032) + (snare_hit * 0.028 if is_hero else 0.0)
-                        if scale_pop > 1.015:
+                        # 2. Active-word & Snare-accent micro-scale pop (1.00x -> 1.08x) + crisp luminance punch
+                        snare_pop = snare_lvl * (0.036 if is_hero else (0.018 * sung_env))
+                        scale_pop = 1.0 + sung_env * (0.048 if is_hero else 0.030) + snare_pop + (0.014 * b_tens if is_hero else 0.0)
+                        if scale_pop > 1.012:
                             sh0, sw0 = eff_bgr.shape[:2]
                             nw, nh = max(2, int(round(sw0 * scale_pop))), max(2, int(round(sh0 * scale_pop)))
                             eff_bgr = cv2.resize(eff_bgr, (nw, nh), interpolation=cv2.INTER_LINEAR)
                             eff_a = cv2.resize(eff_a, (nw, nh), interpolation=cv2.INTER_LINEAR)
+                            eff_cm = cv2.resize(eff_cm, (nw, nh), interpolation=cv2.INTER_LINEAR)
                             if eff_a.ndim == 2:
                                 eff_a = eff_a[..., None]
                             bx -= (nw - sw0) // 2
                             by -= (nh - sh0) // 2
-                            # Subtle luminance boost on the word being actively sung
-                            eff_bgr = np.clip(eff_bgr * (1.0 + sung_env * 0.16), 0.0, 255.0)
+                            luma_boost = 1.0 + sung_env * 0.16 + snare_lvl * (0.14 if is_hero else 0.08 * sung_env) + v_vib * sung_env * 0.08
+                            eff_bgr = np.clip(eff_bgr * luma_boost, 0.0, 255.0)
 
-                        # 3. Rhythmic Depth-Echo Cascade on sustained vocal tails or echo phrases (eliminates frozen text!)
+                        # 3. Strict safe-zone clamp on BOTH 9:16 and 16:9 BEFORE glow/echo/blit so ZERO pixels ever clip!
+                        sh_b, sw_b = eff_bgr.shape[:2]
+                        eff_pad = int(round(pad_px * scale_pop))
+                        bx = max(safe_left - eff_pad, min(safe_right + eff_pad - sw_b, bx))
+                        by = max(safe_top - eff_pad, min(safe_bottom + eff_pad - sh_b, by))
+
+                        # 4. Rear Synesthetic Harmonic Glow (strictly BEHIND razor-sharp foreground glyphs!)
+                        harm_glow = (
+                            (sung_env * (0.24 + 0.30 * float(other) + 0.24 * h_flux + 0.18 * v_vib) + snare_lvl * (0.26 if is_hero else 0.12 * sung_env))
+                            * w_alpha * (1.0 - dissolve_amt * 0.75)
+                        )
+                        if harm_glow > 0.05 and not is_echo:
+                            self._blit_rear_harmonic_glow(
+                                canvas, eff_cm, bx, by,
+                                pri_bgr=pri_bgr, acc_bgr=acc_bgr,
+                                glow_strength=harm_glow, is_hero=is_hero,
+                                safe_bounds=glow_bounds,
+                                res_scale=res_s,
+                            )
+
+                        # 5. Rhythmic Depth-Echo Cascade on sustained vocal tails or echo phrases (clamped inside safe zone!)
                         if (tail_age > 0.35 or is_echo) and (is_hero or is_echo) and dissolve_amt < 0.65:
                             echo_vis = min(1.0, (tail_age - 0.30) * 1.4 if not is_echo else 0.75) * (0.28 + 0.34 * beat_pulse) * w_alpha
                             if echo_vis > 0.04:
-                                ex_off = int(math.sin(t * 1.8 + wi) * 10.0)
-                                ey_off = -int(14.0 + beat_pulse * 12.0)
+                                ex_off = int(math.sin(t * 1.8 + wi) * 8.0)
+                                ey_off = -int(12.0 + beat_pulse * 10.0)
+                                ex_b = max(safe_left - eff_pad, min(safe_right + eff_pad - sw_b, bx + ex_off))
+                                ey_b = max(safe_top - eff_pad, min(safe_bottom + eff_pad - sh_b, by + ey_off))
                                 eb_s = cv2.GaussianBlur(eff_bgr, (0, 0), 3.4)
                                 ea_s = cv2.GaussianBlur(eff_a, (0, 0), 3.4)
                                 if ea_s.ndim == 2:
                                     ea_s = ea_s[..., None]
-                                self._blit_premul(canvas, eb_s, ea_s, bx + ex_off, by + ey_off, alpha_mul=echo_vis)
+                                self._blit_premul(canvas, eb_s, ea_s, ex_b, ey_b, alpha_mul=echo_vis)
 
-                        # Rack-Focus Optical Blur-In (La Formula signature!)
-                        if motion in ("rack_focus_emerge", "stacked_poster_build") and u_in < 0.88:
-                            sig = max(0.5, (1.0 - u_in) * (3.6 if motion == "rack_focus_emerge" else 2.2))
+                        # Rack-Focus Optical Blur-In (crisp zero-lag settle by u_in >= 0.85)
+                        if motion in ("rack_focus_emerge", "stacked_poster_build") and u_in < 0.85:
+                            sig = max(0.45, (1.0 - u_in) * (3.2 if motion == "rack_focus_emerge" else 1.9))
                             eff_bgr = cv2.GaussianBlur(eff_bgr, (0, 0), sig)
                             eff_a = cv2.GaussianBlur(eff_a, (0, 0), sig)
                             if eff_a.ndim == 2:
@@ -888,17 +1043,13 @@ class KineticLyricsV3:
                                 if eff_a.ndim == 2:
                                     eff_a = eff_a[..., None]
 
-                        # 1. Blit razor-sharp word FIRST (with portrait safe-zone clamp so zero glyphs clip!)
-                        if is_portrait:
-                            sh_b, sw_b = eff_bgr.shape[:2]
-                            bx = max(safe_left - pad_px - 4, min(safe_right + pad_px + 4 - sw_b, bx))
-                            by = max(safe_top - pad_px - 4, min(safe_bottom + pad_px + 4 - sh_b, by))
+                        # 6. Blit razor-sharp foreground word
                         self._blit_premul(canvas, eff_bgr, eff_a, bx, by, alpha_mul=w_alpha)
 
-                        # 2. OUTER-PERIMETER-ONLY Electric Plasma Arcs (strictly on electric_perimeter_arc so editorial styles stay 100% spotless!)
+                        # 7. OUTER-PERIMETER-ONLY Electric Plasma Arcs (strictly on electric_perimeter_arc)
                         if active_arch == "electric_perimeter_arc" and u_in > 0.40 and dissolve_amt < 0.55:
                             e_chg = max(float(ph.get("electric_charge", 0.0)), 0.78 if is_hero else 0.42)
-                            dyn_e = e_chg * (0.72 + 0.32 * drums_hit + 0.20 * other) * w_alpha
+                            dyn_e = e_chg * (0.68 + 0.30 * drums_hit + 0.24 * snare_lvl + 0.18 * other) * w_alpha
                             if dyn_e > 0.12:
                                 self._draw_perimeter_electric_arcs(
                                     canvas, core_m, anchors, bx, by,

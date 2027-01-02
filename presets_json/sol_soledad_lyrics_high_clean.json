@@ -1,0 +1,1301 @@
+{
+  "source": "whisper_large_v3_turbo_manual_audio_verified_es",
+  "track": "Sol Soledad",
+  "artist": "Rebeldía Cósmica",
+  "stems_method": "htdemucs_vocals",
+  "cohesion_fixes": {
+    "orphans_rescued": 0,
+    "splits_performed": 0,
+    "comma_splits_performed": 0,
+    "inversions_fixed": 0
+  },
+  "segments": [
+    {
+      "start": 15.4,
+      "end": 19.18,
+      "text": "Sol de la soledad",
+      "words": [
+        {
+          "text": "Sol",
+          "start": 15.4,
+          "end": 16.22
+        },
+        {
+          "text": "de",
+          "start": 16.22,
+          "end": 16.46
+        },
+        {
+          "text": "la",
+          "start": 16.46,
+          "end": 16.64
+        },
+        {
+          "text": "soledad",
+          "start": 16.64,
+          "end": 18.9
+        }
+      ]
+    },
+    {
+      "start": 19.65,
+      "end": 23.63,
+      "text": "¿Cuándo te vas a cansar de mí?",
+      "words": [
+        {
+          "text": "¿Cuándo",
+          "start": 19.65,
+          "end": 20.4094
+        },
+        {
+          "text": "te",
+          "start": 20.4094,
+          "end": 20.8456
+        },
+        {
+          "text": "vas",
+          "start": 20.8456,
+          "end": 21.2819
+        },
+        {
+          "text": "a",
+          "start": 21.2819,
+          "end": 21.7181
+        },
+        {
+          "text": "cansar",
+          "start": 21.7181,
+          "end": 22.4775
+        },
+        {
+          "text": "de",
+          "start": 22.4775,
+          "end": 22.9138
+        },
+        {
+          "text": "mí?",
+          "start": 22.9138,
+          "end": 23.35
+        }
+      ]
+    },
+    {
+      "start": 23.65,
+      "end": 27.53,
+      "text": "En este valle de la oscuridad",
+      "words": [
+        {
+          "text": "En",
+          "start": 23.65,
+          "end": 24.15
+        },
+        {
+          "text": "este",
+          "start": 24.15,
+          "end": 24.8
+        },
+        {
+          "text": "valle",
+          "start": 24.8,
+          "end": 25.34
+        },
+        {
+          "text": "de",
+          "start": 25.34,
+          "end": 25.9
+        },
+        {
+          "text": "la",
+          "start": 25.9,
+          "end": 26.24
+        },
+        {
+          "text": "oscuridad",
+          "start": 26.24,
+          "end": 27.45
+        }
+      ]
+    },
+    {
+      "start": 27.55,
+      "end": 31.33,
+      "text": "nunca te plantarás",
+      "words": [
+        {
+          "text": "nunca",
+          "start": 27.55,
+          "end": 28.54
+        },
+        {
+          "text": "te",
+          "start": 28.54,
+          "end": 28.92
+        },
+        {
+          "text": "plantarás",
+          "start": 28.92,
+          "end": 31.05
+        }
+      ]
+    },
+    {
+      "start": 31.75,
+      "end": 35.53,
+      "text": "Como un destino a correr",
+      "words": [
+        {
+          "text": "Como",
+          "start": 31.75,
+          "end": 32.34
+        },
+        {
+          "text": "un",
+          "start": 32.34,
+          "end": 32.62
+        },
+        {
+          "text": "destino",
+          "start": 32.62,
+          "end": 33.4
+        },
+        {
+          "text": "a",
+          "start": 33.4,
+          "end": 33.9
+        },
+        {
+          "text": "correr",
+          "start": 33.9,
+          "end": 35.25
+        }
+      ]
+    },
+    {
+      "start": 35.95,
+      "end": 39.53,
+      "text": "ya ni te acuerdas de alguien más",
+      "words": [
+        {
+          "text": "ya",
+          "start": 35.95,
+          "end": 36.35
+        },
+        {
+          "text": "ni",
+          "start": 36.35,
+          "end": 36.6
+        },
+        {
+          "text": "te",
+          "start": 36.6,
+          "end": 36.84
+        },
+        {
+          "text": "acuerdas",
+          "start": 36.84,
+          "end": 37.56
+        },
+        {
+          "text": "de",
+          "start": 37.56,
+          "end": 37.8
+        },
+        {
+          "text": "alguien",
+          "start": 37.8,
+          "end": 38.25
+        },
+        {
+          "text": "más",
+          "start": 38.25,
+          "end": 39.25
+        }
+      ]
+    },
+    {
+      "start": 39.95,
+      "end": 44.13,
+      "text": "Y si me veo desaparecer",
+      "words": [
+        {
+          "text": "Y",
+          "start": 39.95,
+          "end": 40.35
+        },
+        {
+          "text": "si",
+          "start": 40.35,
+          "end": 40.66
+        },
+        {
+          "text": "me",
+          "start": 40.66,
+          "end": 40.92
+        },
+        {
+          "text": "veo",
+          "start": 40.92,
+          "end": 41.56
+        },
+        {
+          "text": "desaparecer",
+          "start": 41.56,
+          "end": 43.95
+        }
+      ]
+    },
+    {
+      "start": 44.15,
+      "end": 47.63,
+      "text": "no me empieces a mirar",
+      "words": [
+        {
+          "text": "no",
+          "start": 44.15,
+          "end": 44.62
+        },
+        {
+          "text": "me",
+          "start": 44.62,
+          "end": 44.95
+        },
+        {
+          "text": "empieces",
+          "start": 44.95,
+          "end": 45.45
+        },
+        {
+          "text": "a",
+          "start": 45.45,
+          "end": 45.75
+        },
+        {
+          "text": "mirar",
+          "start": 45.75,
+          "end": 47.35
+        }
+      ]
+    },
+    {
+      "start": 47.65,
+      "end": 51.58,
+      "text": "Ni la soledad puedes controlar",
+      "words": [
+        {
+          "text": "Ni",
+          "start": 47.65,
+          "end": 48.24
+        },
+        {
+          "text": "la",
+          "start": 48.24,
+          "end": 48.6
+        },
+        {
+          "text": "soledad",
+          "start": 48.6,
+          "end": 49.64
+        },
+        {
+          "text": "puedes",
+          "start": 49.64,
+          "end": 50.45
+        },
+        {
+          "text": "controlar",
+          "start": 50.45,
+          "end": 51.35
+        }
+      ]
+    },
+    {
+      "start": 51.6,
+      "end": 56.53,
+      "text": "ni tu capacidad para poder volar",
+      "words": [
+        {
+          "text": "ni",
+          "start": 51.6,
+          "end": 52.12
+        },
+        {
+          "text": "tu",
+          "start": 52.12,
+          "end": 52.45
+        },
+        {
+          "text": "capacidad",
+          "start": 52.45,
+          "end": 53.05
+        },
+        {
+          "text": "para",
+          "start": 53.05,
+          "end": 53.65
+        },
+        {
+          "text": "poder",
+          "start": 53.65,
+          "end": 54.65
+        },
+        {
+          "text": "volar",
+          "start": 54.65,
+          "end": 56.35
+        }
+      ]
+    },
+    {
+      "start": 56.55,
+      "end": 59.83,
+      "text": "Y aunque no seas muy real",
+      "words": [
+        {
+          "text": "Y",
+          "start": 56.55,
+          "end": 56.96
+        },
+        {
+          "text": "aunque",
+          "start": 56.96,
+          "end": 57.3
+        },
+        {
+          "text": "no",
+          "start": 57.3,
+          "end": 57.8
+        },
+        {
+          "text": "seas",
+          "start": 57.8,
+          "end": 58.34
+        },
+        {
+          "text": "muy",
+          "start": 58.34,
+          "end": 58.78
+        },
+        {
+          "text": "real",
+          "start": 58.78,
+          "end": 59.55
+        }
+      ]
+    },
+    {
+      "start": 59.95,
+      "end": 64.68,
+      "text": "en mi mente estás tan particular",
+      "words": [
+        {
+          "text": "en",
+          "start": 59.95,
+          "end": 60.24
+        },
+        {
+          "text": "mi",
+          "start": 60.24,
+          "end": 60.52
+        },
+        {
+          "text": "mente",
+          "start": 60.52,
+          "end": 61.05
+        },
+        {
+          "text": "estás",
+          "start": 61.05,
+          "end": 61.6
+        },
+        {
+          "text": "tan",
+          "start": 61.6,
+          "end": 62.46
+        },
+        {
+          "text": "particular",
+          "start": 62.46,
+          "end": 64.4
+        }
+      ]
+    },
+    {
+      "start": 65.65,
+      "end": 70.08,
+      "text": "Como el cielo era, creo que lo olvidé",
+      "words": [
+        {
+          "text": "Como",
+          "start": 65.65,
+          "end": 66.38
+        },
+        {
+          "text": "el",
+          "start": 66.38,
+          "end": 66.68
+        },
+        {
+          "text": "cielo",
+          "start": 66.68,
+          "end": 67.26
+        },
+        {
+          "text": "era,",
+          "start": 67.26,
+          "end": 67.96
+        },
+        {
+          "text": "creo",
+          "start": 67.96,
+          "end": 68.54
+        },
+        {
+          "text": "que",
+          "start": 68.54,
+          "end": 68.84
+        },
+        {
+          "text": "lo",
+          "start": 68.84,
+          "end": 69.18
+        },
+        {
+          "text": "olvidé",
+          "start": 69.18,
+          "end": 69.85
+        }
+      ]
+    },
+    {
+      "start": 70.1,
+      "end": 74.43,
+      "text": "y a mi recuerdo cómo ya se fue",
+      "words": [
+        {
+          "text": "y",
+          "start": 70.1,
+          "end": 70.35
+        },
+        {
+          "text": "a",
+          "start": 70.35,
+          "end": 70.55
+        },
+        {
+          "text": "mi",
+          "start": 70.55,
+          "end": 70.82
+        },
+        {
+          "text": "recuerdo",
+          "start": 70.82,
+          "end": 71.65
+        },
+        {
+          "text": "cómo",
+          "start": 71.65,
+          "end": 72.35
+        },
+        {
+          "text": "ya",
+          "start": 72.35,
+          "end": 73.05
+        },
+        {
+          "text": "se",
+          "start": 73.05,
+          "end": 73.55
+        },
+        {
+          "text": "fue",
+          "start": 73.55,
+          "end": 74.15
+        }
+      ]
+    },
+    {
+      "start": 74.45,
+      "end": 79.73,
+      "text": "somos capaces de tener un alrededor",
+      "words": [
+        {
+          "text": "somos",
+          "start": 74.45,
+          "end": 75.3
+        },
+        {
+          "text": "capaces",
+          "start": 75.3,
+          "end": 76.25
+        },
+        {
+          "text": "de",
+          "start": 76.25,
+          "end": 76.68
+        },
+        {
+          "text": "tener",
+          "start": 76.68,
+          "end": 77.45
+        },
+        {
+          "text": "un",
+          "start": 77.45,
+          "end": 78.1
+        },
+        {
+          "text": "alrededor",
+          "start": 78.1,
+          "end": 79.45
+        }
+      ]
+    },
+    {
+      "start": 79.8,
+      "end": 84.33,
+      "text": "extrañamente no es dolor",
+      "words": [
+        {
+          "text": "extrañamente",
+          "start": 79.8,
+          "end": 81.3
+        },
+        {
+          "text": "no",
+          "start": 81.3,
+          "end": 81.95
+        },
+        {
+          "text": "es",
+          "start": 81.95,
+          "end": 82.45
+        },
+        {
+          "text": "dolor",
+          "start": 82.45,
+          "end": 84.1
+        }
+      ]
+    },
+    {
+      "start": 84.35,
+      "end": 86.53,
+      "text": "o es así",
+      "words": [
+        {
+          "text": "o",
+          "start": 84.35,
+          "end": 84.75
+        },
+        {
+          "text": "es",
+          "start": 84.75,
+          "end": 85.15
+        },
+        {
+          "text": "así",
+          "start": 85.15,
+          "end": 86.25
+        }
+      ]
+    },
+    {
+      "start": 87.45,
+      "end": 91.48,
+      "text": "Si yo pudiera elegir",
+      "words": [
+        {
+          "text": "Si",
+          "start": 87.45,
+          "end": 87.86
+        },
+        {
+          "text": "yo",
+          "start": 87.86,
+          "end": 88.22
+        },
+        {
+          "text": "pudiera",
+          "start": 88.22,
+          "end": 89.2
+        },
+        {
+          "text": "elegir",
+          "start": 89.2,
+          "end": 91.2
+        }
+      ]
+    },
+    {
+      "start": 91.85,
+      "end": 95.73,
+      "text": "cambiar las cosas una última vez",
+      "words": [
+        {
+          "text": "cambiar",
+          "start": 91.85,
+          "end": 92.55
+        },
+        {
+          "text": "las",
+          "start": 92.55,
+          "end": 92.95
+        },
+        {
+          "text": "cosas",
+          "start": 92.95,
+          "end": 93.55
+        },
+        {
+          "text": "una",
+          "start": 93.55,
+          "end": 94.1
+        },
+        {
+          "text": "última",
+          "start": 94.1,
+          "end": 94.82
+        },
+        {
+          "text": "vez",
+          "start": 94.82,
+          "end": 95.55
+        }
+      ]
+    },
+    {
+      "start": 95.75,
+      "end": 98.88,
+      "text": "y así no verme partir",
+      "words": [
+        {
+          "text": "y",
+          "start": 95.75,
+          "end": 96.05
+        },
+        {
+          "text": "así",
+          "start": 96.05,
+          "end": 96.5
+        },
+        {
+          "text": "no",
+          "start": 96.5,
+          "end": 96.95
+        },
+        {
+          "text": "verme",
+          "start": 96.95,
+          "end": 97.5
+        },
+        {
+          "text": "partir",
+          "start": 97.5,
+          "end": 98.6
+        }
+      ]
+    },
+    {
+      "start": 115.65,
+      "end": 119.58,
+      "text": "Ni la soledad puedes controlar",
+      "words": [
+        {
+          "text": "Ni",
+          "start": 115.65,
+          "end": 116.24
+        },
+        {
+          "text": "la",
+          "start": 116.24,
+          "end": 116.6
+        },
+        {
+          "text": "soledad",
+          "start": 116.6,
+          "end": 117.64
+        },
+        {
+          "text": "puedes",
+          "start": 117.64,
+          "end": 118.45
+        },
+        {
+          "text": "controlar",
+          "start": 118.45,
+          "end": 119.35
+        }
+      ]
+    },
+    {
+      "start": 119.6,
+      "end": 124.53,
+      "text": "ni tu capacidad para poder volar",
+      "words": [
+        {
+          "text": "ni",
+          "start": 119.6,
+          "end": 120.12
+        },
+        {
+          "text": "tu",
+          "start": 120.12,
+          "end": 120.45
+        },
+        {
+          "text": "capacidad",
+          "start": 120.45,
+          "end": 121.05
+        },
+        {
+          "text": "para",
+          "start": 121.05,
+          "end": 121.65
+        },
+        {
+          "text": "poder",
+          "start": 121.65,
+          "end": 122.65
+        },
+        {
+          "text": "volar",
+          "start": 122.65,
+          "end": 124.35
+        }
+      ]
+    },
+    {
+      "start": 124.55,
+      "end": 127.83,
+      "text": "Y aunque no seas muy real",
+      "words": [
+        {
+          "text": "Y",
+          "start": 124.55,
+          "end": 124.96
+        },
+        {
+          "text": "aunque",
+          "start": 124.96,
+          "end": 125.3
+        },
+        {
+          "text": "no",
+          "start": 125.3,
+          "end": 125.8
+        },
+        {
+          "text": "seas",
+          "start": 125.8,
+          "end": 126.34
+        },
+        {
+          "text": "muy",
+          "start": 126.34,
+          "end": 126.78
+        },
+        {
+          "text": "real",
+          "start": 126.78,
+          "end": 127.55
+        }
+      ]
+    },
+    {
+      "start": 127.95,
+      "end": 132.68,
+      "text": "en mi mente estás tan particular",
+      "words": [
+        {
+          "text": "en",
+          "start": 127.95,
+          "end": 128.24
+        },
+        {
+          "text": "mi",
+          "start": 128.24,
+          "end": 128.52
+        },
+        {
+          "text": "mente",
+          "start": 128.52,
+          "end": 129.05
+        },
+        {
+          "text": "estás",
+          "start": 129.05,
+          "end": 129.6
+        },
+        {
+          "text": "tan",
+          "start": 129.6,
+          "end": 130.46
+        },
+        {
+          "text": "particular",
+          "start": 130.46,
+          "end": 132.4
+        }
+      ]
+    },
+    {
+      "start": 133.65,
+      "end": 138.08,
+      "text": "Como el cielo era, creo que lo olvidé",
+      "words": [
+        {
+          "text": "Como",
+          "start": 133.65,
+          "end": 134.38
+        },
+        {
+          "text": "el",
+          "start": 134.38,
+          "end": 134.68
+        },
+        {
+          "text": "cielo",
+          "start": 134.68,
+          "end": 135.26
+        },
+        {
+          "text": "era,",
+          "start": 135.26,
+          "end": 135.96
+        },
+        {
+          "text": "creo",
+          "start": 135.96,
+          "end": 136.54
+        },
+        {
+          "text": "que",
+          "start": 136.54,
+          "end": 136.84
+        },
+        {
+          "text": "lo",
+          "start": 136.84,
+          "end": 137.18
+        },
+        {
+          "text": "olvidé",
+          "start": 137.18,
+          "end": 137.85
+        }
+      ]
+    },
+    {
+      "start": 138.1,
+      "end": 142.43,
+      "text": "y a mi recuerdo cómo ya se fue",
+      "words": [
+        {
+          "text": "y",
+          "start": 138.1,
+          "end": 138.35
+        },
+        {
+          "text": "a",
+          "start": 138.35,
+          "end": 138.55
+        },
+        {
+          "text": "mi",
+          "start": 138.55,
+          "end": 138.82
+        },
+        {
+          "text": "recuerdo",
+          "start": 138.82,
+          "end": 139.65
+        },
+        {
+          "text": "cómo",
+          "start": 139.65,
+          "end": 140.35
+        },
+        {
+          "text": "ya",
+          "start": 140.35,
+          "end": 141.05
+        },
+        {
+          "text": "se",
+          "start": 141.05,
+          "end": 141.55
+        },
+        {
+          "text": "fue",
+          "start": 141.55,
+          "end": 142.15
+        }
+      ]
+    },
+    {
+      "start": 142.45,
+      "end": 147.73,
+      "text": "somos capaces de tener un alrededor",
+      "words": [
+        {
+          "text": "somos",
+          "start": 142.45,
+          "end": 143.3
+        },
+        {
+          "text": "capaces",
+          "start": 143.3,
+          "end": 144.25
+        },
+        {
+          "text": "de",
+          "start": 144.25,
+          "end": 144.68
+        },
+        {
+          "text": "tener",
+          "start": 144.68,
+          "end": 145.45
+        },
+        {
+          "text": "un",
+          "start": 145.45,
+          "end": 146.1
+        },
+        {
+          "text": "alrededor",
+          "start": 146.1,
+          "end": 147.45
+        }
+      ]
+    },
+    {
+      "start": 147.8,
+      "end": 152.38,
+      "text": "extrañamente no es dolor",
+      "words": [
+        {
+          "text": "extrañamente",
+          "start": 147.8,
+          "end": 149.3
+        },
+        {
+          "text": "no",
+          "start": 149.3,
+          "end": 149.95
+        },
+        {
+          "text": "es",
+          "start": 149.95,
+          "end": 150.45
+        },
+        {
+          "text": "dolor",
+          "start": 150.45,
+          "end": 152.1
+        }
+      ]
+    },
+    {
+      "start": 223.67,
+      "end": 227.6,
+      "text": "Ni la soledad puedes controlar",
+      "words": [
+        {
+          "text": "Ni",
+          "start": 223.67,
+          "end": 224.26
+        },
+        {
+          "text": "la",
+          "start": 224.26,
+          "end": 224.62
+        },
+        {
+          "text": "soledad",
+          "start": 224.62,
+          "end": 225.66
+        },
+        {
+          "text": "puedes",
+          "start": 225.66,
+          "end": 226.47
+        },
+        {
+          "text": "controlar",
+          "start": 226.47,
+          "end": 227.37
+        }
+      ]
+    },
+    {
+      "start": 227.62,
+      "end": 232.55,
+      "text": "ni tu capacidad para poder volar",
+      "words": [
+        {
+          "text": "ni",
+          "start": 227.62,
+          "end": 228.14
+        },
+        {
+          "text": "tu",
+          "start": 228.14,
+          "end": 228.47
+        },
+        {
+          "text": "capacidad",
+          "start": 228.47,
+          "end": 229.07
+        },
+        {
+          "text": "para",
+          "start": 229.07,
+          "end": 229.67
+        },
+        {
+          "text": "poder",
+          "start": 229.67,
+          "end": 230.67
+        },
+        {
+          "text": "volar",
+          "start": 230.67,
+          "end": 232.37
+        }
+      ]
+    },
+    {
+      "start": 232.57,
+      "end": 235.85,
+      "text": "Y aunque no seas muy real",
+      "words": [
+        {
+          "text": "Y",
+          "start": 232.57,
+          "end": 232.98
+        },
+        {
+          "text": "aunque",
+          "start": 232.98,
+          "end": 233.32
+        },
+        {
+          "text": "no",
+          "start": 233.32,
+          "end": 233.82
+        },
+        {
+          "text": "seas",
+          "start": 233.82,
+          "end": 234.36
+        },
+        {
+          "text": "muy",
+          "start": 234.36,
+          "end": 234.8
+        },
+        {
+          "text": "real",
+          "start": 234.8,
+          "end": 235.57
+        }
+      ]
+    },
+    {
+      "start": 235.97,
+      "end": 240.7,
+      "text": "en mi mente estás tan particular",
+      "words": [
+        {
+          "text": "en",
+          "start": 235.97,
+          "end": 236.26
+        },
+        {
+          "text": "mi",
+          "start": 236.26,
+          "end": 236.54
+        },
+        {
+          "text": "mente",
+          "start": 236.54,
+          "end": 237.07
+        },
+        {
+          "text": "estás",
+          "start": 237.07,
+          "end": 237.62
+        },
+        {
+          "text": "tan",
+          "start": 237.62,
+          "end": 238.48
+        },
+        {
+          "text": "particular",
+          "start": 238.48,
+          "end": 240.42
+        }
+      ]
+    },
+    {
+      "start": 241.67,
+      "end": 246.1,
+      "text": "Como el cielo era, creo que lo olvidé",
+      "words": [
+        {
+          "text": "Como",
+          "start": 241.67,
+          "end": 242.4
+        },
+        {
+          "text": "el",
+          "start": 242.4,
+          "end": 242.7
+        },
+        {
+          "text": "cielo",
+          "start": 242.7,
+          "end": 243.28
+        },
+        {
+          "text": "era,",
+          "start": 243.28,
+          "end": 243.98
+        },
+        {
+          "text": "creo",
+          "start": 243.98,
+          "end": 244.56
+        },
+        {
+          "text": "que",
+          "start": 244.56,
+          "end": 244.86
+        },
+        {
+          "text": "lo",
+          "start": 244.86,
+          "end": 245.2
+        },
+        {
+          "text": "olvidé",
+          "start": 245.2,
+          "end": 245.87
+        }
+      ]
+    },
+    {
+      "start": 246.12,
+      "end": 250.45,
+      "text": "y a mi recuerdo cómo ya se fue",
+      "words": [
+        {
+          "text": "y",
+          "start": 246.12,
+          "end": 246.37
+        },
+        {
+          "text": "a",
+          "start": 246.37,
+          "end": 246.57
+        },
+        {
+          "text": "mi",
+          "start": 246.57,
+          "end": 246.84
+        },
+        {
+          "text": "recuerdo",
+          "start": 246.84,
+          "end": 247.67
+        },
+        {
+          "text": "cómo",
+          "start": 247.67,
+          "end": 248.37
+        },
+        {
+          "text": "ya",
+          "start": 248.37,
+          "end": 249.07
+        },
+        {
+          "text": "se",
+          "start": 249.07,
+          "end": 249.57
+        },
+        {
+          "text": "fue",
+          "start": 249.57,
+          "end": 250.17
+        }
+      ]
+    },
+    {
+      "start": 250.47,
+      "end": 255.75,
+      "text": "somos capaces de tener un alrededor",
+      "words": [
+        {
+          "text": "somos",
+          "start": 250.47,
+          "end": 251.32
+        },
+        {
+          "text": "capaces",
+          "start": 251.32,
+          "end": 252.27
+        },
+        {
+          "text": "de",
+          "start": 252.27,
+          "end": 252.7
+        },
+        {
+          "text": "tener",
+          "start": 252.7,
+          "end": 253.47
+        },
+        {
+          "text": "un",
+          "start": 253.47,
+          "end": 254.12
+        },
+        {
+          "text": "alrededor",
+          "start": 254.12,
+          "end": 255.47
+        }
+      ]
+    },
+    {
+      "start": 255.82,
+      "end": 260.4,
+      "text": "extrañamente no es dolor",
+      "words": [
+        {
+          "text": "extrañamente",
+          "start": 255.82,
+          "end": 257.32
+        },
+        {
+          "text": "no",
+          "start": 257.32,
+          "end": 257.97
+        },
+        {
+          "text": "es",
+          "start": 257.97,
+          "end": 258.47
+        },
+        {
+          "text": "dolor",
+          "start": 258.47,
+          "end": 260.12
+        }
+      ]
+    }
+  ]
+}

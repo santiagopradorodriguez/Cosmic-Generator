@@ -412,7 +412,7 @@ class PhysicsMultiverseV4:
 
         self._ensure_engine_warmed(eng, t, palette_key)
 
-        # Optics Lab V7: mundos acoplados con optica fisica real (skip_finish=True evita doble ACES/vineta)
+        # Optics Lab V7 / Native 3D Worlds (skip_finish=True evita doble ACES/vineta)
         _all_native = {**ASTROPHYSICS_ENGINES, **CINEMA_WORLDS_V22, **AUTEUR_WORLDS_V34}
         if eng in _all_native:
             world = self._astro_worlds.get(eng)
@@ -420,24 +420,43 @@ class PhysicsMultiverseV4:
                 world = _all_native[eng](self.w, self.h, seed=self._seed)
                 self._astro_worlds[eng] = world
             st = stems or {}
+            dr_hit = float(st.get("drums_hit", 0.0))
+            k_hit = float(st.get("kick_hit", dr_hit))
+            sn_hit = float(st.get("snare_hit", dr_hit * 0.6))
+            bp_val = max(float(st.get("bass_punch", 0.0)), float(st.get("sub_bass_punch", 0.0)))
+            ot_val = max(float(st.get("other", cymbals)), float(st.get("harmonic_flux", 0.0)) * 0.85)
+            vo_val = max(float(st.get("vocals", 0.45)), float(st.get("vocal_presence", 0.0)) * 0.85)
+            hh_val = max(float(st.get("hihat_shimmer", ot_val)), float(st.get("hihat_hit", 0.0)) * 0.9)
+            susp_val = max(float(st.get("suspension", 0.0)), float(st.get("buildup_tension", 0.0)) * 0.85)
+            lat_z = (
+                float(st.get("latent_z1", 0.0)),
+                float(st.get("latent_z2", 0.0)),
+                float(st.get("latent_z3", 0.0)),
+            )
             kwargs = dict(
                 t=t,
                 drums=float(st.get("drums", kick)),
-                bass=float(st.get("bass", harm)),
-                vocals=float(st.get("vocals", 0.45)),
-                other=float(st.get("other", cymbals)),
+                bass=max(float(st.get("bass", harm)), float(st.get("sub_bass", 0.0)) * 0.9),
+                vocals=vo_val,
+                other=ot_val,
                 tension=float(st.get("tension", harm)),
-                drums_hit=float(st.get("drums_hit", 0.0)),
+                drums_hit=dr_hit,
+                bass_punch=bp_val,
+                chord_change=float(st.get("chord_change", 0.0)),
+                kick_hit=k_hit,
+                snare_hit=sn_hit,
+                hihat_shimmer=hh_val,
+                vocal_attack=float(st.get("vocal_attack", 0.0)),
+                vocal_f0=float(st.get("vocal_f0", 0.5)),
+                latent_z=lat_z,
                 accent_bgr=accent_bgr,
+                palette_bgr=sec_pal,
                 skip_finish=True,
             )
-            if eng in ("SPACETIME_FABRIC", "CHLADNI_CYMATICS", "QUANTUM_ORBITALS"):
-                kwargs["bass_punch"] = float(st.get("bass_punch", 0.0))
-                kwargs["chord_change"] = float(st.get("chord_change", 0.0))
+            if eng in CINEMA_WORLDS_V22:
+                kwargs["suspension"] = susp_val
             if eng == "CHLADNI_CYMATICS":
                 kwargs["dom_note"] = int(st.get("dom_note", 0))
-            if eng == "CURL_SPIRITS":
-                kwargs["vocal_attack"] = float(st.get("vocal_attack", 0.0))
             return world.step_and_render(**kwargs)
 
         if eng == "DEEP_SPACE_WARP":
@@ -651,13 +670,17 @@ class PhysicsMultiverseV4:
             scalar_field = np.clip(0.5 + 0.5 * u_norm, 0.0, 1.0)
 
         elif eng == "GPE":
-            self.gpe_V[:] = 0.1 * (1.0 + kick) * (np.linspace(-1.0, 1.0, self.sw, dtype=np.float32) ** 2)
+            min_g = max(float(min(self.sw, self.sh)), 1.0)
+            gx_s = np.linspace(-self.sw / min_g, self.sw / min_g, self.sw, dtype=np.float32)
+            gy_s = np.linspace(-self.sh / min_g, self.sh / min_g, self.sh, dtype=np.float32)
+            xx_g, yy_g = np.meshgrid(gx_s, gy_s)
+            self.gpe_V[:] = 0.10 * (1.0 + kick) * (xx_g * xx_g + yy_g * yy_g)
             for _ in range(6):
                 simulacion_gpe(self.gpe_r, self.gpe_i, self.gpe_r_n, self.gpe_i_n, self.gpe_V, -2.0, 0.002 * dt_dyn)
                 self.gpe_r, self.gpe_r_n = self.gpe_r_n, self.gpe_r
                 self.gpe_i, self.gpe_i_n = self.gpe_i_n, self.gpe_i
             if np.any(np.isnan(self.gpe_r)) or np.max(np.abs(self.gpe_r)) > 1e4:
-                self.gpe_r[:] = np.exp(-(np.linspace(-2, 2, self.sw) ** 2)).reshape(1, -1)
+                self.gpe_r[:] = np.exp(-(xx_g * xx_g + yy_g * yy_g) * 1.4).astype(np.float32)
                 self.gpe_i[:] = 0.0
             dens = self.gpe_r ** 2 + self.gpe_i ** 2
             scalar_field = np.power((dens - np.min(dens)) / (np.max(dens) - np.min(dens) + 1e-8), 1.2)
@@ -742,7 +765,9 @@ class PhysicsMultiverseV4:
                 ang = ang0 + 2.0 * np.pi * v / num_v
                 tm[v] = [s, 0.0, 0.0, s, (1.0 - s) * 4.0 * np.cos(ang), (1.0 - s) * 4.0 * np.sin(ang)]
             self.ifs_grid *= 0.65
-            simulacion_ifs(self.ifs_grid, 65000 + int(kick * 65000), tm, pr, cx=self.hd_w / 6.0, cy=self.hd_h / 6.0)
+            # Isotropic scale guarantees zero portrait 9:16 or landscape 16:9 stretching
+            c_iso = float(min(self.hd_w, self.hd_h)) / 5.4
+            simulacion_ifs(self.ifs_grid, 65000 + int(kick * 65000), tm, pr, cx=c_iso, cy=c_iso)
             log_i = np.log1p(self.ifs_grid)
             scalar_field = log_i / (np.max(log_i) + 1e-6)
 
@@ -1013,7 +1038,12 @@ def render_preview_frame(
             optics_mode=entry.get("optics_mode", cfg.get("optics_mode", "standard")),
         )
 
-    is_space_native = eng_u in ("DEEP_SPACE_WARP", "CONSTELLATION_WEB") or (eng_u in ASTROPHYSICS_ENGINES)
+    is_space_native = (
+        eng_u in ("DEEP_SPACE_WARP", "CONSTELLATION_WEB")
+        or (eng_u in ASTROPHYSICS_ENGINES)
+        or (eng_u in CINEMA_WORLDS_V22)
+        or (eng_u in AUTEUR_WORLDS_V34)
+    )
     if deep_space_layer and not is_space_native:
         frame = mv.deep_space.composite_over(
             frame, t=time_sec, dt=1.0 / 24.0,
@@ -1191,7 +1221,8 @@ def generar_video_cinema_v3(
         return False
 
     # 2. Inicializar motores V4
-    sim_scale = 2 if W <= 1280 else (3 if W <= 1920 else 6)
+    max_dim = max(W, H)
+    sim_scale = 2 if max_dim <= 1280 else (3 if max_dim <= 1920 else 6)
     fx = CinemaPostFX(W, H)
     camera = CinemaCamera(W, H, intensity=camera_intensity)
     cam_mode_pref = camera_mode or cfg.get("camera_mode", "auto")
@@ -1277,24 +1308,38 @@ def generar_video_cinema_v3(
                 writer.write(cached_frame)
                 continue
 
-            # Routing V5 Multi-Instrumento:
-            # drums -> impactos, fisheye, aberración, squash & stretch
-            # bass  -> deformación líquida, Moiré, pulso del Eclipse
-            # vocals -> letras cinéticas, halación y ecos fantasmales
-            # other -> modulación cromática, Tesseract y partículas/boids
-            drums = float(audio_data["drums"][i]) if ("drums" in audio_data and i < len(audio_data["drums"])) else (float(audio_data["sub_kick"][i]) if i < len(audio_data["sub_kick"]) else 0.0)
-            bass = float(audio_data["bass"][i]) if ("bass" in audio_data and i < len(audio_data["bass"])) else drums * 0.7
-            vocal = float(audio_data["vocals"][i]) if ("vocals" in audio_data and i < len(audio_data["vocals"])) else (float(audio_data["mid_vocal"][i]) if i < len(audio_data["mid_vocal"]) else 0.0)
-            other = float(audio_data["other"][i]) if ("other" in audio_data and i < len(audio_data["other"])) else (float(audio_data["rms_harm"][i]) if i < len(audio_data["rms_harm"]) else 0.0)
-            drums_hit = float(audio_data["drums_hit"][i]) if ("drums_hit" in audio_data and i < len(audio_data["drums_hit"])) else max(0.0, drums - 0.5)
-            bass_punch = float(audio_data["bass_punch"][i]) if ("bass_punch" in audio_data and i < len(audio_data["bass_punch"])) else max(0.0, bass - 0.5)
-            vocal_attack = float(audio_data["vocal_attack"][i]) if ("vocal_attack" in audio_data and i < len(audio_data["vocal_attack"])) else max(0.0, vocal - 0.5)
-            chord_change = float(audio_data["chord_change"][i]) if ("chord_change" in audio_data and i < len(audio_data["chord_change"])) else 0.0
+            # Routing V5+ Multi-Instrumento (con fallbacks seguros .get para todas las claves enriquecidas):
+            def _ad_f(k_name: str, default_val: float = 0.0) -> float:
+                arr_v = audio_data.get(k_name)
+                return float(arr_v[i]) if (arr_v is not None and i < len(arr_v)) else float(default_val)
+
+            drums = _ad_f("drums", _ad_f("sub_kick", 0.0))
+            bass = _ad_f("bass", drums * 0.7)
+            vocal = _ad_f("vocals", _ad_f("mid_vocal", 0.0))
+            other = _ad_f("other", _ad_f("rms_harm", 0.0))
+            drums_hit = _ad_f("drums_hit", max(0.0, drums - 0.5))
+            bass_punch = _ad_f("bass_punch", max(0.0, bass - 0.5))
+            sub_bass = _ad_f("sub_bass", bass)
+            sub_bass_punch = _ad_f("sub_bass_punch", bass_punch)
+            mid_bass_groove = _ad_f("mid_bass_groove", bass)
+            kick_hit = _ad_f("kick_hit", drums_hit)
+            snare_hit = _ad_f("snare_hit", drums_hit * 0.6)
+            hihat_shimmer = _ad_f("hihat_shimmer", max(other, _ad_f("air_high", 0.0)))
+            hihat_hit = _ad_f("hihat_hit", 0.0)
+            harmonic_flux = _ad_f("harmonic_flux", other)
+            melodic_brightness = _ad_f("melodic_brightness", other)
+            vocal_attack = _ad_f("vocal_attack", max(0.0, vocal - 0.5))
+            vocal_f0 = _ad_f("vocal_f0", 0.5)
+            vocal_presence = _ad_f("vocal_presence", vocal)
+            chord_change = _ad_f("chord_change", 0.0)
+            buildup_tension = _ad_f("buildup_tension", 0.0)
+            drop_impact = _ad_f("drop_impact", 0.0)
+            latent_z = (_ad_f("latent_z1", 0.0), _ad_f("latent_z2", 0.0), _ad_f("latent_z3", 0.0))
             dom_note_i = int(audio_data["dom_note"][i]) if ("dom_note" in audio_data and i < len(audio_data["dom_note"])) else 0
-            kick = max(drums, drums_hit * 0.95)
+            kick = max(drums, kick_hit * 0.95)
             harm = max(bass * 0.55 + other * 0.45, 0.0)
-            cymbals = max(other, float(audio_data["air_high"][i]) if i < len(audio_data["air_high"]) else 0.0)
-            beat_phase = float(audio_data["beat_phase"][i]) if i < len(audio_data["beat_phase"]) else 0.0
+            cymbals = max(other, _ad_f("air_high", 0.0), hihat_shimmer * 0.85)
+            beat_phase = _ad_f("beat_phase", 0.0)
 
             entry = _get_timeline_entry(t_sec, cfg, total_song_dur)
             act_num = int(entry.get("act", 0))
@@ -1302,7 +1347,7 @@ def generar_video_cinema_v3(
             engine = str(entry["engine"]).upper()
             cmap_name = entry.get("cmap", "magma")
             requested_trans = str(entry.get("transition", "cross_dissolve"))
-            tension_val = float(tension_frames[i]) if (tension_frames is not None and i < len(tension_frames)) else harm
+            tension_val = _ad_f("tension", float(tension_frames[i]) if (tension_frames is not None and i < len(tension_frames)) else harm)
 
             # Disparar transición real al cambiar de motor o acto
             if prev_engine is not None and (engine != prev_engine or act_num != prev_act):
@@ -1342,10 +1387,25 @@ def generar_video_cinema_v3(
                 accent_bgr=active_act_cfg.get("accent", (240, 120, 255)),
                 palette_key=entry.get("palette", cfg.get("palette")),
                 optics_mode=entry.get("optics_mode", cfg.get("optics_mode", "standard")),
-                stems={"drums": drums, "bass": bass, "vocals": vocal, "other": other, "tension": tension_val, "drums_hit": drums_hit, "bass_punch": bass_punch, "vocal_attack": vocal_attack, "chord_change": chord_change, "dom_note": dom_note_i},
+                stems={
+                    "drums": drums, "bass": bass, "vocals": vocal, "other": other,
+                    "tension": tension_val, "drums_hit": drums_hit, "bass_punch": bass_punch,
+                    "sub_bass": sub_bass, "sub_bass_punch": sub_bass_punch, "mid_bass_groove": mid_bass_groove,
+                    "kick_hit": kick_hit, "snare_hit": snare_hit, "hihat_shimmer": hihat_shimmer, "hihat_hit": hihat_hit,
+                    "harmonic_flux": harmonic_flux, "melodic_brightness": melodic_brightness,
+                    "vocal_attack": vocal_attack, "vocal_f0": vocal_f0, "vocal_presence": vocal_presence,
+                    "chord_change": chord_change, "buildup_tension": buildup_tension, "drop_impact": drop_impact,
+                    "latent_z1": latent_z[0], "latent_z2": latent_z[1], "latent_z3": latent_z[2],
+                    "dom_note": dom_note_i, "beat_phase": beat_phase,
+                },
             )
 
-            is_space_native = engine in ("DEEP_SPACE_WARP", "CONSTELLATION_WEB") or (engine in ASTROPHYSICS_ENGINES)
+            is_space_native = (
+                engine in ("DEEP_SPACE_WARP", "CONSTELLATION_WEB")
+                or (engine in ASTROPHYSICS_ENGINES)
+                or (engine in CINEMA_WORLDS_V22)
+                or (engine in AUTEUR_WORLDS_V34)
+            )
             is_optics_lab = engine in OPTICS_LAB_ENGINES
             is_optical_color = (
                 is_space_native
@@ -1369,6 +1429,9 @@ def generar_video_cinema_v3(
                 frame, t=t_sec, dt=1.0 / float(FPS_OUT),
                 drums=max(drums, drums_hit), bass=bass, vocals=vocal, other=other, tension=tension_val,
                 mode=active_cam_mode,
+                kick_hit=kick_hit, snare_hit=snare_hit, latent_z=latent_z,
+                beat_phase=beat_phase, buildup=buildup_tension, drop_impact=drop_impact,
+                section_role=str(entry.get("section_role", "chorus" if act_num >= 1 else "verse")),
             )
 
             if is_space_native:
@@ -1475,6 +1538,10 @@ def generar_video_cinema_v3(
                 preserve_optical_color=is_optical_color,
                 ca_strength=CA_STRENGTH,
                 bloom_scale=0.68,
+                snare_hit=snare_hit,
+                drums_hit=drums_hit,
+                bass_punch=max(bass_punch, sub_bass_punch),
+                vocals=vocal,
             )
 
             # V12: Aplicar transicion ANTES de las letras y mantener movimiento vivo en transition_buf (cero congelamiento!)

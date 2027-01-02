@@ -39,6 +39,9 @@ from core.multistem_compositor import pick_hybrid_overlay_engine
 ENGINE_SYNESTHESIA_20 = {
     "SPACETIME_FABRIC": {
         "vec": [0.68, 0.72, 0.78, 0.45, 0.55, 0.65],
+        "stem_affinity": [0.55, 0.92, 0.35, 0.68],
+        "groove_pref": 0.58,
+        "arc_affinity": {"buildup": 0.18, "drop": 0.12, "release": -0.05, "groove": 0.12, "melodic": 0.0},
         "family": "spacetime",
         "density": "medium",
         "shader": "native",
@@ -46,6 +49,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "CHLADNI_CYMATICS": {
         "vec": [0.46, 0.45, 0.68, 0.62, 0.72, 0.42],
+        "stem_affinity": [0.45, 0.42, 0.62, 0.92],
+        "groove_pref": 0.48,
+        "arc_affinity": {"buildup": 0.06, "drop": -0.10, "release": 0.14, "groove": 0.08, "melodic": 0.16},
         "family": "cymatics",
         "density": "sparse",
         "shader": "native",
@@ -53,6 +59,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "QUANTUM_ORBITALS": {
         "vec": [0.58, 0.52, 0.74, 0.68, 0.66, 0.50],
+        "stem_affinity": [0.42, 0.48, 0.80, 0.85],
+        "groove_pref": 0.46,
+        "arc_affinity": {"buildup": 0.08, "drop": 0.06, "release": 0.12, "groove": 0.04, "melodic": 0.18},
         "family": "quantum",
         "density": "medium",
         "shader": "native",
@@ -60,13 +69,19 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "CURL_SPIRITS": {
         "vec": [0.42, 0.36, 0.52, 0.64, 0.85, 0.58],
+        "stem_affinity": [0.25, 0.35, 0.96, 0.64],
+        "groove_pref": 0.30,
+        "arc_affinity": {"buildup": 0.08, "drop": -0.22, "release": 0.24, "groove": -0.05, "melodic": 0.24},
         "family": "spirits",
         "density": "sparse",
         "shader": "native",
-        "tags": ["wind", "voice", "ghost", "spirit", "silk", "breath", "dream", "viento", "voz", "espiritu", "sueño", "suspiro"],
+        "tags": ["wind", "voice", "ghost", "spirit", "silk", "breath", "dream", "viento", "voz", "espiritu", "sueno", "suspiro"],
     },
     "LIGHT_GATE_TUNNEL": {
         "vec": [0.92, 0.78, 0.90, 0.52, 0.22, 0.72],
+        "stem_affinity": [0.96, 0.72, 0.30, 0.68],
+        "groove_pref": 0.86,
+        "arc_affinity": {"buildup": -0.10, "drop": 0.28, "release": -0.26, "groove": 0.18, "melodic": -0.12},
         "family": "tunnel",
         "density": "dense",
         "shader": "native",
@@ -74,6 +89,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "MIRROR_FEEDBACK_CHAMBER": {
         "vec": [0.55, 0.62, 0.82, 0.48, 0.58, 0.88],
+        "stem_affinity": [0.48, 0.56, 0.55, 0.88],
+        "groove_pref": 0.54,
+        "arc_affinity": {"buildup": 0.26, "drop": 0.0, "release": 0.04, "groove": 0.05, "melodic": 0.10},
         "family": "mirror",
         "density": "medium",
         "shader": "native",
@@ -81,6 +99,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "EVENT_HORIZON_REFLECTION": {
         "vec": [0.30, 0.48, 0.60, 0.32, 0.82, 0.76],
+        "stem_affinity": [0.22, 0.78, 0.86, 0.52],
+        "groove_pref": 0.24,
+        "arc_affinity": {"buildup": 0.20, "drop": -0.28, "release": 0.22, "groove": -0.10, "melodic": 0.16},
         "family": "horizon",
         "density": "sparse",
         "shader": "native",
@@ -88,6 +109,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "GS": {
         "vec": [0.56, 0.58, 0.48, 0.55, 0.48, 0.44],
+        "stem_affinity": [0.52, 0.84, 0.42, 0.66],
+        "groove_pref": 0.56,
+        "arc_affinity": {"buildup": 0.06, "drop": 0.04, "release": 0.04, "groove": 0.16, "melodic": 0.06},
         "family": "pde_topo",
         "density": "medium",
         "shader": "topo_isolines",
@@ -95,6 +119,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "KS": {
         "vec": [0.88, 0.94, 0.66, 0.28, 0.20, 0.52],
+        "stem_affinity": [0.92, 0.74, 0.25, 0.82],
+        "groove_pref": 0.84,
+        "arc_affinity": {"buildup": 0.04, "drop": 0.26, "release": -0.28, "groove": 0.16, "melodic": -0.14},
         "family": "pde_plasma",
         "density": "dense",
         "shader": "plasma_filaments",
@@ -102,6 +129,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "LENIA": {
         "vec": [0.34, 0.32, 0.42, 0.70, 0.78, 0.46],
+        "stem_affinity": [0.22, 0.55, 0.92, 0.62],
+        "groove_pref": 0.26,
+        "arc_affinity": {"buildup": 0.02, "drop": -0.26, "release": 0.26, "groove": -0.06, "melodic": 0.20},
         "family": "pde_bio",
         "density": "sparse",
         "shader": "bio_fluorescence",
@@ -109,6 +139,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "MOIRE_TUNNEL": {
         "vec": [0.84, 0.76, 0.86, 0.56, 0.25, 0.62],
+        "stem_affinity": [0.94, 0.78, 0.28, 0.70],
+        "groove_pref": 0.88,
+        "arc_affinity": {"buildup": 0.02, "drop": 0.24, "release": -0.24, "groove": 0.22, "melodic": -0.10},
         "family": "moire",
         "density": "dense",
         "shader": "sharp_moire",
@@ -116,6 +149,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "WAVE": {
         "vec": [0.38, 0.34, 0.56, 0.65, 0.70, 0.48],
+        "stem_affinity": [0.30, 0.62, 0.88, 0.66],
+        "groove_pref": 0.34,
+        "arc_affinity": {"buildup": 0.04, "drop": -0.20, "release": 0.24, "groove": 0.0, "melodic": 0.18},
         "family": "wave",
         "density": "sparse",
         "shader": "wave_caustics",
@@ -123,6 +159,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "CLIFFORD": {
         "vec": [0.78, 0.80, 0.76, 0.58, 0.34, 0.48],
+        "stem_affinity": [0.72, 0.60, 0.44, 0.92],
+        "groove_pref": 0.72,
+        "arc_affinity": {"buildup": 0.08, "drop": 0.18, "release": -0.10, "groove": 0.14, "melodic": 0.12},
         "family": "chaos",
         "density": "medium",
         "shader": "chaos_neon",
@@ -130,6 +169,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "CHAOS": {
         "vec": [0.82, 0.88, 0.70, 0.38, 0.28, 0.54],
+        "stem_affinity": [0.90, 0.70, 0.28, 0.80],
+        "groove_pref": 0.82,
+        "arc_affinity": {"buildup": 0.06, "drop": 0.22, "release": -0.24, "groove": 0.16, "melodic": -0.10},
         "family": "chaos",
         "density": "dense",
         "shader": "chaos_neon",
@@ -137,6 +179,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "IFS": {
         "vec": [0.74, 0.66, 0.84, 0.66, 0.36, 0.46],
+        "stem_affinity": [0.66, 0.52, 0.45, 0.94],
+        "groove_pref": 0.68,
+        "arc_affinity": {"buildup": 0.06, "drop": 0.14, "release": -0.04, "groove": 0.14, "melodic": 0.14},
         "family": "fractal",
         "density": "medium",
         "shader": "chaos_neon",
@@ -144,6 +189,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "DEEP_SPACE_WARP": {
         "vec": [0.86, 0.70, 0.88, 0.54, 0.26, 0.64],
+        "stem_affinity": [0.88, 0.74, 0.34, 0.68],
+        "groove_pref": 0.80,
+        "arc_affinity": {"buildup": 0.08, "drop": 0.22, "release": -0.16, "groove": 0.18, "melodic": -0.04},
         "family": "space",
         "density": "sparse",
         "shader": "native",
@@ -151,6 +199,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "CONSTELLATION_WEB": {
         "vec": [0.22, 0.26, 0.64, 0.60, 0.88, 0.52],
+        "stem_affinity": [0.20, 0.40, 0.94, 0.68],
+        "groove_pref": 0.20,
+        "arc_affinity": {"buildup": 0.06, "drop": -0.30, "release": 0.26, "groove": -0.12, "melodic": 0.22},
         "family": "space",
         "density": "sparse",
         "shader": "native",
@@ -158,6 +209,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "OPTICS_OIL_SLICK": {
         "vec": [0.52, 0.48, 0.36, 0.66, 0.56, 0.44],
+        "stem_affinity": [0.50, 0.90, 0.48, 0.78],
+        "groove_pref": 0.54,
+        "arc_affinity": {"buildup": 0.04, "drop": 0.12, "release": 0.08, "groove": 0.16, "melodic": 0.10},
         "family": "optics",
         "density": "dense",
         "shader": "harmonized_optics",
@@ -165,6 +219,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "OPTICS_CAUSTICS": {
         "vec": [0.70, 0.68, 0.72, 0.64, 0.40, 0.50],
+        "stem_affinity": [0.58, 0.64, 0.54, 0.90],
+        "groove_pref": 0.62,
+        "arc_affinity": {"buildup": 0.08, "drop": 0.10, "release": 0.06, "groove": 0.12, "melodic": 0.14},
         "family": "optics",
         "density": "medium",
         "shader": "harmonized_optics",
@@ -172,6 +229,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "OPTICS_QUANTUM_KERR": {
         "vec": [0.64, 0.74, 0.68, 0.36, 0.48, 0.68],
+        "stem_affinity": [0.56, 0.94, 0.44, 0.74],
+        "groove_pref": 0.58,
+        "arc_affinity": {"buildup": 0.22, "drop": 0.14, "release": -0.04, "groove": 0.12, "melodic": 0.04},
         "family": "optics",
         "density": "medium",
         "shader": "harmonized_optics",
@@ -179,6 +239,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "SYNAPTIC_ORIGAMI": {
         "vec": [0.66, 0.70, 0.74, 0.58, 0.56, 0.64],
+        "stem_affinity": [0.80, 0.64, 0.52, 0.84],
+        "groove_pref": 0.70,
+        "arc_affinity": {"buildup": 0.18, "drop": 0.18, "release": -0.04, "groove": 0.16, "melodic": 0.08},
         "family": "origami_3d",
         "density": "medium",
         "shader": "fresnel_glass",
@@ -186,6 +249,9 @@ ENGINE_SYNESTHESIA_20 = {
     },
     "PRISMATIC_CRYSTAL_CAUSTICS": {
         "vec": [0.60, 0.54, 0.80, 0.72, 0.62, 0.56],
+        "stem_affinity": [0.46, 0.52, 0.78, 0.92],
+        "groove_pref": 0.52,
+        "arc_affinity": {"buildup": 0.10, "drop": 0.10, "release": 0.14, "groove": 0.08, "melodic": 0.20},
         "family": "crystal_3d",
         "density": "medium",
         "shader": "fresnel_glass",
@@ -266,8 +332,11 @@ def extract_exact_beat_and_bar_grid(audio_data: dict, fps: int, duration: float)
     if not beat_times or beat_times[0] > beat_dur * 0.65:
         beat_times = [0.0] + beat_times
 
-    # 2. Identify musical downbeat phase (0, 1, 2, or 3) with strongest periodic drum+bass accent!
-    accent = drums_hit * 0.55 + bass_punch * 0.30 + drums * 0.15
+    # 2. Identify musical downbeat phase (0, 1, 2, or 3) with strongest periodic kick/drum+bass accent!
+    kick_hit = _safe_arr(audio_data, "kick_hit", n, 0.0) if "kick_hit" in audio_data else drums_hit
+    sub_punch = _safe_arr(audio_data, "sub_bass_punch", n, 0.0) if "sub_bass_punch" in audio_data else bass_punch
+    db_imp = _safe_arr(audio_data, "downbeat_impulses", n, 0.0)
+    accent = kick_hit * 0.42 + sub_punch * 0.25 + drums_hit * 0.18 + drums * 0.10 + db_imp * 0.35
     phase_scores = []
     for ph in range(4):
         cand_ts = beat_times[ph::4]
@@ -275,7 +344,7 @@ def extract_exact_beat_and_bar_grid(audio_data: dict, fps: int, duration: float)
             phase_scores.append(-1.0)
             continue
         idxs = np.clip(np.round(np.array(cand_ts) * fps).astype(np.int32), 0, n - 1)
-        # Check narrow ±1 frame window around each beat for crisp transient alignment
+        # Check narrow +-1 frame window around each beat for crisp transient alignment
         vals = [float(np.max(accent[max(0, ix - 1):min(n, ix + 2)])) for ix in idxs]
         phase_scores.append(float(np.mean(vals)))
     downbeat_phase = int(np.argmax(phase_scores))
@@ -309,6 +378,7 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
     Computes:
       - `bar_vecs_6d`: (M, 6) perceptual vector [arousal, tension, temperature, valence, intimacy, anticipation]
       - `bar_ssm_feats`: (M, 10) rich MIR descriptor for Self-Similarity Matrix clustering
+      - `abs_stats`: global acoustic DNA + `bar_musical_meta` (dominant stem, buildup, drop, groove density)
     """
     n = int(audio_data.get("total_frames", max(1, int(round(bars[-1][1] * fps)))))
     drums = _safe_arr(audio_data, "drums", n, 0.3)
@@ -322,8 +392,30 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
     cent = _safe_arr(audio_data, "cent", n, 0.5)
     dom_note = _safe_arr(audio_data, "dom_note", n, 0.0)
 
+    # Optional V5.2 rich instrument & phrasing features (safe fallback to core stems when absent)
+    has_buildup = "buildup_tension" in audio_data
+    has_drop = "drop_impact" in audio_data
+    has_groove = "groove_density" in audio_data
+    has_hflux = "harmonic_flux" in audio_data
+    has_vpres = "vocal_presence" in audio_data
+    has_snare = "snare_hit" in audio_data
+    has_mbri = "melodic_brightness" in audio_data
+
+    sub_bass = _safe_arr(audio_data, "sub_bass", n, 0.0) if "sub_bass" in audio_data else bass
+    mid_bass = _safe_arr(audio_data, "mid_bass_groove", n, 0.0) if "mid_bass_groove" in audio_data else bass
+    snare_hit = _safe_arr(audio_data, "snare_hit", n, 0.0) if has_snare else drums_hit
+    h_flux = _safe_arr(audio_data, "harmonic_flux", n, 0.0) if has_hflux else chord_chg
+    m_bright = _safe_arr(audio_data, "melodic_brightness", n, 0.5) if has_mbri else cent
+    voc_pres = _safe_arr(audio_data, "vocal_presence", n, 0.0) if has_vpres else np.clip(vocals * 1.15, 0.0, 1.0)
+    buildup_c = _safe_arr(audio_data, "buildup_tension", n, 0.0)
+    drop_c = _safe_arr(audio_data, "drop_impact", n, 0.0)
+    groove_c = _safe_arr(audio_data, "groove_density", n, 0.0) if has_groove else np.clip(drums_hit * 0.65 + drums * 0.35, 0.0, 1.0)
+    swing_c = _safe_arr(audio_data, "groove_swing", n, 0.35)
+
     M = len(bars)
     raw = np.zeros((M, 10), dtype=np.float32)
+    extra = np.zeros((M, 8), dtype=np.float32)  # [sub_b, mid_b, snare, hflux, vpres, buildup, drop, groove]
+    bar_swing = np.zeros(M, dtype=np.float32)
     for i, (t0, t1) in enumerate(bars):
         f0 = max(0, min(n - 1, int(round(t0 * fps))))
         f1 = max(f0 + 1, min(n, int(round(t1 * fps))))
@@ -335,11 +427,22 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
         bp_m = float(np.mean(bass_punch[f0:f1]))
         va_m = float(np.mean(vocal_att[f0:f1]))
         cc_m = float(np.mean(chord_chg[f0:f1]))
-        ce_m = float(np.mean(cent[f0:f1]))
+        ce_m = float(np.mean(m_bright[f0:f1]))
         # Pitch-class diversity inside bar (harmonic movement indicator)
         notes = dom_note[f0:f1]
         pitch_var = float(np.std(np.sin(notes * (math.tau / 12.0))) + np.std(np.cos(notes * (math.tau / 12.0)))) * 0.5
         raw[i] = [d_m, b_m, v_m, o_m, dh_m, bp_m, va_m, cc_m, ce_m, pitch_var]
+
+        sb_m = float(np.mean(sub_bass[f0:f1]))
+        mb_m = float(np.mean(mid_bass[f0:f1]))
+        sn_m = float(np.mean(snare_hit[f0:f1]))
+        hf_m = float(np.mean(h_flux[f0:f1]))
+        vp_m = float(np.mean(voc_pres[f0:f1]))
+        bt_m = float(np.percentile(buildup_c[f0:f1], 80)) if has_buildup else 0.0
+        dr_m = float(np.max(drop_c[f0:f1])) if has_drop else 0.0
+        gr_m = float(np.mean(groove_c[f0:f1]))
+        extra[i] = [sb_m, mb_m, sn_m, hf_m, vp_m, bt_m, dr_m, gr_m]
+        bar_swing[i] = float(np.mean(swing_c[f0:f1]))
 
     # Robust song-relative normalization so quiet ambient songs & loud metal songs both have full dynamic range!
     def _nrm(col):
@@ -352,6 +455,9 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
     d_n, b_n, v_n, o_n = _nrm(raw[:, 0]), _nrm(raw[:, 1]), _nrm(raw[:, 2]), _nrm(raw[:, 3])
     dh_n, bp_n, cc_n, ce_n = _nrm(raw[:, 4]), _nrm(raw[:, 5]), _nrm(raw[:, 7]), _nrm(raw[:, 8])
     pv_n = _nrm(raw[:, 9])
+    hf_n = _nrm(extra[:, 3]) if has_hflux else cc_n
+    gr_n = _nrm(extra[:, 7])
+    sn_n = _nrm(extra[:, 2])
 
     # Local energy slope (rising into drop vs falling)
     energy_bar = 0.36 * d_n + 0.30 * b_n + 0.24 * o_n + 0.10 * dh_n
@@ -362,21 +468,50 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
         slope[i] = np.clip((nxt - prv) * 0.8 + 0.5, 0.0, 1.0)
 
     # 6D Perceptual Space per bar
-    arousal = np.clip(0.38 * d_n + 0.28 * b_n + 0.18 * dh_n + 0.16 * o_n, 0.0, 1.0)
-    tension = np.clip(0.35 * cc_n + 0.25 * pv_n + 0.22 * o_n + 0.18 * slope, 0.0, 1.0)
+    arousal = np.clip(0.36 * d_n + 0.26 * b_n + 0.16 * dh_n + 0.14 * o_n + 0.08 * gr_n, 0.0, 1.0)
+    tension = np.clip(0.28 * cc_n + 0.24 * hf_n + 0.18 * pv_n + 0.15 * o_n + 0.15 * slope, 0.0, 1.0)
     temperature = np.clip(0.55 * ce_n + 0.25 * dh_n + 0.20 * (1.0 - b_n * 0.4), 0.0, 1.0)
     valence = np.clip(0.42 * ce_n + 0.34 * v_n + 0.24 * (1.0 - cc_n * 0.5), 0.0, 1.0)
-    intimacy = np.clip(0.62 * v_n + 0.26 * (1.0 - d_n) + 0.12 * (1.0 - b_n), 0.0, 1.0)
-    # Anticipation peaks when vocals/other/slope are high while drums dip right before a higher-energy bar!
+    intimacy = np.clip(0.56 * v_n + 0.10 * extra[:, 4] + 0.22 * (1.0 - d_n) + 0.12 * (1.0 - b_n), 0.0, 1.0)
+
+    # Anticipation peaks when vocals/other/buildup_tension/slope rise right before a higher-energy bar!
     next_jump = np.zeros(M, dtype=np.float32)
     for i in range(M - 1):
         next_jump[i] = max(0.0, float(arousal[i + 1] - arousal[i]))
-    anticipation = np.clip(
+    base_ant = np.clip(
         0.42 * np.clip(v_n * 0.6 + o_n * 0.4 - d_n * 0.75 + 0.35, 0.0, 1.0)
         + 0.38 * np.clip(next_jump * 2.2, 0.0, 1.0)
         + 0.20 * tension,
         0.0, 1.0,
     )
+    if has_buildup:
+        bt_bar = np.clip(extra[:, 5], 0.0, 1.0)
+        anticipation = np.clip(0.58 * base_ant + 0.42 * bt_bar, 0.0, 1.0)
+    else:
+        bt_bar = base_ant.copy()
+        anticipation = base_ant
+
+    # Derive drop_bar fallback if drop_impact was not provided (e.g. minimal synthetic curves)
+    if has_drop:
+        drop_bar = np.clip(extra[:, 6], 0.0, 1.0)
+    else:
+        drop_bar = np.zeros(M, dtype=np.float32)
+        for i in range(1, M):
+            jump_e = max(0.0, float(arousal[i] - arousal[i - 1]))
+            jump_d = max(0.0, float(d_n[i] - d_n[i - 1]))
+            drop_bar[i] = float(np.clip((jump_e * 2.2 + jump_d * 1.8) * (0.5 + 0.5 * bt_bar[i - 1]), 0.0, 1.0))
+
+    # Dominant instrument stem per bar: blends song-relative prominence & absolute stem level
+    stem_names = ("drums", "bass", "vocals", "other")
+    stem_rel = np.stack([
+        0.62 * d_n + 0.38 * raw[:, 0] + 0.14 * dh_n,
+        0.62 * b_n + 0.38 * raw[:, 1] + 0.12 * _nrm(extra[:, 0]),
+        0.58 * v_n + 0.28 * raw[:, 2] + 0.20 * extra[:, 4],
+        0.60 * o_n + 0.34 * raw[:, 3] + 0.14 * hf_n,
+    ], axis=-1).astype(np.float32)
+    stem_rel = np.maximum(stem_rel, 1e-4)
+    bar_stem_mix = (stem_rel / np.sum(stem_rel, axis=1, keepdims=True)).astype(np.float32)
+    bar_dom_stems = [stem_names[int(np.argmax(bar_stem_mix[i]))] for i in range(M)]
 
     bar_vecs_6d = np.stack([arousal, tension, temperature, valence, intimacy, anticipation], axis=-1).astype(np.float32)
     bar_ssm_feats = np.stack([d_n, b_n, v_n, o_n, dh_n, bp_n, cc_n, ce_n, arousal, intimacy], axis=-1).astype(np.float32)
@@ -388,11 +523,27 @@ def compute_bar_synesthetic_features(audio_data: dict, bars: list, fps: int) -> 
         "raw_cent": float(np.mean(raw[:, 8])),
         "raw_chord_chg": float(np.mean(raw[:, 7])),
         "raw_dyn": float(np.percentile(raw[:, 0] + raw[:, 1], 95) - np.percentile(raw[:, 0] + raw[:, 1], 10)),
+        "bar_musical_meta": {
+            "stem_mix": bar_stem_mix,
+            "dominant_stems": bar_dom_stems,
+            "groove_density": gr_n.astype(np.float32),
+            "groove_swing": bar_swing.astype(np.float32),
+            "buildup_tension": bt_bar.astype(np.float32),
+            "drop_impact": drop_bar.astype(np.float32),
+            "harmonic_flux": hf_n.astype(np.float32),
+            "snare_density": sn_n.astype(np.float32),
+            "vocal_presence": extra[:, 4].astype(np.float32),
+        },
     }
     return bar_vecs_6d, bar_ssm_feats, abs_stats
 
 
-def discover_structure_ssm(bar_vecs_6d: np.ndarray, bar_ssm_feats: np.ndarray, bars: list) -> dict:
+def discover_structure_ssm(
+    bar_vecs_6d: np.ndarray,
+    bar_ssm_feats: np.ndarray,
+    bars: list,
+    bar_musical_meta: dict = None,
+) -> dict:
     """
     Foote (2000) Self-Similarity Matrix + Checkerboard Novelty Curve + Section Clustering.
     Autonomously discovers Intro / Verse (A) / Chorus (B) / Bridge (C) / Returning Chorus (B') / Outro
@@ -428,6 +579,9 @@ def discover_structure_ssm(bar_vecs_6d: np.ndarray, bar_ssm_feats: np.ndarray, b
     ssm_pad = np.pad(ssm, ((L, L), (L, L)), mode="edge")
     arousal = bar_vecs_6d[:, 0]
     drums_bar = bar_ssm_feats[:, 0]
+    meta = bar_musical_meta or {}
+    drop_arr = meta.get("drop_impact")
+    buildup_arr = meta.get("buildup_tension")
     sharp_drop_bars = set()
     for i in range(2, M - 1):
         patch = ssm_pad[i:i + k_sz, i:i + k_sz]
@@ -438,9 +592,11 @@ def discover_structure_ssm(bar_vecs_6d: np.ndarray, bar_ssm_feats: np.ndarray, b
         d_jump = float(np.mean(drums_bar[i:min(M, i + 2)])) - float(np.mean(drums_bar[max(0, i - 2):i]))
         jump_a = e_a2 - e_b2
         drop_bonus = 0.0
-        if jump_a >= 0.16 and d_jump >= 0.16:
+        drop_cue = float(drop_arr[i]) if (drop_arr is not None and i < len(drop_arr)) else 0.0
+        pre_build = float(buildup_arr[i - 1]) if (buildup_arr is not None and i - 1 < len(buildup_arr)) else 0.0
+        if (jump_a >= 0.16 and d_jump >= 0.16) or (drop_cue >= 0.62 and pre_build >= 0.48 and jump_a >= 0.10):
             # Exact musical drop/chorus entry detected -> give decisive novelty peak right on this bar!
-            drop_bonus = (jump_a + d_jump) * 6.5
+            drop_bonus = (max(0.0, jump_a) + max(0.0, d_jump) + drop_cue * 0.45) * 6.0
             sharp_drop_bars.add(i)
         novelty[i] = max(0.0, nov_ssm) + abs(jump_a) * 3.8 + drop_bonus
 
@@ -700,27 +856,50 @@ def solve_viterbi_choreography(
     semantic_biases: dict,
     lyrics_segments: list = None,
     seed: int = None,
+    bar_musical_meta: dict = None,
 ) -> list:
     """
     Divides each discovered musical section into exact 2-bar or 4-bar musical phrases (strictly Beat-Locked!)
-    and runs Global Viterbi Dynamic Programming over `allowed_engines` to maximize:
+    and runs Global Viterbi Dynamic Programming over `allowed_engines` driven by:
       1. 6D Synesthetic Perceptual Affinity
-      2. Visual Family Contrast & 60/40 Density Breathing (sparse <-> medium <-> dense)
-      3. Zero Consecutive Repeats & Anti-Loop Diversity
-      4. Structural Leitmotiv Escalation (returning Chorus B' recalls signature of B with higher escalation!)
+      2. Dominant Instrument Stem (drums-led, bass-led, vocal-led, guitar/synth-led) + Groove Density
+      3. Build-up -> Drop -> Release Musical Arcs + Visual Family Contrast & 60/40 Density Breathing
+      4. Zero Consecutive Repeats, Anti-Loop Family Diversity & Structural Leitmotiv Escalation
     """
     engines = [e for e in allowed_engines if e in ENGINE_SYNESTHESIA_20] or list(ALL_20_ENGINES)
     E = len(engines)
+    meta = bar_musical_meta or {}
+    m_stem_mix = meta.get("stem_mix")
+    m_groove = meta.get("groove_density")
+    m_buildup = meta.get("buildup_tension")
+    m_drop = meta.get("drop_impact")
+    m_hflux = meta.get("harmonic_flux")
+    m_snare = meta.get("snare_density")
+    m_vpres = meta.get("vocal_presence")
+    stem_names = ("drums", "bass", "vocals", "other")
+
+    def _slice_mean(arr, a, b, default):
+        if arr is None or len(arr) == 0:
+            return float(default)
+        aa = max(0, min(len(arr) - 1, int(a)))
+        bb = max(aa + 1, min(len(arr), int(b)))
+        return float(np.mean(arr[aa:bb]))
 
     # 1. Build exact Beat-Locked musical phrase blocks (2 or 4 bars each) inside every section
     blocks = []
     for sec in sections:
         b0, b1 = sec["bar_start"], sec["bar_end"]
         n_bars = max(1, b1 - b0)
-        # High arousal sections cut faster (every 2-3 bars ~4.5-6.5s); calm sections breathe longer (3-4 bars ~6.5-8.5s)
+        # High arousal / dense groove sections cut briskly; calm / intimate sections breathe longer
         avg_bar_s = (sec["end"] - sec["start"]) / float(n_bars)
         sec_intimacy = float(np.mean(bar_vecs_6d[b0:b1, 4]))
-        target_s = 5.6 if sec["role"] == "chorus" else (8.8 if (sec["role"] in ("intro", "outro") or (sec_intimacy > 0.65 and sec["arousal"] < 0.45)) else 7.0)
+        sec_groove = _slice_mean(m_groove, b0, b1, sec["arousal"])
+        if sec["role"] == "chorus" or (sec["arousal"] > 0.68 and sec_groove > 0.62):
+            target_s = 5.4
+        elif sec["role"] in ("intro", "outro") or (sec_intimacy > 0.65 and sec["arousal"] < 0.45):
+            target_s = 8.6
+        else:
+            target_s = 6.8
         bars_per_blk = max(2, min(4, int(round(target_s / max(avg_bar_s, 0.8)))))
 
         cur = b0
@@ -732,6 +911,28 @@ def solve_viterbi_choreography(
             t_start = float(bars[cur][0])
             t_end = float(bars[end_b - 1][1])
             vec6 = np.mean(bar_vecs_6d[cur:end_b], axis=0)
+
+            if m_stem_mix is not None and len(m_stem_mix) >= end_b:
+                sm = np.mean(m_stem_mix[cur:end_b], axis=0).astype(np.float32)
+                sm = sm / (float(np.sum(sm)) + 1e-6)
+            else:
+                # Infer clean 4-stem proxy from 6D vector when bar_musical_meta is omitted
+                sm = np.array([
+                    max(0.05, float(vec6[0]) * 0.85),
+                    max(0.05, float(vec6[0]) * 0.55 + (1.0 - float(vec6[2])) * 0.40),
+                    max(0.05, float(vec6[4]) * 0.90),
+                    max(0.05, float(vec6[1]) * 0.65 + float(vec6[2]) * 0.35),
+                ], dtype=np.float32)
+                sm = sm / (float(np.sum(sm)) + 1e-6)
+            dom_stem = stem_names[int(np.argmax(sm))]
+
+            gd_val = _slice_mean(m_groove, cur, end_b, float(vec6[0]))
+            bt_val = _slice_mean(m_buildup, cur, end_b, float(vec6[5]))
+            dr_val = float(np.max(m_drop[cur:end_b])) if (m_drop is not None and len(m_drop) >= end_b) else 0.0
+            hf_val = _slice_mean(m_hflux, cur, end_b, float(vec6[1]))
+            sn_val = _slice_mean(m_snare, cur, end_b, float(vec6[0]) * 0.6)
+            vp_val = _slice_mean(m_vpres, cur, end_b, float(vec6[4]))
+
             blocks.append({
                 "section_id": sec["id"],
                 "section_name": sec["name"],
@@ -750,56 +951,117 @@ def solve_viterbi_choreography(
                 "tension": float(vec6[1]),
                 "intimacy": float(vec6[4]),
                 "anticipation": float(vec6[5]),
+                "stem_mix": sm,
+                "dominant_stem": dom_stem,
+                "groove_density": float(np.clip(gd_val, 0.0, 1.0)),
+                "buildup_tension": float(np.clip(bt_val, 0.0, 1.0)),
+                "drop_impact": float(np.clip(dr_val, 0.0, 1.0)),
+                "harmonic_flux": float(np.clip(hf_val, 0.0, 1.0)),
+                "snare_density": float(np.clip(sn_val, 0.0, 1.0)),
+                "vocal_presence": float(np.clip(vp_val, 0.0, 1.0)),
             })
             cur = end_b
             local_idx += 1
-
-    # Optional micro-alignment on non-entry cuts only if within +-0.12s (keeps beat-lock ultra tight < 120ms!)
-    for bi in range(1, len(blocks)):
-        if not blocks[bi]["structural_hit"]:
-            snapped = _snap_to_phrase_if_close(blocks[bi]["start"], lyrics_segments, max_snap=0.05)
-            blocks[bi]["start"] = round(snapped, 4)
-            blocks[bi - 1]["end"] = round(snapped, 4)
 
     T = len(blocks)
     if T == 0:
         return []
 
-    # 2. Precompute emission matrix Em[t, e] (6D perceptual match + semantic bias)
+    # Classify build-up -> drop -> release musical arcs across the block trajectory
+    for t_i, blk in enumerate(blocks):
+        prev_a = blocks[t_i - 1]["arousal"] if t_i > 0 else blk["arousal"]
+        is_drop_blk = (
+            blk["structural_hit"]
+            or (t_i > 0 and blk["drop_impact"] >= 0.56 and (blk["arousal"] - prev_a) >= 0.08)
+            or (t_i > 0 and (blk["arousal"] - prev_a) >= 0.18 and blk["arousal"] >= 0.55)
+        )
+        blk["is_drop"] = bool(is_drop_blk)
+
+    for t_i, blk in enumerate(blocks):
+        prev_blk = blocks[t_i - 1] if t_i > 0 else None
+        next_blk = blocks[t_i + 1] if t_i + 1 < T else None
+        if blk["is_drop"]:
+            arc = "drop"
+        elif (
+            (next_blk is not None and next_blk["is_drop"])
+            or (blk["buildup_tension"] >= 0.58 and blk["anticipation"] >= 0.52)
+        ):
+            arc = "buildup"
+        elif (
+            blk["section_role"] == "outro"
+            or (prev_blk is not None and (prev_blk["is_drop"] or prev_blk["section_role"] == "chorus") and blk["arousal"] <= prev_blk["arousal"] - 0.12)
+            or (blk["section_role"] in ("bridge", "intro") and blk["arousal"] < 0.44)
+        ):
+            arc = "release"
+        elif blk["dominant_stem"] == "vocals" or (blk["vocal_presence"] >= 0.58 and blk["intimacy"] >= 0.54):
+            arc = "melodic"
+        else:
+            arc = "groove"
+        blk["arc_phase"] = arc
+
+    # Strict downbeat lock on structural drops/hits; optional <=45ms micro-align on calm vocal cuts
+    for bi in range(1, T):
+        if not blocks[bi]["structural_hit"] and not blocks[bi]["is_drop"]:
+            snapped = _snap_to_phrase_if_close(blocks[bi]["start"], lyrics_segments, max_snap=0.045)
+            blocks[bi]["start"] = round(snapped, 4)
+            blocks[bi - 1]["end"] = round(snapped, 4)
+
+    # 2. Precompute emission matrix Em[t, e] (6D perception + dominant instrument + groove + arc + semantics)
     eng_vecs = np.array([ENGINE_SYNESTHESIA_20[e]["vec"] for e in engines], dtype=np.float32)  # (E, 6)
-    weights_6d = np.array([1.45, 1.15, 0.85, 0.70, 1.10, 1.05], dtype=np.float32)
+    eng_stems = np.array([ENGINE_SYNESTHESIA_20[e].get("stem_affinity", [0.5, 0.5, 0.5, 0.5]) for e in engines], dtype=np.float32)  # (E, 4)
+    eng_groove = np.array([ENGINE_SYNESTHESIA_20[e].get("groove_pref", 0.5) for e in engines], dtype=np.float32)
+    weights_6d = np.array([1.40, 1.15, 0.85, 0.70, 1.10, 1.05], dtype=np.float32)
 
     rng_v = np.random.RandomState(int(seed) % (2**31 - 1)) if seed is not None else np.random.RandomState()
     rng_tr = np.random.RandomState((int(seed) + 7919) % (2**31 - 1)) if seed is not None else np.random.RandomState()
     explore_noise = rng_v.gumbel(loc=0.0, scale=0.14, size=(T, E)).astype(np.float32)
+    taste_w = load_taste_profile_weights()
+
     Em = np.zeros((T, E), dtype=np.float32)
     for t_i, blk in enumerate(blocks):
         v = blk["vec6"]
         diff = (eng_vecs - v[None, :]) * np.sqrt(weights_6d)[None, :]
         dist = np.sqrt(np.sum(diff * diff, axis=1))
-        # High affinity in [0..1]
         aff = np.exp(-dist * 1.15)
+
+        sm = blk["stem_mix"]
+        dom_idx = stem_names.index(blk["dominant_stem"])
+        stem_dot = eng_stems @ sm  # (E,)
+        groove_match = 1.0 - np.abs(eng_groove - blk["groove_density"])  # (E,)
+        arc = blk["arc_phase"]
         sec_bias = semantic_biases.get(blk["section_id"], {})
-        taste_w = load_taste_profile_weights()
+
         for ei, eng in enumerate(engines):
-            score_e = float(aff[ei]) + float(sec_bias.get(eng, 0.0)) + float(taste_w.get(eng, 0.0))
-            # Hard art-direction guard: explosive chorus drops MUST hit with dynamic high-impact engines!
-            if blk["structural_hit"] or (blk["section_role"] == "chorus" and blk["arousal"] > 0.62):
-                eng_arousal = float(ENGINE_SYNESTHESIA_20[eng]["vec"][0])
+            e_info = ENGINE_SYNESTHESIA_20[eng]
+            # Lead-instrument specialist bonus when engine excels at the block's dominant stem
+            lead_spec = 0.14 if float(eng_stems[ei, dom_idx]) >= 0.82 else (-0.10 if float(eng_stems[ei, dom_idx]) <= 0.30 else 0.0)
+            arc_adj = float(e_info.get("arc_affinity", {}).get(arc, 0.0))
+
+            score_e = (
+                float(aff[ei])
+                + 0.36 * float(stem_dot[ei])
+                + lead_spec
+                + 0.16 * float(groove_match[ei])
+                + arc_adj
+                + float(sec_bias.get(eng, 0.0))
+                + float(taste_w.get(eng, 0.0))
+            )
+
+            # Hard art-direction guard: explosive drops MUST hit with dynamic high-impact engines!
+            if blk["structural_hit"] or arc == "drop" or (blk["section_role"] == "chorus" and blk["arousal"] > 0.62):
+                eng_arousal = float(e_info["vec"][0])
                 if eng_arousal < 0.48:
                     score_e -= 0.55
                 elif eng in ("LIGHT_GATE_TUNNEL", "SPACETIME_FABRIC", "QUANTUM_ORBITALS", "KS", "MOIRE_TUNNEL", "CLIFFORD", "OPTICS_OIL_SLICK", "SYNAPTIC_ORIGAMI", "PRISMATIC_CRYSTAL_CAUSTICS"):
                     score_e += 0.14
-            # Subtle signature boost for beloved LIGHT_GATE_TUNNEL on drops/choruses & KS (Kuramoto-Sivashinsky) on high tension!
-            if eng == "LIGHT_GATE_TUNNEL" and (blk["section_role"] == "chorus" or blk["structural_hit"]):
+            # Signature boosts aligned to harmonic tension & structural drops
+            if eng == "LIGHT_GATE_TUNNEL" and (arc == "drop" or blk["structural_hit"]):
                 score_e += 0.10
-            elif eng == "KS" and blk["tension"] >= 0.50:
+            elif eng == "KS" and blk["tension"] >= 0.52 and blk["dominant_stem"] in ("drums", "other"):
                 score_e += 0.10
-            elif eng == "OPTICS_CAUSTICS":
-                score_e -= 0.08
             Em[t_i, ei] = score_e + float(explore_noise[t_i, ei])
 
-    # 3. Precompute transition matrix Tr[e_prev, e_cur] (contrast + density breathing + zero repeat!)
+    # 3. Precompute base transition matrix Tr[e_prev, e_cur] (contrast + density breathing + zero repeat!)
     Tr = np.zeros((E, E), dtype=np.float32)
     fams = [ENGINE_SYNESTHESIA_20[e]["family"] for e in engines]
     dens = [ENGINE_SYNESTHESIA_20[e]["density"] for e in engines]
@@ -810,30 +1072,30 @@ def solve_viterbi_choreography(
                 continue
             score = 0.0
             if fams[i] == fams[j]:
-                score -= 0.45  # Avoid two consecutive engines from same visual family
+                score -= 0.52  # Avoid two consecutive engines from same visual family
             else:
-                score += 0.10
+                score += 0.12
             # Reward 60/40 density breathing (sparse <-> dense or medium <-> sparse/dense)
             if dens[i] != dens[j]:
                 score += 0.14
             elif dens[i] == "dense" and dens[j] == "dense":
-                score -= 0.24  # Avoid visual fatigue from back-to-back dense full-screen engines
+                score -= 0.26  # Avoid visual fatigue from back-to-back dense full-screen engines
             Tr[i, j] = score
 
-    # 4. Forward Viterbi with Anti-Loop Diversity Penalty + Structural Leitmotiv Memory!
+    # 4. Forward Viterbi with Arc-Aware Transitions, Anti-Loop Diversity & Structural Leitmotiv Memory!
     dp = np.full((T, E), -1e9, dtype=np.float32)
     back = np.zeros((T, E), dtype=np.int32)
     dp[0] = Em[0]
 
-    # Track greedy/online usage to ensure broad showcase across all 20 engines over the song
     chosen_so_far = [int(np.argmax(dp[0]))]
     cluster_signature_engine = {blocks[0]["cluster"]: chosen_so_far[0]}
 
     for t_i in range(1, T):
         blk = blocks[t_i]
-        # Count how often each engine appeared in the greedy prefix so far (gentle novelty pressure)
+        prev_blk = blocks[t_i - 1]
         counts = np.zeros(E, dtype=np.float32)
         recent_3 = set(chosen_so_far[-3:])
+        recent_fams_2 = set(fams[idx_e] for idx_e in chosen_so_far[-2:])
         for c_e in chosen_so_far:
             counts[c_e] += 1.0
 
@@ -842,11 +1104,31 @@ def solve_viterbi_choreography(
         if blk["is_section_entry"] and blk["returning_from"] is not None and blk["section_role"] == "chorus":
             sig_e = cluster_signature_engine.get(blk["cluster"])
             if sig_e is not None and sig_e not in recent_3:
-                leitmotiv_bonus[sig_e] = 0.32
+                leitmotiv_bonus[sig_e] = 0.30
+
+        stem_switched = (blk["dominant_stem"] != prev_blk["dominant_stem"])
+        dom_idx = stem_names.index(blk["dominant_stem"])
+        arc = blk["arc_phase"]
 
         for j in range(E):
-            novelty_pen = -0.14 * counts[j] - (0.55 if j in recent_3 else 0.0)
-            cand_scores = dp[t_i - 1] + Tr[:, j] + Em[t_i, j] + novelty_pen + leitmotiv_bonus[j]
+            novelty_pen = -0.15 * counts[j] - (0.58 if j in recent_3 else 0.0) - (0.24 if fams[j] in recent_fams_2 else 0.0)
+
+            # Arc-driven density transition modulation (buildup -> drop expansion, drop -> release breathing)
+            arc_tr = np.zeros(E, dtype=np.float32)
+            if arc == "drop" and dens[j] == "dense":
+                for i in range(E):
+                    if dens[i] in ("sparse", "medium"):
+                        arc_tr[i] += 0.20
+            elif arc == "release" and dens[j] == "sparse":
+                for i in range(E):
+                    if dens[i] in ("dense", "medium"):
+                        arc_tr[i] += 0.22
+            if stem_switched and float(eng_stems[j, dom_idx]) >= 0.78:
+                for i in range(E):
+                    if fams[i] != fams[j]:
+                        arc_tr[i] += 0.14
+
+            cand_scores = dp[t_i - 1] + Tr[:, j] + arc_tr + Em[t_i, j] + novelty_pen + leitmotiv_bonus[j]
             best_i = int(np.argmax(cand_scores))
             dp[t_i, j] = cand_scores[best_i]
             back[t_i, j] = best_i
@@ -862,12 +1144,16 @@ def solve_viterbi_choreography(
     for t_i in range(T - 2, -1, -1):
         seq_idx[t_i] = int(back[t_i + 1, seq_idx[t_i + 1]])
 
-    # 5. Assemble final timeline entries with smart transitions, shaders, escalation & human-readable rationale
-    transitions_calm = ["metamorphic_morph", "additive_crossfade", "camera_zoom_drift", "particle_dissolve"]
+    # 5. Assemble final timeline entries with musical, downbeat-locked transitions & rationale
     lyric_layouts = ["monumental_center", "asymmetric_left", "diagonal_kinetic", "asymmetric_right"]
 
     timeline = []
     seen_clusters = {}
+    prev_tr = None
+    last_drop_tr = None
+    perc_tr_toggle = 0
+    rel_tr_toggle = 0
+
     for t_i, blk in enumerate(blocks):
         eng = engines[seq_idx[t_i]]
         info = ENGINE_SYNESTHESIA_20[eng]
@@ -877,14 +1163,47 @@ def solve_viterbi_choreography(
             seen_clusters[cl] = visit_num
         escalation = 1.0 + min(0.28, max(0, visit_num - 1) * 0.14)
 
+        arc = blk["arc_phase"]
+        dom_st = blk["dominant_stem"]
+        prev_blk = blocks[t_i - 1] if t_i > 0 else None
+
         if t_i == 0:
             tr = "cut"
-        elif blk["structural_hit"]:
-            tr = "light_portal"
-        elif blk["arousal"] > 0.72 and info["density"] == "dense":
-            tr = "camera_zoom_drift"
+        elif blk["structural_hit"] or arc == "drop":
+            # Big structural drops -> strictly alternate light_portal and beat_flash on downbeats
+            if last_drop_tr == "light_portal":
+                tr = "beat_flash"
+            elif last_drop_tr == "beat_flash":
+                tr = "light_portal"
+            else:
+                tr = "light_portal" if (blk["structural_hit"] or blk["section_role"] == "chorus") else "beat_flash"
+            last_drop_tr = tr
+        elif (
+            (dom_st == "drums" and (blk["snare_density"] >= 0.42 or blk["groove_density"] >= 0.60))
+            or (prev_blk is not None and prev_blk["snare_density"] >= 0.60 and blk["tension"] >= 0.54)
+        ):
+            # Percussive fills & high groove-density drum hits -> alternate cyber_slice & glitch_warp
+            cands = ["cyber_slice", "glitch_warp"] if perc_tr_toggle % 2 == 0 else ["glitch_warp", "cyber_slice"]
+            tr = cands[0] if cands[0] != prev_tr else cands[1]
+            perc_tr_toggle += 1
+        elif arc == "release":
+            # Emotional post-drop release / outro -> particle_dissolve / additive_crossfade / metamorphic_morph
+            cands = ["particle_dissolve", "metamorphic_morph", "additive_crossfade"]
+            pick = cands[rel_tr_toggle % len(cands)]
+            tr = pick if pick != prev_tr else cands[(rel_tr_toggle + 1) % len(cands)]
+            rel_tr_toggle += 1
+        elif dom_st == "vocals" or arc == "melodic" or blk["intimacy"] >= 0.60:
+            # Melodic vocal sections -> metamorphic_morph / camera_zoom_drift
+            cands = ["metamorphic_morph", "camera_zoom_drift"]
+            tr = cands[0] if cands[0] != prev_tr else cands[1]
+        elif arc == "buildup" or dom_st == "bass":
+            cands = ["camera_zoom_drift", "metamorphic_morph"]
+            tr = cands[0] if cands[0] != prev_tr else cands[1]
         else:
-            tr = transitions_calm[int(rng_tr.randint(0, len(transitions_calm)))]
+            cands = ["metamorphic_morph", "camera_zoom_drift", "particle_dissolve", "additive_crossfade"]
+            pick = cands[int(rng_tr.randint(0, len(cands)))]
+            tr = pick if pick != prev_tr else cands[(cands.index(pick) + 1) % len(cands)]
+        prev_tr = tr
 
         # Pick artistic lyric layout matching engine density (sparse -> monumental/diagonal; dense -> asymmetric/lower)
         if info["density"] == "sparse":
@@ -894,8 +1213,9 @@ def solve_viterbi_choreography(
 
         reason = (
             f"role={blk['section_role']}(cluster {cl}, visit #{max(1, visit_num)}) | "
+            f"lead={dom_st}, arc={arc}, groove={blk['groove_density']:.2f}, "
             f"arousal={blk['arousal']:.2f}, tension={blk['tension']:.2f}, intimacy={blk['intimacy']:.2f} -> "
-            f"{eng} ({info['family']}/{info['shader']}, affinity={Em[t_i, seq_idx[t_i]]:.2f})"
+            f"{eng} ({info['family']}/{info['shader']}, tr={tr}, affinity={Em[t_i, seq_idx[t_i]]:.2f})"
         )
         # 4-Act Dramatic Color Arc (Act III Singularity ONLY on instrumental bridges/low-arousal interludes,
         # NEVER on choruses and NEVER beneath active vocals!)
@@ -943,6 +1263,12 @@ def solve_viterbi_choreography(
             "arousal": round(blk["arousal"], 3),
             "tension": round(blk["tension"], 3),
             "anticipation": round(blk["anticipation"], 3),
+            "dominant_stem": dom_st,
+            "arc_phase": arc,
+            "groove_density": round(blk["groove_density"], 3),
+            "buildup_tension": round(blk["buildup_tension"], 3),
+            "drop_impact": round(blk["drop_impact"], 3),
+            "stem_mix": {stem_names[k]: round(float(blk["stem_mix"][k]), 3) for k in range(4)},
             "engine": eng,
             "family": info["family"],
             "density": info["density"],
@@ -1117,16 +1443,18 @@ def compose_v3_synesthetic_plan(
     # Layer 1: MIR Beat/Bar Grid + 6D Perception + SSM Structure Discovery
     grid = extract_exact_beat_and_bar_grid(audio_data, fps=fps, duration=duration)
     bar_vecs_6d, bar_ssm_feats, abs_stats = compute_bar_synesthetic_features(audio_data, grid["bars"], fps=fps)
-    struct = discover_structure_ssm(bar_vecs_6d, bar_ssm_feats, grid["bars"])
+    bar_meta = abs_stats.get("bar_musical_meta")
+    struct = discover_structure_ssm(bar_vecs_6d, bar_ssm_feats, grid["bars"], bar_musical_meta=bar_meta)
     sections = struct["sections"]
 
     # Layer 4 (Semantic Co-Director bias — optional Gemini/Ollama or 100% offline lexical)
     sem_biases, sem_mode = compute_semantic_engine_biases(sections, lyrics_segments or [], engines_pool, use_llm=use_ai_director)
 
-    # Layer 2: Global Viterbi DP Choreography Solver (Beat-Locked + Phrase-Locked + Leitmotivs)
+    # Layer 2: Global Viterbi DP Choreography Solver (Beat-Locked + Instrument-Led + Arc-Driven + Leitmotivs)
     timeline = solve_viterbi_choreography(
-        sections, grid["bars"], bar_vecs_6d, engines_pool, sem_biases, lyrics_segments=lyrics_segments
-    , seed=seed)
+        sections, grid["bars"], bar_vecs_6d, engines_pool, sem_biases,
+        lyrics_segments=lyrics_segments, seed=seed, bar_musical_meta=bar_meta,
+    )
 
     # Structural-only optical events strictly locked to discovered section drops & climax
     events = []

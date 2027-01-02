@@ -200,15 +200,33 @@ class TransitionEngine:
         s = p * p * (3.0 - 2.0 * p)
 
         if mode in ("cross_dissolve", "palette_morph"):
-            return cv2.addWeighted(frame_old, 1.0 - s, frame_new, s, 0)
+            # Equal-power optical cosine/sine crossfade with soft-knee rolloff (zero muddy mid-frame dip)
+            a_old = float(math.cos(s * math.pi * 0.5))
+            a_new = float(math.sin(s * math.pi * 0.5))
+            fo = frame_old.astype(np.float32) / 255.0
+            fn = frame_new.astype(np.float32) / 255.0
+            comp = fo * a_old + fn * a_new
+            peak = np.maximum(np.max(comp, axis=2, keepdims=True), 1e-6)
+            comp = comp * (peak / (1.0 + np.maximum(peak - 0.88, 0.0) * 0.55) / peak)
+            return np.clip(comp * 255.0, 0, 255).astype(np.uint8)
 
         if mode == "beat_flash":
-            # Curva de campana en el centro del corte
-            flash = float(np.sin(p * np.pi) ** 1.6) * (0.65 + kick * 0.45)
-            base = frame_old if p < 0.48 else frame_new
-            tint_layer = np.full_like(base, accent_bgr, dtype=np.uint8)
-            white_mix = cv2.addWeighted(tint_layer, 0.45, np.full_like(base, 255), 0.55, 0)
-            return cv2.addWeighted(base, 1.0 - min(flash, 0.88), white_mix, min(flash, 0.88), 0)
+            # Radial optical bloom flash peaking cleanly at cut midpoint (zero flat solid-color wash)
+            h, w = frame_new.shape[:2]
+            flash = float(math.sin(p * math.pi) ** 1.5) * (0.62 + kick * 0.42)
+            a_old = float(math.cos(s * math.pi * 0.5))
+            a_new = float(math.sin(s * math.pi * 0.5))
+            base = frame_old.astype(np.float32) * a_old + frame_new.astype(np.float32) * a_new
+            w8, h8 = max(16, w // 8), max(16, h // 8)
+            yy8, xx8 = np.mgrid[0:h8, 0:w8].astype(np.float32)
+            min8 = max(min(w8, h8) * 0.5, 1.0)
+            rad2 = ((xx8 - w8 * 0.5) / min8) ** 2 + ((yy8 - h8 * 0.5) / min8) ** 2
+            glow_env = cv2.resize(np.exp(-rad2 * 0.72), (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
+            acc = np.array(accent_bgr, dtype=np.float32).reshape(1, 1, 3)
+            flash_col = acc * 0.45 + 185.0
+            comp = base + flash_col * (min(flash, 0.88) * (0.35 + 0.65 * glow_env))
+            comp = comp / (1.0 + np.maximum(comp / 255.0 - 0.86, 0.0) * 0.58)
+            return np.clip(comp, 0, 255).astype(np.uint8)
 
         if mode == "glitch_warp":
             h, w = frame_new.shape[:2]
@@ -280,6 +298,7 @@ class TransitionEngine:
             a_old = float(math.cos(s * math.pi * 0.5))
             a_new = float(math.sin(s * math.pi * 0.5))
             comp = fo.astype(np.float32) * a_old + fn.astype(np.float32) * a_new
+            comp = comp / (1.0 + np.maximum(comp / 255.0 - 0.88, 0.0) * 0.48)
             return np.clip(comp, 0, 255).astype(np.uint8)
 
         if mode == "metamorphic_morph":
@@ -354,11 +373,14 @@ class TransitionEngine:
             M2 = cv2.getRotationMatrix2D((cx, cy), -rot * 0.6, z_new)
             w_old = cv2.warpAffine(frame_old, M1, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
             w_new = cv2.warpAffine(frame_new, M2, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-            mixed = cv2.addWeighted(w_old, 1.0 - s, w_new, s, 0).astype(np.float32)
+            a_old = float(math.cos(s * math.pi * 0.5))
+            a_new = float(math.sin(s * math.pi * 0.5))
+            mixed = w_old.astype(np.float32) * a_old + w_new.astype(np.float32) * a_new
             if bell > 0.15:
                 M_b = cv2.getRotationMatrix2D((cx, cy), 0.0, 1.0 + bell * 0.045)
                 blur_tap = cv2.warpAffine(mixed, M_b, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
                 mixed = mixed * 0.62 + blur_tap * 0.38
+            mixed = mixed / (1.0 + np.maximum(mixed / 255.0 - 0.88, 0.0) * 0.48)
             return np.clip(mixed, 0, 255).astype(np.uint8)
 
         if mode == "luma_burn":
@@ -594,9 +616,15 @@ class CinemaPostFX:
 
     @staticmethod
     def aces_filmic(img_float: np.ndarray) -> np.ndarray:
+        # Refined ACES Narkowicz filmic tone curve with gentle chroma-preserving highlight rolloff
         a, b, c, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
         x = np.maximum(img_float, 0.0)
-        return np.clip((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0)
+        mapped = (x * (a * x + b)) / (x * (c * x + d) + e)
+        # Preserve neon chromatic richness in upper midtones while gently rolling intense highlights to silk
+        luma = (0.114 * mapped[..., 0] + 0.587 * mapped[..., 1] + 0.299 * mapped[..., 2])[..., None]
+        hi_desat = np.clip((luma - 0.82) / 0.24, 0.0, 0.28)
+        mapped = mapped * (1.0 - hi_desat) + luma * hi_desat
+        return np.clip(mapped, 0.0, 1.0)
 
     def apply_moire_wash(self, img_f: np.ndarray, t: float, beat_phase: float, intensity: float) -> np.ndarray:
         if intensity <= 0.01:
@@ -617,11 +645,13 @@ class CinemaPostFX:
         return cv2.remap(img, mx, my, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
 
     def radial_chromatic_aberration(self, img: np.ndarray, strength: float) -> np.ndarray:
-        if strength <= 0.15:
+        if strength <= 0.10:
             return img
-        s = strength * 0.0032
-        dx = self.nx * self.r * self.w * s
-        dy = self.ny * self.r * self.h * s
+        # Edge-weighted r^2 radial dispersion keeps hero center 100% tack-sharp while adding cinema glass edge fringe
+        s = float(min(strength, 1.5)) * 0.0028
+        r_weight = np.minimum(self.r * self.r, 2.4)
+        dx = self.nx * r_weight * self.min_dim * s
+        dy = self.ny * r_weight * self.min_dim * s
         b, g, r = cv2.split(img)
         r_out = cv2.remap(r, (self.base_x + dx).astype(np.float32), (self.base_y + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         b_out = cv2.remap(b, (self.base_x - dx).astype(np.float32), (self.base_y - dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
@@ -745,6 +775,11 @@ class CinemaPostFX:
         atmosphere_glow: float = 0.0,
         base_bg_bgr: tuple = None,
         secondary_bgr: tuple = None,
+        snare_hit: float = 0.0,
+        drums_hit: float = 0.0,
+        bass_punch: float = 0.0,
+        vocals: float = 0.0,
+        anamorphic_bloom: float = 0.0,
     ) -> np.ndarray:
         frame = self.fisheye_kick_warp(bgr_frame, kick * fisheye_kick)
         img_f = frame.astype(np.float32) / 255.0
@@ -767,38 +802,46 @@ class CinemaPostFX:
         if moire_amt > 0.01:
             img_f = self.apply_moire_wash(img_f, t, beat_phase, moire_amt)
 
-        bloom_amt = float(act_cfg.get("bloom", 0.35)) * float(bloom_scale) * (0.55 + kick * 0.50)
+        sn_h = float(np.clip(snare_hit, 0.0, 1.0))
+        dr_h = float(np.clip(drums_hit, 0.0, 1.0))
+        bloom_amt = float(act_cfg.get("bloom", 0.35)) * float(bloom_scale) * (0.55 + kick * 0.42 + dr_h * 0.22 + vocals * 0.14)
         if bloom_amt > 0.02:
-            bright = np.maximum(img_f - 0.72, 0.0)
+            # Smooth soft-knee bloom extraction + instrument-reactive horizontal anamorphic wing
+            excess = np.maximum(img_f - 0.66, 0.0)
+            bright = (excess * excess) / (excess + 0.14)
             w4, h4 = max(self.w // 4, 2), max(self.h // 4, 2)
             w8, h8 = max(self.w // 8, 2), max(self.h // 8, 2)
-            b1 = cv2.GaussianBlur(cv2.resize(bright, (w4, h4), interpolation=cv2.INTER_AREA), (0, 0), 3.5)
+            b_small4 = cv2.resize(bright, (w4, h4), interpolation=cv2.INTER_AREA)
+            b1 = cv2.GaussianBlur(b_small4, (0, 0), 3.5)
             b2 = cv2.GaussianBlur(cv2.resize(b1, (w8, h8), interpolation=cv2.INTER_AREA), (0, 0), 7.5)
             glow = cv2.resize(b1, (self.w, self.h)) * 0.55 + cv2.resize(b2, (self.w, self.h)) * 0.75
+            ana_gain = float(anamorphic_bloom) + max(sn_h, dr_h * 0.75) * 0.38
+            if ana_gain > 0.06:
+                b_ana = cv2.GaussianBlur(cv2.resize(b_small4, (w8, h8), interpolation=cv2.INTER_AREA), (0, 0), sigmaX=max(6.0, w8 * 0.12), sigmaY=1.2)
+                glow = glow + cv2.resize(b_ana, (self.w, self.h), interpolation=cv2.INTER_LINEAR) * min(0.55, ana_gain)
             hal = float(act_cfg.get("halation", 0.25))
             glow[..., 2] *= (1.0 + hal * 0.65)
             img_f = img_f + glow * bloom_amt
 
         contrast = float(act_cfg.get("contrast", 1.18))
         img_f = np.maximum((img_f - 0.5) * contrast + 0.5, 0.0)
-        img_f = self.aces_filmic(img_f * (1.08 + harm * 0.14)) * self.vignette
+        img_f = self.aces_filmic(img_f * (1.08 + harm * 0.14 + float(bass_punch) * 0.05)) * self.vignette
 
         if atmosphere_glow > 0.005:
             bg_v = np.array(base_bg_bgr if base_bg_bgr is not None else (14, 5, 6), dtype=np.float32).reshape(1, 1, 3) / 255.0
             sec_v = np.array(secondary_bgr if secondary_bgr is not None else (105, 50, 74), dtype=np.float32).reshape(1, 1, 3) / 255.0
-            # Tasteful deep cosmic velvet lift (luma ~4-10, crisp contrast, zero muddy gray!)
             atmo_bed = bg_v * 0.65 + self._atmo_rad * sec_v * (0.15 * float(atmosphere_glow) * (0.85 + harm * 0.25))
             img_f = np.clip(img_f + atmo_bed * (1.0 - np.clip(img_f * 1.8, 0.0, 1.0)), 0.0, 1.0)
 
         if grain > 0.005:
             g_tex = self._grain_bank[self._grain_idx % len(self._grain_bank)]
             self._grain_idx += 1
-            # Slightly stronger grain in shadows/midtones, gentler on pure highlights (authentic film stock)
             luma_g = (0.114 * img_f[..., 0] + 0.587 * img_f[..., 1] + 0.299 * img_f[..., 2])[..., None]
             g_mask = 1.0 - 0.45 * np.clip(luma_g, 0.0, 1.0)
             img_f = np.clip(img_f + g_tex * (grain * 0.28) * g_mask, 0.0, 1.0)
 
         out = (img_f * 255.0).astype(np.uint8)
-        if ca_strength > 0.05:
-            out = self.radial_chromatic_aberration(out, strength=float(ca_strength) * (0.7 + kick * 0.6))
+        eff_ca = float(ca_strength) * (0.70 + kick * 0.45) + (sn_h * 0.26 if sn_h > 0.45 else 0.0)
+        if eff_ca > 0.08:
+            out = self.radial_chromatic_aberration(out, strength=eff_ca)
         return out

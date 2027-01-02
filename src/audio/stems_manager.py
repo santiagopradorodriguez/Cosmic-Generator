@@ -1,5 +1,5 @@
-# (C) Rebeldía Cósmica | Cosmic Generator V5.0 Pro
-# Gestor Automático de Stems (Demucs htdemucs con caché en STEMS/htdemucs/<track>/ + Emulador DSP 4-Bandas)
+# (C) Cosmic Generator V5.0 Pro
+# Gestor Automatico de Stems (Demucs htdemucs con cache en STEMS/htdemucs/<track>/ + Emulador DSP 4-Bandas)
 
 import os
 import subprocess
@@ -10,6 +10,7 @@ from scipy.signal import butter, sosfiltfilt
 
 
 STEM_NAMES = ("drums", "bass", "vocals", "other")
+OPTIONAL_6STEM_NAMES = ("guitar", "piano")
 
 
 def get_stem_folder(audio_path: str, stems_root: str = "STEMS", model: str = "htdemucs") -> str:
@@ -27,43 +28,100 @@ def get_stem_paths(stem_folder: str) -> dict:
     return {name: os.path.join(stem_folder, f"{name}.wav") for name in STEM_NAMES}
 
 
+def get_available_stems(stem_folder: str) -> dict:
+    """Returns all available stem WAV paths in `stem_folder` (4-stem core + optional 6-stem guitar/piano)."""
+    if not stem_folder or not os.path.isdir(stem_folder):
+        return {}
+    out = {}
+    for name in STEM_NAMES + OPTIONAL_6STEM_NAMES:
+        p = os.path.join(stem_folder, f"{name}.wav")
+        if os.path.exists(p):
+            out[name] = p
+    return out
+
+
+def _soft_center_vocal_mask(y_mid_harm: np.ndarray, y_side_harm: np.ndarray, sr: int) -> np.ndarray:
+    """
+    Uses Mid/Side spectral masking in the vocal formant band (220-3800 Hz) to isolate
+    center-panned vocals from wide-panned guitars/synths/pads in stereo mixes.
+    Falls back cleanly when stereo side energy is negligible.
+    """
+    import librosa
+
+    n_fft = 2048
+    hop = 512
+    S_mid = librosa.stft(y_mid_harm, n_fft=n_fft, hop_length=hop)
+    S_side = librosa.stft(y_side_harm, n_fft=n_fft, hop_length=hop)
+    mag_m = np.abs(S_mid)
+    mag_s = np.abs(S_side)
+
+    freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft)[:, None]
+    # Smooth vocal formant band weight (200..3800 Hz)
+    lo_w = np.clip((freqs - 180.0) / 100.0, 0.0, 1.0)
+    hi_w = np.clip((4000.0 - freqs) / 600.0, 0.0, 1.0)
+    band_w = (lo_w * hi_w).astype(np.float32)
+
+    # Center dominance ratio: high where Mid energy dominates Side energy
+    center_ratio = (mag_m * mag_m) / (mag_m * mag_m + (mag_s * 1.35) ** 2 + 1e-8)
+    mask = np.clip(band_w * np.power(center_ratio, 1.25), 0.0, 1.0).astype(np.float32)
+    y_voc = librosa.istft(S_mid * mask, hop_length=hop, length=len(y_mid_harm))
+    return y_voc.astype(np.float32)
+
+
 def _dsp_fallback_separate(audio_path: str, stem_folder: str) -> dict:
     """
-    Fallback DSP profesional si Demucs no está instalado o falla:
-    Genera 4 archivos WAV reales en caché (`drums`, `bass`, `vocals`, `other`)
-    usando HPSS + filtros Butterworth de fase cero para no bloquear nunca el pipeline V5.
+    Fallback DSP profesional si Demucs no esta instalado o falla:
+    Genera 4 archivos WAV reales en cache (`drums`, `bass`, `vocals`, `other`)
+    usando HPSS con margenes optimizados + Mid/Side vocal isolation (en estereo)
+    + filtros Butterworth de fase cero para no bloquear nunca el pipeline V5.
     """
     import librosa
     import soundfile as sf
 
-    print(f"[StemsManager V5] Demucs no disponible; generando separación DSP 4-bandas en: {stem_folder}")
+    print(f"[StemsManager V5] Demucs no disponible; generando separacion DSP 4-bandas en: {stem_folder}")
     os.makedirs(stem_folder, exist_ok=True)
-    y, sr = librosa.load(audio_path, sr=None, mono=True)
+    y_raw, sr = librosa.load(audio_path, sr=None, mono=False)
     nyq = 0.5 * sr
 
-    # 1. Separación Percusiva / Armónica
-    y_harm, y_perc = librosa.effects.hpss(y)
+    is_stereo = (y_raw.ndim == 2 and y_raw.shape[0] >= 2)
+    if is_stereo:
+        y_l = y_raw[0].astype(np.float32)
+        y_r = y_raw[1].astype(np.float32)
+        y_mono = (0.5 * (y_l + y_r)).astype(np.float32)
+        y_side = (0.5 * (y_l - y_r)).astype(np.float32)
+    else:
+        y_mono = y_raw.astype(np.float32) if y_raw.ndim == 1 else y_raw[0].astype(np.float32)
+        y_side = None
 
-    # 2. Bass (20 - 170 Hz)
-    sos_bass = butter(4, min(170.0 / nyq, 0.95), btype="low", output="sos")
+    # 1. Separacion Percusiva / Armonica con margenes diferenciados para menos sangrado
+    y_harm, y_perc = librosa.effects.hpss(y_mono, margin=(1.35, 2.0))
+
+    # 2. Bass (armonico 20 - 175 Hz, fase cero)
+    sos_bass = butter(4, min(175.0 / nyq, 0.95), btype="low", output="sos")
     y_bass = sosfiltfilt(sos_bass, y_harm).astype(np.float32)
 
-    # 3. Vocals aproximado (Armónico 260 - 3400 Hz)
-    lo_v = max(0.001, min(260.0 / nyq, 0.90))
-    hi_v = max(lo_v + 0.01, min(3400.0 / nyq, 0.96))
-    sos_voc = butter(4, [lo_v, hi_v], btype="band", output="sos")
-    y_vocals = sosfiltfilt(sos_voc, y_harm).astype(np.float32)
+    # 3. Vocals (Mid/Side center-harmonic isolation en estereo; bandpass 240-3500 Hz en mono)
+    y_harm_hi = (y_harm - y_bass).astype(np.float32)
+    if is_stereo and y_side is not None and float(np.sqrt(np.mean(y_side * y_side))) > 1e-4:
+        y_side_harm, _ = librosa.effects.hpss(y_side, margin=(1.2, 1.8))
+        y_vocals = _soft_center_vocal_mask(y_harm_hi, y_side_harm, sr)
+    else:
+        lo_v = max(0.001, min(240.0 / nyq, 0.90))
+        hi_v = max(lo_v + 0.01, min(3500.0 / nyq, 0.96))
+        sos_voc = butter(4, [lo_v, hi_v], btype="band", output="sos")
+        y_vocals = sosfiltfilt(sos_voc, y_harm_hi).astype(np.float32)
 
-    # 4. Drums (Percusivo completo)
+    # 4. Drums (Percusivo completo: kick/snare/hats limpios)
     y_drums = y_perc.astype(np.float32)
 
-    # 5. Other (Residual armónico: sintes, guitarras altas, pads)
-    y_other = np.clip(y_harm - y_bass - y_vocals * 0.65, -1.0, 1.0).astype(np.float32)
+    # 5. Other (Residual armonico: guitarras, sintes, pads, pianos)
+    y_other = np.clip(y_harm_hi - y_vocals * 0.80, -1.0, 1.0).astype(np.float32)
 
     stems = {"drums": y_drums, "bass": y_bass, "vocals": y_vocals, "other": y_other}
     paths = {}
     for name, sig in stems.items():
-        peak = float(np.max(np.abs(sig)))
+        sig = np.nan_to_num(sig, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+        peak = float(np.max(np.abs(sig))) if len(sig) else 0.0
         if peak > 1.0:
             sig = sig / peak
         out_p = os.path.join(stem_folder, f"{name}.wav")

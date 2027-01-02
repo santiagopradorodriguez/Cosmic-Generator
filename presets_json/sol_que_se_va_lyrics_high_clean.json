@@ -1,0 +1,1117 @@
+{
+  "source": "whisper_large_v3_turbo_manual_audio_verified_es",
+  "track": "Sol que se va",
+  "artist": "Rebeldía Cósmica",
+  "stems_method": "htdemucs_vocals",
+  "cohesion_fixes": {
+    "orphans_rescued": 0,
+    "splits_performed": 0,
+    "comma_splits_performed": 0,
+    "inversions_fixed": 0
+  },
+  "segments": [
+    {
+      "start": 11.95,
+      "end": 15.83,
+      "text": "Creo que todo aquí es la verdad",
+      "words": [
+        {
+          "text": "Creo",
+          "start": 11.95,
+          "end": 12.3512
+        },
+        {
+          "text": "que",
+          "start": 12.3512,
+          "end": 12.7524
+        },
+        {
+          "text": "todo",
+          "start": 12.7524,
+          "end": 13.4508
+        },
+        {
+          "text": "aquí",
+          "start": 13.4508,
+          "end": 14.1492
+        },
+        {
+          "text": "es",
+          "start": 14.1492,
+          "end": 14.5504
+        },
+        {
+          "text": "la",
+          "start": 14.5504,
+          "end": 14.9516
+        },
+        {
+          "text": "verdad",
+          "start": 14.9516,
+          "end": 15.65
+        }
+      ]
+    },
+    {
+      "start": 15.85,
+      "end": 20.13,
+      "text": "recuerdo ese momento donde había que pensar",
+      "words": [
+        {
+          "text": "recuerdo",
+          "start": 15.85,
+          "end": 16.6371
+        },
+        {
+          "text": "ese",
+          "start": 16.6371,
+          "end": 17.1893
+        },
+        {
+          "text": "momento",
+          "start": 17.1893,
+          "end": 17.9764
+        },
+        {
+          "text": "donde",
+          "start": 17.9764,
+          "end": 18.5285
+        },
+        {
+          "text": "había",
+          "start": 18.5285,
+          "end": 19.0807
+        },
+        {
+          "text": "que",
+          "start": 19.0807,
+          "end": 19.3979
+        },
+        {
+          "text": "pensar",
+          "start": 19.3979,
+          "end": 19.95
+        }
+      ]
+    },
+    {
+      "start": 20.15,
+      "end": 24.63,
+      "text": "Y las horas que pasan, solo dime dónde están",
+      "words": [
+        {
+          "text": "Y",
+          "start": 20.15,
+          "end": 20.4661
+        },
+        {
+          "text": "las",
+          "start": 20.4661,
+          "end": 20.7822
+        },
+        {
+          "text": "horas",
+          "start": 20.7822,
+          "end": 21.3325
+        },
+        {
+          "text": "que",
+          "start": 21.3325,
+          "end": 21.6486
+        },
+        {
+          "text": "pasan,",
+          "start": 21.6486,
+          "end": 22.1989
+        },
+        {
+          "text": "solo",
+          "start": 22.1989,
+          "end": 22.7492
+        },
+        {
+          "text": "dime",
+          "start": 22.7492,
+          "end": 23.2994
+        },
+        {
+          "text": "dónde",
+          "start": 23.2994,
+          "end": 23.8497
+        },
+        {
+          "text": "están",
+          "start": 23.8497,
+          "end": 24.4
+        }
+      ]
+    },
+    {
+      "start": 24.65,
+      "end": 28.93,
+      "text": "ya no hay nada que pase que quiera recordar",
+      "words": [
+        {
+          "text": "ya",
+          "start": 24.65,
+          "end": 24.9688
+        },
+        {
+          "text": "no",
+          "start": 24.9688,
+          "end": 25.2876
+        },
+        {
+          "text": "hay",
+          "start": 25.2876,
+          "end": 25.6064
+        },
+        {
+          "text": "nada",
+          "start": 25.6064,
+          "end": 26.1614
+        },
+        {
+          "text": "que",
+          "start": 26.1614,
+          "end": 26.4802
+        },
+        {
+          "text": "pase",
+          "start": 26.4802,
+          "end": 27.0351
+        },
+        {
+          "text": "que",
+          "start": 27.0351,
+          "end": 27.3539
+        },
+        {
+          "text": "quiera",
+          "start": 27.3539,
+          "end": 27.9089
+        },
+        {
+          "text": "recordar",
+          "start": 27.9089,
+          "end": 28.7
+        }
+      ]
+    },
+    {
+      "start": 28.95,
+      "end": 33.33,
+      "text": "y el tiempo que pasaba buscándome encontrar",
+      "words": [
+        {
+          "text": "y",
+          "start": 28.95,
+          "end": 29.2749
+        },
+        {
+          "text": "el",
+          "start": 29.2749,
+          "end": 29.5999
+        },
+        {
+          "text": "tiempo",
+          "start": 29.5999,
+          "end": 30.1655
+        },
+        {
+          "text": "que",
+          "start": 30.1655,
+          "end": 30.4904
+        },
+        {
+          "text": "pasaba",
+          "start": 30.4904,
+          "end": 31.2967
+        },
+        {
+          "text": "buscándome",
+          "start": 31.2967,
+          "end": 32.3437
+        },
+        {
+          "text": "encontrar",
+          "start": 32.3437,
+          "end": 33.15
+        }
+      ]
+    },
+    {
+      "start": 33.35,
+      "end": 36.03,
+      "text": "y solo sé que hoy",
+      "words": [
+        {
+          "text": "y",
+          "start": 33.35,
+          "end": 33.7942
+        },
+        {
+          "text": "solo",
+          "start": 33.7942,
+          "end": 34.5674
+        },
+        {
+          "text": "sé",
+          "start": 34.5674,
+          "end": 35.0116
+        },
+        {
+          "text": "que",
+          "start": 35.0116,
+          "end": 35.4558
+        },
+        {
+          "text": "hoy",
+          "start": 35.4558,
+          "end": 35.9
+        }
+      ]
+    },
+    {
+      "start": 36.05,
+      "end": 38.02,
+      "text": "No entenderás",
+      "words": [
+        {
+          "text": "No",
+          "start": 36.05,
+          "end": 36.45
+        },
+        {
+          "text": "entenderás",
+          "start": 36.45,
+          "end": 37.8
+        }
+      ]
+    },
+    {
+      "start": 38.04,
+      "end": 39.88,
+      "text": "no entenderás",
+      "words": [
+        {
+          "text": "no",
+          "start": 38.04,
+          "end": 38.4
+        },
+        {
+          "text": "entenderás",
+          "start": 38.4,
+          "end": 39.65
+        }
+      ]
+    },
+    {
+      "start": 39.9,
+      "end": 42.14,
+      "text": "no entenderás",
+      "words": [
+        {
+          "text": "no",
+          "start": 39.9,
+          "end": 40.4
+        },
+        {
+          "text": "entenderás",
+          "start": 40.4,
+          "end": 41.86
+        }
+      ]
+    },
+    {
+      "start": 42.3,
+      "end": 44.32,
+      "text": "no entenderás",
+      "words": [
+        {
+          "text": "no",
+          "start": 42.3,
+          "end": 42.65
+        },
+        {
+          "text": "entenderás",
+          "start": 42.65,
+          "end": 44.05
+        }
+      ]
+    },
+    {
+      "start": 44.34,
+      "end": 48.74,
+      "text": "no entenderás nada",
+      "words": [
+        {
+          "text": "no",
+          "start": 44.34,
+          "end": 44.82
+        },
+        {
+          "text": "entenderás",
+          "start": 44.82,
+          "end": 46.8
+        },
+        {
+          "text": "nada",
+          "start": 46.8,
+          "end": 48.46
+        }
+      ]
+    },
+    {
+      "start": 48.96,
+      "end": 53.14,
+      "text": "no entenderás nada",
+      "words": [
+        {
+          "text": "no",
+          "start": 48.96,
+          "end": 49.5
+        },
+        {
+          "text": "entenderás",
+          "start": 49.5,
+          "end": 51.1
+        },
+        {
+          "text": "nada",
+          "start": 51.1,
+          "end": 52.86
+        }
+      ]
+    },
+    {
+      "start": 70.45,
+      "end": 74.72,
+      "text": "Un nuevo comienzo cuando no queda nada más",
+      "words": [
+        {
+          "text": "Un",
+          "start": 70.45,
+          "end": 70.95
+        },
+        {
+          "text": "nuevo",
+          "start": 70.95,
+          "end": 71.65
+        },
+        {
+          "text": "comienzo",
+          "start": 71.65,
+          "end": 72.32
+        },
+        {
+          "text": "cuando",
+          "start": 72.32,
+          "end": 72.76
+        },
+        {
+          "text": "no",
+          "start": 72.76,
+          "end": 73.02
+        },
+        {
+          "text": "queda",
+          "start": 73.02,
+          "end": 73.42
+        },
+        {
+          "text": "nada",
+          "start": 73.42,
+          "end": 74.04
+        },
+        {
+          "text": "más",
+          "start": 74.04,
+          "end": 74.55
+        }
+      ]
+    },
+    {
+      "start": 74.74,
+      "end": 79.13,
+      "text": "las máquinas viven pero no hay humanidad",
+      "words": [
+        {
+          "text": "las",
+          "start": 74.74,
+          "end": 75.4
+        },
+        {
+          "text": "máquinas",
+          "start": 75.4,
+          "end": 76.12
+        },
+        {
+          "text": "viven",
+          "start": 76.12,
+          "end": 76.7
+        },
+        {
+          "text": "pero",
+          "start": 76.7,
+          "end": 77.15
+        },
+        {
+          "text": "no",
+          "start": 77.15,
+          "end": 77.45
+        },
+        {
+          "text": "hay",
+          "start": 77.45,
+          "end": 77.8
+        },
+        {
+          "text": "humanidad",
+          "start": 77.8,
+          "end": 78.95
+        }
+      ]
+    },
+    {
+      "start": 79.15,
+      "end": 83.72,
+      "text": "Y las horas que pasan, qué sentido para mí",
+      "words": [
+        {
+          "text": "Y",
+          "start": 79.15,
+          "end": 79.55
+        },
+        {
+          "text": "las",
+          "start": 79.55,
+          "end": 79.95
+        },
+        {
+          "text": "horas",
+          "start": 79.95,
+          "end": 80.28
+        },
+        {
+          "text": "que",
+          "start": 80.28,
+          "end": 80.62
+        },
+        {
+          "text": "pasan,",
+          "start": 80.62,
+          "end": 81.55
+        },
+        {
+          "text": "qué",
+          "start": 81.55,
+          "end": 81.95
+        },
+        {
+          "text": "sentido",
+          "start": 81.95,
+          "end": 82.55
+        },
+        {
+          "text": "para",
+          "start": 82.55,
+          "end": 83.05
+        },
+        {
+          "text": "mí",
+          "start": 83.05,
+          "end": 83.45
+        }
+      ]
+    },
+    {
+      "start": 83.74,
+      "end": 87.98,
+      "text": "el sol sobre el mar, cómo podía respirar",
+      "words": [
+        {
+          "text": "el",
+          "start": 83.74,
+          "end": 84.1
+        },
+        {
+          "text": "sol",
+          "start": 84.1,
+          "end": 84.54
+        },
+        {
+          "text": "sobre",
+          "start": 84.54,
+          "end": 84.96
+        },
+        {
+          "text": "el",
+          "start": 84.96,
+          "end": 85.22
+        },
+        {
+          "text": "mar,",
+          "start": 85.22,
+          "end": 85.7
+        },
+        {
+          "text": "cómo",
+          "start": 85.7,
+          "end": 86.1
+        },
+        {
+          "text": "podía",
+          "start": 86.1,
+          "end": 86.88
+        },
+        {
+          "text": "respirar",
+          "start": 86.88,
+          "end": 87.84
+        }
+      ]
+    },
+    {
+      "start": 88.0,
+      "end": 92.86,
+      "text": "buscaba una estrella sin saber qué iba a pasar",
+      "words": [
+        {
+          "text": "buscaba",
+          "start": 88.0,
+          "end": 88.65
+        },
+        {
+          "text": "una",
+          "start": 88.65,
+          "end": 89.05
+        },
+        {
+          "text": "estrella",
+          "start": 89.05,
+          "end": 89.68
+        },
+        {
+          "text": "sin",
+          "start": 89.68,
+          "end": 90.15
+        },
+        {
+          "text": "saber",
+          "start": 90.15,
+          "end": 90.74
+        },
+        {
+          "text": "qué",
+          "start": 90.74,
+          "end": 90.96
+        },
+        {
+          "text": "iba",
+          "start": 90.96,
+          "end": 91.22
+        },
+        {
+          "text": "a",
+          "start": 91.22,
+          "end": 91.42
+        },
+        {
+          "text": "pasar",
+          "start": 91.42,
+          "end": 92.64
+        }
+      ]
+    },
+    {
+      "start": 92.88,
+      "end": 94.74,
+      "text": "¡Otra vez!",
+      "words": [
+        {
+          "text": "¡Otra",
+          "start": 92.88,
+          "end": 93.65
+        },
+        {
+          "text": "vez!",
+          "start": 93.65,
+          "end": 94.46
+        }
+      ]
+    },
+    {
+      "start": 94.8,
+      "end": 96.98,
+      "text": "El sol que se va",
+      "words": [
+        {
+          "text": "El",
+          "start": 94.8,
+          "end": 95.21
+        },
+        {
+          "text": "sol",
+          "start": 95.21,
+          "end": 95.62
+        },
+        {
+          "text": "que",
+          "start": 95.62,
+          "end": 96.03
+        },
+        {
+          "text": "se",
+          "start": 96.03,
+          "end": 96.44
+        },
+        {
+          "text": "va",
+          "start": 96.44,
+          "end": 96.85
+        }
+      ]
+    },
+    {
+      "start": 97.0,
+      "end": 99.13,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 97.0,
+          "end": 97.4
+        },
+        {
+          "text": "sol",
+          "start": 97.4,
+          "end": 97.8
+        },
+        {
+          "text": "que",
+          "start": 97.8,
+          "end": 98.2
+        },
+        {
+          "text": "se",
+          "start": 98.2,
+          "end": 98.6
+        },
+        {
+          "text": "va",
+          "start": 98.6,
+          "end": 99.0
+        }
+      ]
+    },
+    {
+      "start": 99.15,
+      "end": 101.28,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 99.15,
+          "end": 99.55
+        },
+        {
+          "text": "sol",
+          "start": 99.55,
+          "end": 99.95
+        },
+        {
+          "text": "que",
+          "start": 99.95,
+          "end": 100.35
+        },
+        {
+          "text": "se",
+          "start": 100.35,
+          "end": 100.75
+        },
+        {
+          "text": "va",
+          "start": 100.75,
+          "end": 101.15
+        }
+      ]
+    },
+    {
+      "start": 101.3,
+      "end": 103.48,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 101.3,
+          "end": 101.7
+        },
+        {
+          "text": "sol",
+          "start": 101.7,
+          "end": 102.1
+        },
+        {
+          "text": "que",
+          "start": 102.1,
+          "end": 102.5
+        },
+        {
+          "text": "se",
+          "start": 102.5,
+          "end": 102.9
+        },
+        {
+          "text": "va",
+          "start": 102.9,
+          "end": 103.3
+        }
+      ]
+    },
+    {
+      "start": 103.5,
+      "end": 107.68,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 103.5,
+          "end": 104.28
+        },
+        {
+          "text": "sol",
+          "start": 104.28,
+          "end": 105.06
+        },
+        {
+          "text": "que",
+          "start": 105.06,
+          "end": 105.84
+        },
+        {
+          "text": "se",
+          "start": 105.84,
+          "end": 106.62
+        },
+        {
+          "text": "va",
+          "start": 106.62,
+          "end": 107.4
+        }
+      ]
+    },
+    {
+      "start": 107.8,
+      "end": 111.93,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 107.8,
+          "end": 108.57
+        },
+        {
+          "text": "sol",
+          "start": 108.57,
+          "end": 109.34
+        },
+        {
+          "text": "que",
+          "start": 109.34,
+          "end": 110.11
+        },
+        {
+          "text": "se",
+          "start": 110.11,
+          "end": 110.88
+        },
+        {
+          "text": "va",
+          "start": 110.88,
+          "end": 111.65
+        }
+      ]
+    },
+    {
+      "start": 112.1,
+      "end": 116.38,
+      "text": "No entenderás nada",
+      "words": [
+        {
+          "text": "No",
+          "start": 112.1,
+          "end": 112.7792
+        },
+        {
+          "text": "entenderás",
+          "start": 112.7792,
+          "end": 114.9677
+        },
+        {
+          "text": "nada",
+          "start": 114.9677,
+          "end": 116.15
+        }
+      ]
+    },
+    {
+      "start": 116.4,
+      "end": 120.68,
+      "text": "no entenderás nada",
+      "words": [
+        {
+          "text": "no",
+          "start": 116.4,
+          "end": 117.0708
+        },
+        {
+          "text": "entenderás",
+          "start": 117.0708,
+          "end": 119.2323
+        },
+        {
+          "text": "nada",
+          "start": 119.2323,
+          "end": 120.4
+        }
+      ]
+    },
+    {
+      "start": 120.7,
+      "end": 124.98,
+      "text": "no entenderás nada",
+      "words": [
+        {
+          "text": "no",
+          "start": 120.7,
+          "end": 121.3708
+        },
+        {
+          "text": "entenderás",
+          "start": 121.3708,
+          "end": 123.5323
+        },
+        {
+          "text": "nada",
+          "start": 123.5323,
+          "end": 124.7
+        }
+      ]
+    },
+    {
+      "start": 125.0,
+      "end": 129.43,
+      "text": "no entenderás nada",
+      "words": [
+        {
+          "text": "no",
+          "start": 125.0,
+          "end": 125.696
+        },
+        {
+          "text": "entenderás",
+          "start": 125.696,
+          "end": 127.9385
+        },
+        {
+          "text": "nada",
+          "start": 127.9385,
+          "end": 129.15
+        }
+      ]
+    },
+    {
+      "start": 147.1,
+      "end": 149.33,
+      "text": "El sol que se va",
+      "words": [
+        {
+          "text": "El",
+          "start": 147.1,
+          "end": 147.52
+        },
+        {
+          "text": "sol",
+          "start": 147.52,
+          "end": 147.94
+        },
+        {
+          "text": "que",
+          "start": 147.94,
+          "end": 148.36
+        },
+        {
+          "text": "se",
+          "start": 148.36,
+          "end": 148.78
+        },
+        {
+          "text": "va",
+          "start": 148.78,
+          "end": 149.2
+        }
+      ]
+    },
+    {
+      "start": 149.35,
+      "end": 151.53,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 149.35,
+          "end": 149.76
+        },
+        {
+          "text": "sol",
+          "start": 149.76,
+          "end": 150.17
+        },
+        {
+          "text": "que",
+          "start": 150.17,
+          "end": 150.58
+        },
+        {
+          "text": "se",
+          "start": 150.58,
+          "end": 150.99
+        },
+        {
+          "text": "va",
+          "start": 150.99,
+          "end": 151.4
+        }
+      ]
+    },
+    {
+      "start": 151.55,
+      "end": 153.78,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 151.55,
+          "end": 151.96
+        },
+        {
+          "text": "sol",
+          "start": 151.96,
+          "end": 152.37
+        },
+        {
+          "text": "que",
+          "start": 152.37,
+          "end": 152.78
+        },
+        {
+          "text": "se",
+          "start": 152.78,
+          "end": 153.19
+        },
+        {
+          "text": "va",
+          "start": 153.19,
+          "end": 153.6
+        }
+      ]
+    },
+    {
+      "start": 153.8,
+      "end": 156.13,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 153.8,
+          "end": 154.21
+        },
+        {
+          "text": "sol",
+          "start": 154.21,
+          "end": 154.62
+        },
+        {
+          "text": "que",
+          "start": 154.62,
+          "end": 155.03
+        },
+        {
+          "text": "se",
+          "start": 155.03,
+          "end": 155.44
+        },
+        {
+          "text": "va",
+          "start": 155.44,
+          "end": 155.85
+        }
+      ]
+    },
+    {
+      "start": 156.15,
+      "end": 160.33,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 156.15,
+          "end": 156.93
+        },
+        {
+          "text": "sol",
+          "start": 156.93,
+          "end": 157.71
+        },
+        {
+          "text": "que",
+          "start": 157.71,
+          "end": 158.49
+        },
+        {
+          "text": "se",
+          "start": 158.49,
+          "end": 159.27
+        },
+        {
+          "text": "va",
+          "start": 159.27,
+          "end": 160.05
+        }
+      ]
+    },
+    {
+      "start": 160.45,
+      "end": 164.73,
+      "text": "el sol que se va",
+      "words": [
+        {
+          "text": "el",
+          "start": 160.45,
+          "end": 161.25
+        },
+        {
+          "text": "sol",
+          "start": 161.25,
+          "end": 162.05
+        },
+        {
+          "text": "que",
+          "start": 162.05,
+          "end": 162.85
+        },
+        {
+          "text": "se",
+          "start": 162.85,
+          "end": 163.65
+        },
+        {
+          "text": "va",
+          "start": 163.65,
+          "end": 164.45
+        }
+      ]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ def simulacion_gray_scott_fast(U, V, out_U, out_V, Du, Dv, f, k, dt, seed_mask=N
 
 
 def simulacion_ondas_fast(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
-    """Vectorized C++/OpenCV 2D wave equation."""
+    """Vectorized C++/OpenCV 2D wave equation with overflow guard."""
     lap = cv2.filter2D(u, cv2.CV_32F, _LAP9_KERNEL, borderType=cv2.BORDER_REFLECT_101)
     np.multiply(u, 2.0, out=out_u)
     out_u -= u_prev
@@ -53,6 +53,7 @@ def simulacion_ondas_fast(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
     if seed_mask is not None:
         m = seed_mask > 0.1
         out_u[m] += 0.1
+    np.clip(out_u, -40.0, 40.0, out=out_u)
 
 
 def simulacion_ks_fast(u, out_u, dt):
@@ -125,7 +126,10 @@ def _jit_simulacion_ondas(u, u_prev, out_u, damping, c2_dt2, seed_mask=None):
             if seed_mask is not None:
                 if seed_mask[r, c] > 0.1:
                     val += np.sin(r * 0.5) * 0.1
-            
+            if val > 40.0:
+                val = 40.0
+            elif val < -40.0:
+                val = -40.0
             out_u[r, c] = val
 
 
@@ -387,10 +391,10 @@ def simulacion_ifs(grid, iters, transform_matrix, prob, cx, cy):
 
 
 @jit(nopython=True, parallel=True, fastmath=True)
-def compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon=1e-5):
+def _jit_compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon=1e-5):
     """
-    Computa el mapa de distorsión vectorial 2D para simular una Lente Gravitacional 
-    de un Agujero Negro usando una métrica de Schwarzschild modificada con 
+    Computa el mapa de distorsion vectorial 2D para simular una Lente Gravitacional
+    de un Agujero Negro usando una metrica de Schwarzschild modificada con
     Frame-Dragging (Efecto Lense-Thirring de Kerr).
     """
     map_x = np.empty((height, width), dtype=np.float32)
@@ -403,52 +407,63 @@ def compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon=1e-
             dy = y - center_y
             r_sq = dx**2 + dy**2
             r = np.sqrt(r_sq) + epsilon
-            
+
             if r < Rs:
-                # Dentro del Horizonte de Sucesos
                 map_x[y, x] = x
                 map_y[y, x] = y
                 event_horizon_mask[y, x] = True
             else:
-                # 1. Deflexión Radial (Schwarzschild Lensing)
                 r_prime = r + (Rs**2) / r
-                
-                # 2. Rotación de Lense-Thirring (Kerr Frame-Dragging)
                 theta = np.arctan2(dy, dx)
                 d_theta = spin * (Rs**3) / (r**3 + epsilon)
                 theta_prime = theta + d_theta
-                
-                # Reconstruir coordenadas X, Y
                 map_x[y, x] = center_x + r_prime * np.cos(theta_prime)
                 map_y[y, x] = center_y + r_prime * np.sin(theta_prime)
                 event_horizon_mask[y, x] = False
-                
+
     return map_x, map_y, event_horizon_mask
 
 
+def compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon=1e-5):
+    """Fast lensing map dispatcher (uses Numba JIT when available, vectorized NumPy otherwise)."""
+    if HAS_NUMBA:
+        return _jit_compute_lensing_map(width, height, center_x, center_y, Rs, spin, epsilon)
+    yy, xx = np.mgrid[0:int(height), 0:int(width)].astype(np.float32)
+    dx = xx - float(center_x)
+    dy = yy - float(center_y)
+    r = np.sqrt(dx * dx + dy * dy) + float(epsilon)
+    eh = r < float(Rs)
+    r_safe = np.maximum(r, float(Rs))
+    r_prime = r_safe + (float(Rs) ** 2) / r_safe
+    theta = np.arctan2(dy, dx)
+    d_theta = float(spin) * (float(Rs) ** 3) / (r_safe ** 3 + float(epsilon))
+    th_p = theta + d_theta
+    map_x = np.where(eh, xx, float(center_x) + r_prime * np.cos(th_p)).astype(np.float32)
+    map_y = np.where(eh, yy, float(center_y) + r_prime * np.sin(th_p)).astype(np.float32)
+    return map_x, map_y, eh
+
+
 # ==========================================
-# 9. ATRACTOR DE CLIFFORD (FLAME FRACTAL NUMBA — NUEVO V3.0)
+# 9. ATRACTOR DE CLIFFORD (FLAME FRACTAL NUMBA - ISOTROPICO 9:16 & 16:9)
 # ==========================================
 @jit(nopython=True, fastmath=True)
 def simulacion_clifford_flame(grid, iters, a, b, c, d, x0=0.1, y0=0.1):
     """
-    Evalúa el verdadero Atractor Caótico de Clifford en 2D:
+    Evalua el verdadero Atractor Caotico de Clifford en 2D:
         x_{n+1} = sin(a * y_n) + c * cos(a * x_n)
         y_{n+1} = sin(b * x_n) + d * cos(b * y_n)
-    Acumula densidad en `grid` para producir un Flame Fractal de alta nitidez.
+    Acumula densidad isotropica en `grid` (cero estiramiento en 9:16 o 16:9).
     """
     h, w = grid.shape
     x = x0
     y = y0
-    # Warm-up para caer sobre el atractor
     for _ in range(30):
         nx = np.sin(a * y) + c * np.cos(a * x)
         ny = np.sin(b * x) + d * np.cos(b * y)
         x = nx
         y = ny
 
-    scale_x = w / 5.2
-    scale_y = h / 5.2
+    scale_iso = (w if w < h else h) / 4.8
     cx = w * 0.5
     cy = h * 0.5
 
@@ -457,8 +472,8 @@ def simulacion_clifford_flame(grid, iters, a, b, c, d, x0=0.1, y0=0.1):
         ny = np.sin(b * x) + d * np.cos(b * y)
         x = nx
         y = ny
-        px = int(x * scale_x + cx)
-        py = int(y * scale_y + cy)
+        px = int(x * scale_iso + cx)
+        py = int(y * scale_iso + cy)
         if 0 <= px < w and 0 <= py < h:
             grid[py, px] += 1.0
 

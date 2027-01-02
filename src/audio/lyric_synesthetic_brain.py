@@ -215,8 +215,11 @@ class LyricSynestheticBrain:
     def _compose_lyric_score(self, audio_data: dict, visual_plan: dict = None):
         voc = _safe_curve(audio_data, "vocals")
         voc_att = _safe_curve(audio_data, "vocal_attack")
+        voc_vib = _safe_curve(audio_data, "vocal_vibrato")
+        voc_phr = _safe_curve(audio_data, "vocal_phrase_energy")
         drums = _safe_curve(audio_data, "drums")
         drums_hit = _safe_curve(audio_data, "drums_hit")
+        snare_hit = _safe_curve(audio_data, "snare_hit")
         bass = _safe_curve(audio_data, "bass")
         other = _safe_curve(audio_data, "other")
         cent = _safe_curve(audio_data, "cent")
@@ -237,7 +240,7 @@ class LyricSynestheticBrain:
                     return str(sc.get("role", "verse"))
             return "verse"
 
-        # First pass: extract raw 5D phrase features for song-relative normalization
+        # First pass: extract raw phrase features for song-relative normalization
         raw_feats = []
         parsed_words = []
         for idx, seg in enumerate(self.segments):
@@ -247,17 +250,21 @@ class LyricSynestheticBrain:
             dur = max(0.25, en - st)
             n_w = max(1, len(w_list))
 
-            v_e = _slice_stat(voc, st, en, self.fps, "mean", 0.5)
+            v_e = _slice_stat(voc_phr if voc_phr is not None else voc, st, en, self.fps, "mean", 0.5)
             v_pk = _slice_stat(voc_att, st, en, self.fps, "max", 0.35)
             d_e = _slice_stat(drums, st, en, self.fps, "mean", 0.45)
-            dh_pk = _slice_stat(drums_hit, st, en, self.fps, "max", 0.30)
+            dh_pk = max(
+                _slice_stat(drums_hit, st, en, self.fps, "max", 0.30),
+                _slice_stat(snare_hit, st, en, self.fps, "max", 0.0) * 0.95,
+            )
             b_e = _slice_stat(bass, st, en, self.fps, "mean", 0.45)
             o_e = _slice_stat(other, st, en, self.fps, "mean", 0.45)
             c_e = _slice_stat(cent, st, en, self.fps, "mean", 0.55)
+            vib_e = _slice_stat(voc_vib, st, en, self.fps, "mean", 0.0)
 
             wps = n_w / dur  # vocal cadence (words per second)
             max_word_hold = max((w["end"] - w["start"] for w in w_list), default=0.3)
-            raw_feats.append([v_e, v_pk, d_e, dh_pk, b_e, o_e, c_e, wps, max_word_hold])
+            raw_feats.append([v_e, v_pk, d_e, dh_pk, b_e, o_e, c_e, wps, max_word_hold, vib_e])
 
         rf = np.array(raw_feats, dtype=np.float32)
 
@@ -416,10 +423,11 @@ class LyricSynestheticBrain:
             last_arch = arch
 
             # Decide Kinesthetic Motion Choreography (HOW words physically move!)
+            vib_e = float(rf[idx, 9]) if rf.shape[1] > 9 else 0.0
             if is_echo:
                 motion = "rack_focus_emerge"
-            elif hld >= 0.68 and cad < 0.52:
-                motion = "breath_expand"        # Long held vocal notes breathe & expand tracking!
+            elif (hld >= 0.68 or (hld >= 0.50 and vib_e >= 0.45)) and cad < 0.55:
+                motion = "breath_expand"        # Long held / vibrato-rich vocal notes breathe & expand tracking!
             elif cad >= 0.68 or vpk >= 0.76:
                 motion = "kinetic_punch_slide"  # Fast/percussive vocal delivery snaps in elastically!
             elif sec_role == "chorus" or hook_id is not None:
